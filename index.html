@@ -162,6 +162,10 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
 .exbars i{display:block;width:100%;background:repeating-linear-gradient(0deg,var(--str) 0 8px,#c8443b 8px 10px)}.exbars span{font-size:11px;color:var(--muted)}
 .extab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.extab th,.extab td{text-align:left;padding:5px 4px;border-bottom:2px dashed var(--line)}.extab th{font-weight:700;color:var(--muted)}
 @media(max-width:760px){#gymGrid{grid-template-columns:minmax(0,1fr)!important}}
+.liftcharts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.lc{padding:12px}.lchead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0}.lchead .px{font-size:24px}
+.lchart{width:100%;display:block;overflow:visible}.lchart .ax{font-size:10px;fill:var(--muted);font-family:inherit}
+.ltip{position:absolute;z-index:60;background:var(--ink);color:var(--bg);padding:4px 8px;font-size:13px;pointer-events:none;width:160px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -242,6 +246,8 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
     <h2>Gym log</h2>
     <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under Health sync and your workouts fill in here automatically.</p>
     <div class="recapgrid" id="gymStats"></div>
+    <h3 style="margin-top:20px">Key lifts</h3><p class="small muted" style="margin:0 0 8px">Heaviest working set each workout. Hover or tap a point for details. They update as new workouts come in.</p>
+    <div class="liftcharts" id="liftCharts"></div>
     <div class="grid" style="margin-top:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)" id="gymGrid">
       <div><h3>Workouts</h3><div id="gymSessions"></div><button id="gymMore" type="button" hidden style="margin-top:10px">Show older workouts</button></div>
       <div class="card" style="align-self:start"><h3>Exercise history</h3><label>Exercise<select id="exPick"></select></label><div id="exChart" style="margin-top:12px"></div><div id="exTable"></div></div>
@@ -302,9 +308,9 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="card"><h3>3. Hevy workouts (automatic)</h3>
-        <p class="small">Gym sessions, minutes and your top 3 lifts come in from Hevy each time you open Level Up, which also feeds your PRs. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is saved privately in your account, so you only add it once for all your devices.</p>
+        <p class="small">Your Hevy workouts come in each time you open Level Up. <b>Import full history</b> adds every past workout to the Gym tab and its graphs. Workouts from before you started Level Up don't earn XP or gold. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is saved privately in your account, so you only add it once for all your devices.</p>
         <label>Hevy API key<input id="hevyKey" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
-        <div class="row" style="margin-top:10px"><button id="hevySave" class="primary" type="button">Save and import</button><button id="hevyNow" type="button">Import now</button><button id="hevyForget" type="button" hidden>Remove key</button></div>
+        <div class="row" style="margin-top:10px"><button id="hevySave" class="primary" type="button">Save and import</button><button id="hevyNow" type="button">Import now</button><button id="hevyAll" type="button">Import full history</button><button id="hevyForget" type="button" hidden>Remove key</button></div>
         <p class="small muted" id="hevyMsg"></p>
       </div>
       <div class="card"><h3>4. Apple Health every morning (automatic)</h3>
@@ -371,7 +377,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 12</p>
+      <p class="small muted" style="margin-top:16px">App version 13</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -396,7 +402,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
     <button type="button" class="linkbtn" id="lgSkip">Skip, keep progress on this device only</button>
   </form>
 </div>
-<div id="toastHost"></div>
+<div id="toastHost"></div><div id="ltip" class="ltip" hidden></div>
 
 <script src="config.js"></script>
 <script src="supabase.js"></script>
@@ -623,12 +629,15 @@ function restScore(date){
   else s+=20;
   return Math.round(Math.min(100,s));
 }
+function xpStart(){if(S.profile.xpFrom)return S.profile.xpFrom;let m=null;for(const [k,d] of Object.entries(S.days)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!d)continue;
+  const own=d.sleep?.hours||d.diet?.meals||d.diet?.junkFree||d.tennis?.done||d.vitals?.steps||d.note||(d.gym?.done&&!d.gym?.hevy);if(own&&(!m||k<m))m=k}return m||today()}
 function compute(){
-  const g=S.goals(),keys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort();
+  const g=S.goals(),xf=xpStart(),allKeys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),keys=allKeys.filter(k=>k>=xf);
   const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{}};
   const owned=new Set((S.profile.owned||[]).filter(i=>IT[i]));
   const drop=(seed,chance,k)=>{const r=rng(hash(seed));let gold=0,item=null;if(r()<chance){const left=CHEST_POOL.filter(i=>!owned.has(i));if(left.length){item=left[Math.floor(r()*left.length)];owned.add(item);st.drops.push({date:k,item})}else gold+=60}return{gold,item}};
-  let run=0,prev=null,wk=null,acc=null,wg=g;const T=today();
+  let run=0,prev=null,wk=null,acc=null,wg=g;const T=today();st.xpFrom=xf;
+  for(const k of allKeys){if(k>=xf)break;for(const l of S.days[k]?.gym?.done?(S.days[k].gym.lifts||[]):[]){const n=liftKey(l.n),kg=+l.kg,r=+l.reps||1;if(!n||!(kg>0))continue;const e=e1rm(kg,r);if(!st.lifts[n]||e>st.lifts[n].e)st.lifts[n]={n:l.n.trim(),kg,reps:r,e,date:k}}}
   const miss=m=>{if(run>0&&st.shields>0){st.shields--;st.shielded.push(m)}else run=0};
   const bossDrop=(ws,k)=>{const left=BOSS_POOL.filter(i=>!owned.has(i));if(!left.length)return{gold:150,item:null};const item=left[hash('boss'+ws)%left.length];owned.add(item);st.drops.push({date:k,item});return{gold:0,item}};
   for(const k of keys){
@@ -881,6 +890,40 @@ function checkRemind(){if(!S.ready)return;const g=S.goals(),t=today(),now=new Da
 setInterval(checkRemind,60000);setTimeout(checkRemind,4000);
 
 
+
+/* ---------- key lift charts ---------- */
+const KEY_LIFTS=[
+ {name:'Incline dumbbell bench press',test:n=>/incline/.test(n)&&/press/.test(n)&&/(dumbbell|\bdb\b)/.test(n)},
+ {name:'Incline dumbbell curl',test:n=>/incline/.test(n)&&/curl/.test(n)},
+ {name:'Tricep pushdown',test:n=>/tricep/.test(n)&&/push ?down/.test(n)},
+ {name:'Lat pulldown',test:n=>/\blat\b/.test(n)&&/pull ?down/.test(n)}];
+function liftSeries(test,sess){const by={};for(const ss of sess)for(const ex of ss.ex||[]){if(!test(liftKey(ex.n)))continue;
+  for(const x of ex.sets){if(x.t==='warmup'||!(x.kg>0&&x.r>0))continue;const cur=by[ss.k];if(!cur||x.kg>cur.kg||(x.kg===cur.kg&&x.r>cur.r))by[ss.k]={k:ss.k,kg:x.kg,r:x.r,n:ex.n}}}
+  return Object.values(by).sort((a,b)=>a.k<b.k?-1:1)}
+function liftChart(pts){
+  const W=320,H=150,L=40,Rr=10,T=12,B=24,t0=parseYmd(pts[0].k).getTime(),t1=parseYmd(pts[pts.length-1].k).getTime(),span=Math.max(1,t1-t0);
+  const kgs=pts.map(p=>p.kg),lo0=Math.min(...kgs),hi0=Math.max(...kgs),pad=Math.max(1,(hi0-lo0)*0.15),lo=Math.max(0,Math.floor(lo0-pad)),hi=Math.ceil(hi0+pad);
+  const X=p=>pts.length===1?(L+W-Rr)/2:L+(parseYmd(p.k).getTime()-t0)/span*(W-L-Rr),Y=v=>T+(1-(v-lo)/Math.max(1,hi-lo))*(H-T-B);
+  const ticks=[lo,Math.round((lo+hi)/2),hi];
+  let g=ticks.map(v=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}kg</text>`).join('');
+  const fmt=k=>parseYmd(k).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+  g+=`<text x="${L}" y="${H-6}" class="ax">${fmt(pts[0].k)}</text>`+(pts.length>1?`<text x="${W-Rr}" y="${H-6}" text-anchor="end" class="ax">${fmt(pts[pts.length-1].k)}</text>`:'');
+  const path=pts.map((p,i)=>(i?'L':'M')+X(p).toFixed(1)+' '+Y(p.kg).toFixed(1)).join(' ');
+  g+=`<path d="${path}" fill="none" stroke="var(--str)" stroke-width="2" stroke-linejoin="round"/>`;
+  g+=pts.map(p=>`<rect x="${X(p)-4}" y="${Y(p.kg)-4}" width="8" height="8" fill="var(--str)" stroke="var(--panel)" stroke-width="2"/>`).join('');
+  g+=pts.map(p=>`<rect class="hit" x="${X(p)-10}" y="${T-6}" width="20" height="${H-T-B+12}" fill="transparent" data-tip="${esc(fmt(p.k)+': '+p.kg+'kg × '+p.r)}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="lchart" role="img" aria-label="Heaviest set over time">${g}</svg>`}
+function renderLiftCharts(sess){
+  $('liftCharts').innerHTML=KEY_LIFTS.map(d=>{const pts=liftSeries(d.test,sess);
+    if(!pts.length)return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">No sets found yet. It fills in once Hevy has this exercise.</p></div>`;
+    const a=pts[0],z=pts[pts.length-1],best=pts.reduce((m,p)=>p.kg>m.kg?p:m,a),diff=Math.round((z.kg-a.kg)*10)/10;
+    return`<div class="card lc"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(d.name)}</b><span class="small muted">${pts.length} workout${pts.length>1?'s':''}</span></div>
+      <div class="lchead"><span class="px">${z.kg}kg</span><span class="small">latest · best ${best.kg}kg × ${best.r}${pts.length>1?` · <b>${diff>0?'+':''}${diff}kg</b> since ${parseYmd(a.k).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}</span></div>
+      ${liftChart(pts)}</div>`}).join('');
+}
+$('liftCharts').addEventListener('pointerover',e=>{const h=e.target.closest('.hit');const tip=$('ltip');if(!h){tip.hidden=true;return}tip.textContent=h.dataset.tip;tip.hidden=false;const r=h.getBoundingClientRect();tip.style.left=Math.min(innerWidth-170,Math.max(8,r.left+r.width/2-80))+'px';tip.style.top=(r.top+scrollY-34)+'px'});
+$('liftCharts').addEventListener('pointerleave',()=>{$('ltip').hidden=true});
+
 /* ---------- gym tab ---------- */
 let gymShow=10,exSel='';
 const setTxt=x=>x.kg!=null&&x.r!=null?`${x.kg}kg × ${x.r}`:x.r!=null?`${x.r} reps`:x.sec!=null?`${Math.floor(x.sec/60)}:${String(x.sec%60).padStart(2,'0')}`:x.m!=null?`${x.m}m`:'–';
@@ -891,7 +934,7 @@ function exHistory(sess){const H={};for(const ss of [...sess].reverse())for(cons
   let best=null,vol=0,reps=0;for(const x of work){if(x.kg>0&&x.r>0){vol+=x.kg*x.r;const e=e1rm(x.kg,x.r);if(!best||e>best.e)best={kg:x.kg,r:x.r,e}}if(x.r>0)reps+=x.r}
   (H[key]??={n:ex.n,rows:[]}).rows.push({k:ss.k,sets:work.length,reps,vol:Math.round(vol),best})}return H}
 function renderGym(st){
-  const sess=gymSessions(),t=today(),ws=weekStart(t),ms=t.slice(0,8)+'01';
+  const sess=gymSessions();renderLiftCharts(sess);const t=today(),ws=weekStart(t),ms=t.slice(0,8)+'01';
   const volOf=ss=>Math.round((ss.ex||[]).reduce((a,ex)=>a+ex.sets.filter(x=>x.t!=='warmup').reduce((b,x)=>b+(x.kg>0&&x.r>0?x.kg*x.r:0),0),0));
   const setsOf=ss=>(ss.ex||[]).reduce((a,ex)=>a+ex.sets.filter(x=>x.t!=='warmup').length,0);
   const wk=sess.filter(x=>x.k>=ws),mo=sess.filter(x=>x.k>=ms);
@@ -1086,13 +1129,13 @@ const HEVY_KEY='levelup-hevy-key',HEVY_LAST='levelup-hevy-last';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 let hevyBusy=false;
 const hevyKeyGet=()=>S.profile.hevyKey||lsGet(HEVY_KEY);
-async function hevyImport(manual){
+async function hevyImport(manual,full){
   const key=hevyKeyGet();if(!key||hevyBusy||!S.ready)return;
   const last=+lsGet(HEVY_LAST)||0;if(!manual&&Date.now()-last<30*60e3)return;
   hevyBusy=true;const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
   try{
-    const since=last&&!manual?addDays(ymd(new Date(last)),-3):addDays(today(),-60);const byDay={};
-    for(let page=1;page<=12;page++){
+    const since=full?'2000-01-01':last&&!manual?addDays(ymd(new Date(last)),-3):addDays(today(),-60);const byDay={};
+    for(let page=1;page<=(full?400:12);page++){if(full)msg(`Reading your Hevy history… page ${page}`);
       const r=await fetch(`https://api.hevyapp.com/v1/workouts?page=${page}&pageSize=10`,{headers:{'api-key':key,accept:'application/json'}});
       if(r.status===401||r.status===403)throw new Error('Hevy did not accept that API key. Check it in Hevy under Settings, Developer.');
       if(r.status===404&&page>1)break;
@@ -1109,13 +1152,15 @@ async function hevyImport(manual){
       const keepManual=g0.lifts?.length&&!g0.hevy;
       const gym={...g0,done:true,type:g0.type||'Strength',min:g0.hevy?h.min:Math.max(g0.min||0,h.min),lifts:keepManual?g0.lifts:h.lifts,hevy:h.ids,sessions:h.sessions.sort((a,b)=>a.start<b.start?-1:1)};
       if(JSON.stringify(gym)===JSON.stringify(g0))continue;
-      await saveDay(k,{...old,gym,at:Date.now()});n++;if(k===curDate&&!dirty)fillForm(S.days[k])}
+      const obj={...old,gym,at:Date.now()};S.days[k]=obj;n++;if(full&&n%10===0)msg(`Saving workouts… ${n} days`);await S.save(dayKey(k),{...obj,date:k});if(k===curDate&&!dirty)fillForm(S.days[k])}
+    if(n)render();
     lsSet(HEVY_LAST,String(Date.now()));
     const t=n?`Imported ${n} day${n>1?'s':''} of Hevy workouts.`:'Hevy is up to date.';msg(t+' Last checked '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.');if(n&&!manual)toast(t);
   }catch(e){msg(e instanceof TypeError?'Could not reach Hevy from here. Hevy import works in your installed Level Up app, not inside Claude.':e.message)}
   finally{hevyBusy=false}}
 function paintHevy(){if(document.activeElement===$('hevyKey'))return;const k=hevyKeyGet();$('hevyKey').value=k?'••••••••'+k.slice(-4):'';$('hevyForget').hidden=!k}
 $('hevySave').addEventListener('click',()=>{const v=$('hevyKey').value.trim();if(!v||v.startsWith('••')){$('hevyMsg').textContent='Paste your Hevy API key first.';return}lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=v;saveProfile();$('hevyKey').blur();paintHevy();hevyImport(true)});
+$('hevyAll').addEventListener('click',()=>{if(!hevyKeyGet()){$('hevyMsg').textContent='Add your API key first.';return}hevyImport(true,true)});
 $('hevyNow').addEventListener('click',()=>{if(!hevyKeyGet()){$('hevyMsg').textContent='Add your API key first.';return}hevyImport(true)});
 $('hevyForget').addEventListener('click',()=>{lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);delete S.profile.hevyKey;saveProfile();paintHevy();$('hevyMsg').textContent='Removed your Hevy key.'});
 document.querySelectorAll('.selflink').forEach(e=>{if(location.protocol==='https:'&&!/claude/.test(location.host))e.textContent=location.origin+location.pathname});
