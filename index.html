@@ -271,9 +271,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   linear-gradient(180deg,light-dark(#e6edfb,#0c0e26) 0%,light-dark(#efe8f6,#14123a) 55%,light-dark(#fbe7d6,#1c1540) 100%);
  background-size:200px 200px,200px 200px,200px 200px,200px 200px,auto,auto,48px 48px,48px 48px,auto}
 nav.tabs{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+
+/* ---- light / dark toggle ---- */
+.themebtn{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);color:#ffd23a;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.themebtn svg{width:24px;height:24px;display:block}
+.themebtn:hover:not(:disabled){filter:none;background:rgba(255,255,255,.16)}
+@media (max-width:640px){header.top .themebtn{order:1;margin-left:auto}header.top .chips{order:2;margin-left:0;width:100%}}
 </style>
 </head>
 <body>
+<script>try{const t=localStorage.getItem('lu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <header class="top"><div class="wrap">
   <span class="logo">Level Up</span>
   <span class="chips">
@@ -282,6 +289,7 @@ nav.tabs{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-fil
     <span class="chip" id="chipStreak">0 day streak</span>
     <span class="chip" id="chipSync">…</span><span class="chip shieldchip" id="chipShield">0 shields</span>
   </span>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Light / dark mode"></button>
 </div></header>
 <div class="banner" id="banner" hidden></div>
 
@@ -487,7 +495,7 @@ nav.tabs{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-fil
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 28</p>
+      <p class="small muted" style="margin-top:16px">App version 29</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5988,6 +5996,13 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 boot();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function themeIcon(){const d=isDark(),b=$('themeBtn');if(!b)return;
+  b.innerHTML=d?'<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="#ffd23a"><rect x="5" y="0" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/><rect x="0" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="1" y="1" width="2" height="2"/><rect x="9" y="1" width="2" height="2"/><rect x="1" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="3" y="3" width="6" height="6"/></svg>'
+   :'<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="#cfd6ff"><rect x="4" y="1" width="5" height="1"/><rect x="2" y="2" width="4" height="1"/><rect x="1" y="3" width="4" height="6"/><rect x="2" y="9" width="8" height="1"/><rect x="4" y="10" width="5" height="1"/><rect x="5" y="8" width="6" height="1"/><rect x="9" y="7" width="2" height="1"/></svg>';
+  b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
+$('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('lu-theme',t)}catch(e){}themeIcon()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{themeIcon();render()});
+new MutationObserver(themeIcon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});themeIcon();
 }
 </script>
 </body>
