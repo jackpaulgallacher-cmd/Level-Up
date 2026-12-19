@@ -97,6 +97,13 @@ main{padding-block:20px 60px}
 .day.l3{background:var(--gold);color:#1b1d3a;border-color:#c08b10}
 .day.l3::after{content:"";position:absolute;width:4px;height:4px;background:#fff;top:30%;left:12%;box-shadow:14px -6px 0 #fff8,26px 12px 0 #fff}
 .day.today{outline:3px solid var(--ink);outline-offset:1px;animation:pulse 1.6s steps(2) infinite}
+@keyframes hop{50%{transform:translateY(-3px)}}
+.pethop{animation:hop .9s steps(2) infinite}.petz{animation:zz 2.4s steps(4) infinite}@keyframes zz{0%{opacity:0;transform:translate(0,0)}50%{opacity:1}100%{opacity:0;transform:translate(4px,-8px)}}
+@media (prefers-reduced-motion:reduce){.pethop,.petz{animation:none}}
+.petcard{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;border:3px solid var(--gold);margin-top:10px}
+.petcard svg{width:110px;height:110px;background:var(--panel2);border:3px solid var(--line)}
+.petstages{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.petstages span{font-size:12px;border:2px solid var(--line);padding:2px 6px}.petstages span.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 25%,var(--panel))}
+.petline{margin-top:10px;font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 @keyframes pulse{50%{outline-color:var(--coral)}}
 .day:disabled{opacity:.35;cursor:default}.day.empty{background:transparent;border-style:dashed}
 .day.shielded{border:3px dashed #2fa8a0;background:color-mix(in srgb,#5fd3c6 26%,var(--panel2))}
@@ -213,7 +220,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
   <div class="card stats">
     <div class="lvl"><span class="n" id="lvlNum">1</span><div><h1 id="title">Novice</h1><div class="muted small" id="xpText">0 / 100 XP to next level</div></div></div>
     <div class="bar" style="margin-top:10px"><i id="xpBar" style="width:0"></i></div>
-    <div class="pillars" id="pillars"></div>
+    <div class="pillars" id="pillars"></div><div class="petline" id="petLine"></div>
     <p class="small muted" id="loadMsg" style="margin:12px 0 0">Loading your save…</p>
   </div>
 </div></section>
@@ -287,6 +294,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
   <section data-tab="armoury" hidden>
     <h2>Armoury & stable</h2>
     <p class="muted">Spend gold on gear and pets for your hero. Rare pieces only drop from chests: a perfect day gives a small chest, and finishing every weekly quest gives a big one.</p>
+    <div id="petCard"></div>
     <h3 style="margin-top:18px">Yours</h3><div class="items" id="owned"></div>
     <h3 style="margin-top:24px">Armour forge</h3><p class="small muted">Craft a helmet, chestplate and leggings. Each tier is made from the one before: leather, copper, iron, gold, emerald, sapphire, dragonbone, then celestial.</p><div class="items" id="shopArmour"></div>
     <h3 style="margin-top:24px">Enchanting</h3><p class="small muted">Learn an enchantment once, then put it on your helmet, armour or held item to make it glow.</p><div class="items" id="shopEnch"></div>
@@ -408,7 +416,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 21</p>
+      <p class="small muted" style="margin-top:16px">App version 22</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -662,9 +670,24 @@ function restScore(date){
 }
 function xpStart(){if(S.profile.xpFrom)return S.profile.xpFrom;let m=null;for(const [k,d] of Object.entries(S.days)){if(!/^\d{4}-\d\d-\d\d$/.test(k)||!d)continue;
   const own=d.sleep?.hours||d.diet?.meals||d.diet?.junkFree||d.tennis?.done||d.vitals?.steps||d.note||(d.gym?.done&&!d.gym?.hevy);if(own&&(!m||k<m))m=k}return m||today()}
+/* ---------- growing pets ---------- */
+const petNeed=n=>25*n*(n-1)/2,PET_MAX=30;
+const petLvOf=x=>{let l=1;while(l<PET_MAX&&x>=petNeed(l+1))l++;return l};
+const PET_STAGES=[{n:'Baby',from:1,s:.72},{n:'Young',from:5,s:.86},{n:'Grown',from:10,s:1},{n:'Elder',from:20,s:1.12}];
+const petStage=l=>[...PET_STAGES].reverse().find(x=>l>=x.from);
+function petOn(k,xf){const log=S.profile.petLog||[];let id;
+  if(!log.length)return S.profile.equipped?.pet||null;
+  if(k<log[0].from)id=null;for(const e of log)if(e.from<=k)id=e.id;return id||null}
+function setPet(id){const t=today(),log=(S.profile.petLog||[]).filter(e=>e.from!==t);
+  if(!S.profile.petLog?.length&&S.profile.equipped?.pet&&S.profile.equipped.pet!==id)log.push({id:S.profile.equipped.pet,from:'2000-01-01'});
+  log.push({id:id||null,from:t});log.sort((a,b)=>a.from<b.from?-1:1);S.profile.petLog=log}
+function petView(st){const id=S.profile.equipped?.pet;if(!id||!IT[id])return null;const p=st.pets[id]||{xp:0,good:null},lv=petLvOf(p.xp),stg=petStage(lv);
+  const gap=p.good?Math.round((parseYmd(today())-parseYmd(p.good))/864e5):99,mood=gap<=1?'happy':gap<=3?'okay':'sleepy';
+  return{id,name:IT[id].name,xp:p.xp,lv,stg,mood,gap,s:stg.s,elder:lv>=20}}
+const MOOD_TXT={happy:'Happy and bouncing',okay:'Doing fine',sleepy:'Sleepy. Log a good day to wake them up'};
 function compute(){
   const g=S.goals(),xf=xpStart(),allKeys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),keys=allKeys.filter(k=>k>=xf);
-  const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{},liftE:[0,0,0,0],liftUps:[]};
+  const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{},liftE:[0,0,0,0],liftUps:[],pets:{},petUps:[]};
   const owned=new Set((S.profile.owned||[]).filter(i=>IT[i]));
   const drop=(seed,chance,k)=>{const r=rng(hash(seed));let gold=0,item=null;if(r()<chance){const left=CHEST_POOL.filter(i=>!owned.has(i));if(left.length){item=left[Math.floor(r()*left.length)];owned.add(item);st.drops.push({date:k,item})}else gold+=60}return{gold,item}};
   let run=0,prev=null,wk=null,acc=null,wg=g;const T=today();st.xpFrom=xf;
@@ -694,6 +717,8 @@ function compute(){
       if(acc.boss){st.bossWins++;xp+=150;const r=bossDrop(ws,k);gold+=150+r.gold;if(r.item)items.push(r.item);wq.push('boss week beaten')}
       else{const r=drop('week'+ws,0.6,k);gold+=80+r.gold;if(r.item)items.push(r.item);wq.push('all quests')}
       if(st.shields<3){st.shields++;st.shieldsEarned++;wq.push('streak shield')}}
+    {const pid=petOn(k);if(pid&&IT[pid]){const P=st.pets[pid]??={xp:0,good:null},b0=petLvOf(P.xp);P.xp+=4+4*sc.hits+(sc.hits===3?6:0);if(sc.hits>=2)P.good=k;
+      const a0=petLvOf(P.xp);if(a0>b0){gold+=20*(a0-b0);st.petUps.push({date:k,id:pid,lv:a0});wq.push(IT[pid].name+' grew to Lv '+a0)}}}
     for(const p of PILLARS)st.px[p.k]+=Math.round(sc.x[p.k]*mult);
     st.xp+=xp;st.gold+=gold;
     if(sc.hits>=2)run++;else if(k!==T)miss(k);st.best=Math.max(st.best,run);prev=k;
@@ -753,7 +778,11 @@ function avatar(eq,opt={}){
   s+=R(48,27,4,3,skinD)+R(44,32,12,2,'#8a4b3a');
   if(get('head'))s+=gw('head',get('head').art());
   if(get('hand'))s+=gw('hand',get('hand').art());
-  if(get('pet'))s+=`<g transform="translate(76 76)">${get('pet').art()}</g>`;
+  if(get('pet')){const pv=opt.pet,sc=pv?.s||1,art=get('pet').art();
+    let g=`<g transform="translate(76 76) translate(20 38) scale(${sc}) translate(-20 -38)">${pv?.elder?`<g class="ench" style="--g:#ffd76a">${art}</g>`:art}</g>`;
+    if(pv?.mood==='happy')g=`<g class="pethop">${g}</g>`+R(98,62-Math.round(sc*8),2,2,'#ff5a7a')+R(102,62-Math.round(sc*8),2,2,'#ff5a7a')+R(97,64-Math.round(sc*8),8,2,'#ff5a7a')+R(98,66-Math.round(sc*8),6,2,'#ff5a7a')+R(100,68-Math.round(sc*8),2,2,'#ff5a7a');
+    if(pv?.mood==='sleepy')g+=`<g class="petz" fill="#eef0ff">${R(104,58,6,1,'#eef0ff')+R(108,59,1,1,'#eef0ff')+R(107,60,1,1,'#eef0ff')+R(106,61,1,1,'#eef0ff')+R(105,62,1,1,'#eef0ff')+R(104,63,6,1,'#eef0ff')}</g>`;
+    s+=g}
   return s;
 }
 function itemIcon(it){
@@ -801,7 +830,7 @@ function drawScene(st){
   for(const[x,c]of[[150,'#ffd23a'],[206,'#ff5a7a'],[300,'#ffd23a'],[8,'#ff5a7a']])s+=R(x,156,2,6,'#2f7a2f')+R(x-1,153,4,4,c);
   if(st.streak>0)s+=`<g transform="translate(274 146)">${R(-4,18,36,6,'rgba(255,170,60,.3)')}${R(0,20,28,5,'#6b4220')+R(4,16,20,5,'#7a4d26')}<g class="flame">${R(6,2,16,15,'#e2361f')+R(9,-4,10,8,'#ff8a1f')+R(11,-9,5,6,'#ffd23a')+R(10,6,8,10,'#ffd23a')}</g><text x="14" y="36" text-anchor="middle" font-family="Silkscreen,monospace" font-size="10" fill="#fff">${st.streak}</text></g>`;
   if(st.perfectToday)s+=`<g transform="translate(104 148)">${blk(0,6,26,16,'#8b5a2b','#5e3a18')+R(0,0,26,8,'#a86c35')+R(0,7,26,2,'#e0b13a')+R(10,5,6,7,'#e0b13a')}</g>`;
-  s+=`<svg x="96" y="50" width="140" height="150" viewBox="0 0 120 130" shape-rendering="crispEdges">${avatar(eq)}</svg>`;
+  s+=`<svg x="96" y="50" width="140" height="150" viewBox="0 0 120 130" shape-rendering="crispEdges">${avatar(eq,{pet:st?petView(st):null})}</svg>`;
   s+=R(126,186,68,12,'rgba(0,0,0,.5)')+`<text x="160" y="195" text-anchor="middle" font-family="Silkscreen,monospace" font-size="8" fill="#fff">${esc(S.goals().name)}</text>`;
   $('scene').innerHTML=s;
 }
@@ -1134,7 +1163,7 @@ function render(){
   $('xpBar').style.width=((st.xp-lo)/(hi-lo)*100)+'%';
   $('chipLvl').textContent='Lv '+L;$('chipGold').textContent=st.gold.toLocaleString()+' gold';$('chipStreak').textContent=st.streak+' day streak'+(st.weekStreak?' · '+st.weekStreak+' wk':'');$('chipShield').textContent=st.shields+' shield'+(st.shields===1?'':'s');$('chipShield').title='Streak shields save your streak on a missed day. Earn one for each week you finish every quest (max 3).';
   $('pillars').innerHTML=PILLARS.map(p=>{const x=st.px[p.k],l=levelOf(x,pNeed),a=pNeed(l),b=pNeed(l+1);return`<div class="pill"><span class="px" style="color:${p.c}">${p.name}</span><div class="bar"><i style="width:${(x-a)/(b-a)*100}%;background:${p.c}"></i></div><small>Lv ${l}</small></div>`}).join('');
-  drawScene(st);
+  drawScene(st);renderPetLine(st);
   if(tab==='armoury')renderArmoury(st);
   if(tab==='rewards')renderRewards(st);
   if(tab==='gym')renderGym(st);
@@ -1158,18 +1187,32 @@ function renderArmoury(st){
   $('shopArmour').innerHTML=['head','body','legs'].flatMap(sl=>{const ids=TIER_IDS[sl];let top=-1;ids.forEach((id,i)=>{if(owned.has(id))top=i});return ids.filter(id=>!owned.has(id)).map(id=>IT[id])}).map(card).join('')||'<p class="muted">You have every armour tier. Legend.</p>';
   $('shopEnch').innerHTML=ITEMS.filter(i=>i.slot==='ench').map(card).join('');
   const bySlot=sl=>ITEMS.filter(i=>i.slot===sl&&!i.tier&&!owned.has(i.id)).sort((a,b)=>(a.chest||a.boss?1:0)-(b.chest||b.boss?1:0)).map(card).join('')||'<p class="muted">You have them all.</p>';
-  $('shopPets').innerHTML=bySlot('pet');$('shopHead').innerHTML=bySlot('head');$('shopBody').innerHTML=bySlot('body');$('shopHand').innerHTML=bySlot('hand');$('shopBack').innerHTML=bySlot('back');
+  renderPetCard(st);$('shopPets').innerHTML=bySlot('pet');$('shopHead').innerHTML=bySlot('head');$('shopBody').innerHTML=bySlot('body');$('shopHand').innerHTML=bySlot('hand');$('shopBack').innerHTML=bySlot('back');
   $('chestItems').innerHTML=ITEMS.filter(i=>(i.chest||i.boss)&&!owned.has(i.id)).map(card).join('')||'<p class="muted">You found every chest item.</p>';
 }
 document.querySelector('[data-tab=armoury]').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.ready)return;
   if(b.dataset.buy){const it=IT[b.dataset.buy],st=compute();if(st.gold<it.cost||st.level<it.lvl||(it.req&&!st.owned.has(it.req)))return;
     S.profile.owned=[...(S.profile.owned||[]),it.id];S.profile.spent=[...(S.profile.spent||[]),{name:it.name,cost:it.cost,at:Date.now()}];
+    if(it.slot==='pet')setPet(it.id);
     if(it.slot!=='ench')S.profile.equipped={...(S.profile.equipped||{}),[it.slot]:it.id};
     saveProfile();toast(it.slot==='ench'?`Learned ${it.name}. Put it on a piece of gear below.`:`${it.req?'Upgraded to':'Got'} the ${it.name}`);return}
   if(b.dataset.ench){const sl=b.dataset.slot,ench={...(S.profile.ench||{})};if(ench[sl]===b.dataset.ench)delete ench[sl];else ench[sl]=b.dataset.ench;S.profile.ench=ench;saveProfile();return}
   S.profile.equipped={...(S.profile.equipped||{})};
-  if(b.dataset.equip){const it=IT[b.dataset.equip];S.profile.equipped[it.slot]=it.id;saveProfile()}
-  else if(b.dataset.unequip){delete S.profile.equipped[b.dataset.unequip];saveProfile()}});
+  if(b.dataset.equip){const it=IT[b.dataset.equip];if(it.slot==='pet')setPet(it.id);S.profile.equipped[it.slot]=it.id;saveProfile()}
+  else if(b.dataset.unequip){if(b.dataset.unequip==='pet')setPet(null);delete S.profile.equipped[b.dataset.unequip];saveProfile()}});
+function renderPetLine(st){const pv=petView(st),el=$('petLine');if(!pv){el.innerHTML='';return}
+  const a=petNeed(pv.lv),b=petNeed(pv.lv+1);
+  el.innerHTML=`<b>${esc(pv.name)}</b><span>${pv.stg.n} · Lv ${pv.lv}</span><span class="bar" style="flex:1;min-width:60px;height:8px"><i style="width:${pv.lv>=PET_MAX?100:(pv.xp-a)/(b-a)*100}%;background:#ff7aa8"></i></span><span class="muted">${pv.mood==='happy'?'♥ happy':pv.mood==='okay'?'okay':'z z sleepy'}</span>`}
+function renderPetCard(st){const pv=petView(st),el=$('petCard');
+  if(!pv){el.innerHTML=(st.owned&&[...st.owned].some(i=>IT[i]?.slot==='pet'))?'<p class="small muted">Equip a pet and it grows as you stay consistent.</p>':'';return}
+  const a=petNeed(pv.lv),b=petNeed(pv.lv+1),next=PET_STAGES.find(x=>x.from>pv.lv);
+  el.innerHTML=`<div class="card petcard"><svg viewBox="-4 -14 48 58" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(20 38) scale(${pv.s}) translate(-20 -38)">${pv.elder?`<g class="ench" style="--g:#ffd76a">${IT[pv.id].art()}</g>`:IT[pv.id].art()}</g></svg>
+  <div><h3 style="margin:0">${esc(pv.name)} · ${pv.stg.n}, Lv ${pv.lv}</h3>
+  <div class="bar" style="margin:8px 0 4px"><i style="width:${pv.lv>=PET_MAX?100:(pv.xp-a)/(b-a)*100}%;background:#ff7aa8"></i></div>
+  <p class="small" style="margin:0">${pv.lv>=PET_MAX?'Max level.':`${(b-pv.xp).toLocaleString()} bond XP to Lv ${pv.lv+1}`}${next?` · becomes <b>${next.n}</b> at Lv ${next.from}`:''}</p>
+  <p class="small" style="margin:6px 0 0"><b>Mood:</b> ${MOOD_TXT[pv.mood]}${pv.mood!=='happy'&&pv.gap<99?` (last good day ${pv.gap} days ago)`:''}.</p>
+  <div class="petstages">${PET_STAGES.map(x=>`<span class="${pv.stg===x?'on':''}">${x.n} ${x.from}+</span>`).join('')}</div>
+  <p class="small muted" style="margin:6px 0 0">Your equipped pet earns bond XP every day you log, more for good and perfect days. Each level gives 20 gold. Miss a few days and they get sleepy.</p></div></div>`}
 function renderRewards(st){
   const rw=S.profile.rewards||[];
   const sp=(S.profile.spent||[]).slice(-8).reverse();
