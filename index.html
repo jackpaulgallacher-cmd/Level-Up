@@ -162,10 +162,15 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
 .exbars i{display:block;width:100%;background:repeating-linear-gradient(0deg,var(--str) 0 8px,#c8443b 8px 10px)}.exbars span{font-size:11px;color:var(--muted)}
 .extab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.extab th,.extab td{text-align:left;padding:5px 4px;border-bottom:2px dashed var(--line)}.extab th{font-weight:700;color:var(--muted)}
 @media(max-width:760px){#gymGrid{grid-template-columns:minmax(0,1fr)!important}}
-.liftcharts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.lc{padding:12px}.lchead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0}.lchead .px{font-size:24px}
-.lchart{width:100%;display:block;overflow:visible}.lchart .ax{font-size:10px;fill:var(--muted);font-family:inherit}
-.ltip{position:absolute;z-index:60;background:var(--ink);color:var(--bg);padding:4px 8px;font-size:13px;pointer-events:none;width:160px;text-align:center}
+.liftcharts{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){.liftcharts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lc{padding:12px}.lchead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0}.lchead .small{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}.lchead .px{font-size:24px}
+.lchart{width:100%;height:auto;display:block;overflow:visible;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.lchart .ax{font-size:12px;fill:var(--muted)}.lchart .vl{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.lchart .gl{stroke:color-mix(in srgb,var(--ink) 12%,transparent);stroke-width:1}.lchart .base{stroke:var(--ink);stroke-width:2}
+.lchart .ln{fill:none;stroke:var(--str);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.lchart .area{fill:color-mix(in srgb,var(--str) 12%,transparent)}
+.lchart .pt{fill:var(--str);stroke:var(--panel);stroke-width:2}.lchart .ptl{fill:var(--str);stroke:var(--panel);stroke-width:3}.lchart .ptb{fill:var(--gold);stroke:var(--ink);stroke-width:2}
+.lchart .xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.ltip{position:absolute;z-index:60;background:var(--ink);color:var(--bg);padding:6px 10px;font:600 13px system-ui,sans-serif;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -377,7 +382,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 14</p>
+      <p class="small muted" style="margin-top:16px">App version 15</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -900,30 +905,42 @@ const KEY_LIFTS=[
 function liftSeries(test,sess){const by={};for(const ss of sess)for(const ex of ss.ex||[]){if(!test(liftKey(ex.n)))continue;
   for(const x of ex.sets){if(x.t==='warmup'||!(x.kg>0&&x.r>0))continue;const cur=by[ss.k];if(!cur||x.kg>cur.kg||(x.kg===cur.kg&&x.r>cur.r))by[ss.k]={k:ss.k,kg:x.kg,r:x.r,n:ex.n}}}
   return Object.values(by).sort((a,b)=>a.k<b.k?-1:1)}
-function liftChart(pts){
-  const W=320,H=150,L=40,Rr=10,T=12,B=24,t0=parseYmd(pts[0].k).getTime(),t1=parseYmd(pts[pts.length-1].k).getTime(),span=Math.max(1,t1-t0);
-  const kgs=pts.map(p=>p.kg),lo0=Math.min(...kgs),hi0=Math.max(...kgs),pad=Math.max(1,(hi0-lo0)*0.15),lo=Math.max(0,Math.floor(lo0-pad)),hi=Math.ceil(hi0+pad);
-  const X=p=>pts.length===1?(L+W-Rr)/2:L+(parseYmd(p.k).getTime()-t0)/span*(W-L-Rr),Y=v=>T+(1-(v-lo)/Math.max(1,hi-lo))*(H-T-B);
-  const ticks=[lo,Math.round((lo+hi)/2),hi];
-  let g=ticks.map(v=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}kg</text>`).join('');
-  const fmt=k=>parseYmd(k).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  g+=`<text x="${L}" y="${H-6}" class="ax">${fmt(pts[0].k)}</text>`+(pts.length>1?`<text x="${W-Rr}" y="${H-6}" text-anchor="end" class="ax">${fmt(pts[pts.length-1].k)}</text>`:'');
-  const path=pts.map((p,i)=>(i?'L':'M')+X(p).toFixed(1)+' '+Y(p.kg).toFixed(1)).join(' ');
-  g+=`<path d="${path}" fill="none" stroke="var(--str)" stroke-width="2" stroke-linejoin="round"/>`;
-  g+=pts.map(p=>`<rect x="${X(p)-4}" y="${Y(p.kg)-4}" width="8" height="8" fill="var(--str)" stroke="var(--panel)" stroke-width="2"/>`).join('');
-  g+=pts.map(p=>`<rect class="hit" x="${X(p)-10}" y="${T-6}" width="20" height="${H-T-B+12}" fill="transparent" data-tip="${esc(fmt(p.k)+': '+p.kg+'kg × '+p.r)}"/>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" class="lchart" role="img" aria-label="Heaviest set over time">${g}</svg>`}
+function niceTicks(lo,hi,n=4){const span=Math.max(1,hi-lo),raw=span/n,mag=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw)||mag*10;
+  const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st,t=[];for(let v=a;v<=b+1e-9;v+=st)t.push(Math.round(v*10)/10);return t}
+function liftChart(pts,W){
+  const H=Math.round(Math.min(280,Math.max(200,W*0.5))),L=52,Rr=16,T=22,B=34,t0=parseYmd(pts[0].k).getTime(),t1=parseYmd(pts[pts.length-1].k).getTime(),span=Math.max(1,t1-t0);
+  const kgs=pts.map(p=>p.kg),ticks=niceTicks(Math.min(...kgs),Math.max(...kgs)),lo=ticks[0],hi=ticks[ticks.length-1];
+  const X=p=>pts.length===1?(L+W-Rr)/2:L+(parseYmd(p.k).getTime()-t0)/span*(W-L-Rr),Y=v=>T+(1-(v-lo)/Math.max(1e-9,hi-lo))*(H-T-B);
+  const fmt=(k,o)=>parseYmd(k).toLocaleDateString(undefined,o||{day:'numeric',month:'short'});
+  let g=ticks.map(v=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}kg</text>`).join('');
+  const nx=Math.max(2,Math.min(5,Math.floor((W-L-Rr)/90)));
+  if(pts.length>1)for(let i=0;i<nx;i++){const t=t0+span*i/(nx-1),k=ymd(new Date(t)),x=L+(t-t0)/span*(W-L-Rr);
+    g+=`<line x1="${x}" x2="${x}" y1="${H-B}" y2="${H-B+5}" class="gl"/><text x="${x}" y="${H-B+19}" text-anchor="${i===0?'start':i===nx-1?'end':'middle'}" class="ax">${fmt(k,span>300*864e5?{month:'short',year:'2-digit'}:{day:'numeric',month:'short'})}</text>`}
+  else g+=`<text x="${X(pts[0])}" y="${H-B+19}" text-anchor="middle" class="ax">${fmt(pts[0].k)}</text>`;
+  g+=`<line x1="${L}" x2="${W-Rr}" y1="${H-B}" y2="${H-B}" class="base"/>`;
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p).toFixed(1)+' '+Y(p.kg).toFixed(1)).join(' ');
+  g+=`<path d="${line} L${X(pts[pts.length-1]).toFixed(1)} ${H-B} L${X(pts[0]).toFixed(1)} ${H-B}Z" class="area"/><path d="${line}" class="ln"/>`;
+  const best=pts.reduce((m,p)=>p.kg>m.kg?p:m,pts[0]),last=pts[pts.length-1],big=pts.length<=30;
+  g+=pts.map(p=>(p===best&&best.kg>last.kg)||p===last?'':`<circle cx="${X(p)}" cy="${Y(p.kg)}" r="${big?4:2.5}" class="pt"/>`).join('');
+  const lab=(p,txt,cls)=>{const x=X(p),y=Y(p.kg),anchor=x>W-80?'end':x<L+40?'start':'middle';return`<circle cx="${x}" cy="${y}" r="6" class="${cls}"/><text x="${x}" y="${y-12}" text-anchor="${anchor}" class="vl">${txt}</text>`};
+  if(best.kg>last.kg)g+=lab(best,'Best '+best.kg+'kg','ptb');
+  g+=lab(last,last.kg+'kg','ptl');
+  g+=`<line class="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" visibility="hidden"/>`;
+  g+=pts.map((p,i)=>{const x=X(p),l=i?(X(pts[i-1])+x)/2:L,r=i<pts.length-1?(X(pts[i+1])+x)/2:W-Rr;return`<rect class="hit" x="${l}" y="${T}" width="${Math.max(1,r-l)}" height="${H-T-B}" fill="transparent" data-x="${x}" data-tip="${esc(fmt(p.k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+p.kg+'kg × '+p.r)}"/>`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="lchart" role="img" aria-label="Heaviest set over time, from ${pts[0].kg}kg to ${last.kg}kg">${g}</svg>`}
 function renderLiftCharts(sess){
+  const cw=$('liftCharts').clientWidth||900,cols=cw>=860?2:1,W=Math.max(280,Math.floor((cw-(cols-1)*12)/cols)-30);
   $('liftCharts').innerHTML=KEY_LIFTS.map(d=>{const pts=liftSeries(d.test,sess);
     if(!pts.length){const names=[...new Set(sess.flatMap(ss=>(ss.ex||[]).map(ex=>ex.n)))];
       return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">${names.length?'No matching exercise in your workouts yet.':sess.length?'Your workouts were imported before set details were saved. Tap Import full history on the Health sync tab to fill them in.':'No workouts yet. Add your Hevy key on the Health sync tab.'}</p></div>`}
     const a=pts[0],z=pts[pts.length-1],best=pts.reduce((m,p)=>p.kg>m.kg?p:m,a),diff=Math.round((z.kg-a.kg)*10)/10;
     return`<div class="card lc"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(d.name)}</b><span class="small muted">${pts.length} workout${pts.length>1?'s':''}</span></div>
       <div class="lchead"><span class="px">${z.kg}kg</span><span class="small">latest · best ${best.kg}kg × ${best.r}${pts.length>1?` · <b>${diff>0?'+':''}${diff}kg</b> since ${parseYmd(a.k).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}</span></div>
-      ${liftChart(pts)}</div>`}).join('');
+      ${liftChart(pts,W)}</div>`}).join('');
 }
-$('liftCharts').addEventListener('pointerover',e=>{const h=e.target.closest('.hit');const tip=$('ltip');if(!h){tip.hidden=true;return}tip.textContent=h.dataset.tip;tip.hidden=false;const r=h.getBoundingClientRect();tip.style.left=Math.min(innerWidth-170,Math.max(8,r.left+r.width/2-80))+'px';tip.style.top=(r.top+scrollY-34)+'px'});
-$('liftCharts').addEventListener('pointerleave',()=>{$('ltip').hidden=true});
+$('liftCharts').addEventListener('pointerover',e=>{const h=e.target.closest('.hit');const tip=$('ltip');document.querySelectorAll('.lchart .xh').forEach(l=>l.setAttribute('visibility','hidden'));if(!h){tip.hidden=true;return}const xh=h.closest('svg').querySelector('.xh');xh.setAttribute('x1',h.dataset.x);xh.setAttribute('x2',h.dataset.x);xh.setAttribute('visibility','visible');tip.textContent=h.dataset.tip;tip.hidden=false;const r=h.getBoundingClientRect();tip.style.left=Math.min(innerWidth-120,Math.max(120,r.left+r.width/2))+'px';tip.style.top=(r.top+scrollY-40)+'px'});
+$('liftCharts').addEventListener('pointerleave',()=>{$('ltip').hidden=true;document.querySelectorAll('.lchart .xh').forEach(l=>l.setAttribute('visibility','hidden'))});
+let lcW=0;addEventListener('resize',()=>{const w=$('liftCharts').clientWidth;if(tab==='gym'&&Math.abs(w-lcW)>40){lcW=w;renderLiftCharts(gymSessions())}});
 
 /* ---------- gym tab ---------- */
 let gymShow=10,exSel='';
