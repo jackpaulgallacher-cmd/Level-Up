@@ -11,6 +11,8 @@ create table if not exists public.levelup_friends (
   created_at timestamptz not null default now(),
   primary key (user_id, friend_id)
 );
+grant select, insert, update, delete on public.levelup_public to authenticated;
+grant select on public.levelup_friends to authenticated;
 alter table public.levelup_public enable row level security;
 alter table public.levelup_friends enable row level security;
 
