@@ -157,6 +157,12 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
 .gsess{margin-bottom:10px;padding:12px}.gsess summary{cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .gex{border-top:2px dashed var(--line);padding:8px 0}.gex:first-of-type{margin-top:8px}
 .gsets{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.gsets span{font-size:14px;padding:3px 8px;border:2px solid var(--line);background:var(--panel2)}.gsets span.wu{opacity:.6}
+.slv{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.slc{border:3px solid var(--line);padding:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--panel)}
+.slb{width:54px;height:54px;display:grid;place-items:center;border:4px solid;font-family:'Pixelify Sans',monospace;font-size:24px;font-weight:700;grid-row:span 3;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.25)}
+.slc .bar{height:10px}.slc .small{line-height:1.3}
+.wrv{border-color:var(--gold)}.wrv h3{margin:0}.wrq{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:10px 0}
+.wrq div{border:3px solid var(--line);padding:6px 8px;font-size:14px}.wrq div.ok{border-color:var(--ten)}.wrq b{font-family:Silkscreen,monospace;font-size:13px}
 .prtag{font-family:Silkscreen,monospace;font-size:12px;background:var(--gold);color:#1b1d3a;padding:2px 6px}
 .exbars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:3px solid var(--ink)}.exbars>div{flex:1;max-width:44px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .exbars i{display:block;width:100%;background:repeating-linear-gradient(0deg,var(--str) 0 8px,#c8443b 8px 10px)}.exbars span{font-size:11px;color:var(--muted)}
@@ -202,6 +208,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
 <main class="wrap">
   <!-- TODAY -->
   <section data-tab="today">
+    <div id="weekReview"></div>
     <div class="row" style="justify-content:space-between;margin-bottom:14px">
       <h2 style="margin:0">Daily log</h2>
       <div class="row"><button id="prevDay" aria-label="Previous day">‹</button><input type="date" id="logDate" style="width:auto"><button id="nextDay" aria-label="Next day">›</button></div>
@@ -252,6 +259,8 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
     <h2>Gym log</h2>
     <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under Health sync and your workouts fill in here automatically.</p>
     <div class="recapgrid" id="gymStats"></div>
+    <h3 style="margin-top:20px">Strength levels <span class="small muted" id="strTotal"></span></h3><p class="small muted" style="margin:0 0 8px">Each key lift levels up as your estimated one-rep max climbs. Every level gained earns 40 XP and 15 gold. Ranks follow the armour tiers, Leather up to Celestial, every 4 levels.</p>
+    <div class="slv" id="strLevels"></div>
     <h3 style="margin-top:20px">Key lifts</h3><p class="small muted" style="margin:0 0 8px">Heaviest working set each workout. Hover or tap a point for details. They update as new workouts come in.</p>
     <div class="seg rangeseg" id="lcRange" role="group" aria-label="Time range"><button type="button" data-r="all">All time</button><button type="button" data-r="365">Year</button><button type="button" data-r="91">3 months</button><button type="button" data-r="30">Month</button><button type="button" data-r="7">Week</button></div>
     <div class="liftcharts" id="liftCharts"></div>
@@ -292,6 +301,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <div class="card"><h3>Totals</h3><div id="totals"></div></div>
       <div class="card"><h3>Gym PRs</h3><div id="prList"></div></div>
     </div>
+    <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Weekly review: <span id="revName"></span></h3><div class="row"><button id="revPrev" type="button" aria-label="Previous week">‹</button><button id="revNext" type="button" aria-label="Next week">›</button></div></div><div id="revBody" style="margin-top:12px"></div></div>
     <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Monthly recap: <span id="recapName"></span></h3><div class="row"><button id="recapPrev" type="button" aria-label="Previous month">‹</button><button id="recapNext" type="button" aria-label="Next month">›</button></div></div><div id="recapBody" style="margin-top:12px"></div></div>
   </section>
 
@@ -384,7 +394,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 19</p>
+      <p class="small muted" style="margin-top:16px">App version 20</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -640,10 +650,11 @@ function xpStart(){if(S.profile.xpFrom)return S.profile.xpFrom;let m=null;for(co
   const own=d.sleep?.hours||d.diet?.meals||d.diet?.junkFree||d.tennis?.done||d.vitals?.steps||d.note||(d.gym?.done&&!d.gym?.hevy);if(own&&(!m||k<m))m=k}return m||today()}
 function compute(){
   const g=S.goals(),xf=xpStart(),allKeys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),keys=allKeys.filter(k=>k>=xf);
-  const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{}};
+  const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{},liftE:[0,0,0,0],liftUps:[]};
   const owned=new Set((S.profile.owned||[]).filter(i=>IT[i]));
   const drop=(seed,chance,k)=>{const r=rng(hash(seed));let gold=0,item=null;if(r()<chance){const left=CHEST_POOL.filter(i=>!owned.has(i));if(left.length){item=left[Math.floor(r()*left.length)];owned.add(item);st.drops.push({date:k,item})}else gold+=60}return{gold,item}};
   let run=0,prev=null,wk=null,acc=null,wg=g;const T=today();st.xpFrom=xf;
+  for(const k of allKeys){if(k>=xf||k>T)break;const e=dayKeyLiftE(S.days[k]);e.forEach((v,i)=>{if(v>st.liftE[i])st.liftE[i]=v})}
   for(const k of allKeys){if(k>=xf)break;for(const l of S.days[k]?.gym?.done?(S.days[k].gym.lifts||[]):[]){const n=liftKey(l.n),kg=+l.kg,r=+l.reps||1;if(!n||!(kg>0))continue;const e=e1rm(kg,r);if(!st.lifts[n]||e>st.lifts[n].e)st.lifts[n]={n:l.n.trim(),kg,reps:r,e,date:k}}}
   const miss=m=>{if(run>0&&st.shields>0){st.shields--;st.shielded.push(m)}else run=0};
   const bossDrop=(ws,k)=>{const left=BOSS_POOL.filter(i=>!owned.has(i));if(!left.length)return{gold:150,item:null};const item=left[hash('boss'+ws)%left.length];owned.add(item);st.drops.push({date:k,item});return{gold:0,item}};
@@ -660,6 +671,8 @@ function compute(){
     for(const l of d.gym?.done?(d.gym.lifts||[]):[]){const n=liftKey(l.n),kg=+l.kg,r=+l.reps||1;if(!n||!(kg>0))continue;const e=e1rm(kg,r),b=st.lifts[n];
       if(b&&e>b.e+0.01){xp+=30;gold+=10;st.prs.push({date:k,n:l.n.trim(),kg,reps:r});wq.push('PR: '+l.n.trim())}
       if(!b||e>b.e)st.lifts[n]={n:l.n.trim(),kg,reps:r,e,date:k}}
+    {const e=dayKeyLiftE(d);e.forEach((v,i)=>{if(!(v>st.liftE[i]))return;const b=liftLvOf(i,st.liftE[i]),a=liftLvOf(i,v);st.liftE[i]=v;
+      if(b>0&&a>b){const n=a-b;xp+=40*n;gold+=15*n;st.px.str+=40*n;st.liftUps.push({date:k,i,lv:a});wq.push(KEY_LIFTS[i].short+' Lv '+a)}})}
     for(const q of WQ){const v=q.val(acc),gl=q.goal(wg),s2=q.stretch(wg);
       if(!acc.done[q.id]&&v>=gl){acc.done[q.id]=k;xp+=100;gold+=40;wq.push(q.name)}
       if(s2&&!acc.bonus[q.id]&&v>=s2){acc.bonus[q.id]=k;xp+=50;gold+=20;wq.push(q.name+' bonus')}}
@@ -900,10 +913,61 @@ setInterval(checkRemind,60000);setTimeout(checkRemind,4000);
 
 /* ---------- key lift charts ---------- */
 const KEY_LIFTS=[
- {name:'Incline dumbbell bench press',test:n=>/incline/.test(n)&&/press/.test(n)&&/(dumbbell|\bdb\b)/.test(n)},
- {name:'Incline dumbbell curl',test:n=>/incline/.test(n)&&/curl/.test(n)},
- {name:'Tricep pushdown',test:n=>/tricep/.test(n)&&/push ?down/.test(n)},
- {name:'Lat pulldown',test:n=>/\blat\b/.test(n)&&/pull ?down/.test(n)}];
+ {name:'Incline dumbbell bench press',short:'Incline DB bench',test:n=>/incline/.test(n)&&/press/.test(n)&&/(dumbbell|\bdb\b)/.test(n)},
+ {name:'Incline dumbbell curl',short:'Incline curl',test:n=>/incline/.test(n)&&/curl/.test(n)},
+ {name:'Tricep pushdown',short:'Pushdown',test:n=>/tricep/.test(n)&&/push ?down/.test(n)},
+ {name:'Lat pulldown',short:'Lat pulldown',test:n=>/\blat\b/.test(n)&&/pull ?down/.test(n)}];
+/* ---------- strength levels ---------- */
+// level from best estimated 1RM (kg); dumbbell lifts are per dumbbell, as Hevy logs them
+const LIFT_LV=[{base:8,step:1.5},{base:4,step:0.75},{base:10,step:2.5},{base:20,step:3.5}],LV_MAX=40;
+function liftLvOf(i,e){return e>0?Math.max(1,Math.min(LV_MAX,Math.floor((e-LIFT_LV[i].base)/LIFT_LV[i].step+1e-9)+1)):0}
+const liftLvNeed=(i,l)=>LIFT_LV[i].base+(l-1)*LIFT_LV[i].step;
+const lvTier=l=>TIER_ORDER[Math.min(7,Math.floor((Math.max(1,l)-1)/4))];
+const LV_INK={leather:'#fff',copper:'#1b1d3a',iron:'#1b1d3a',gold:'#1b1d3a',emerald:'#1b1d3a',sapphire:'#fff',bone:'#f0d9ff',celestial:'#1b1d3a'};
+function dayKeyLiftE(d){const out=[0,0,0,0];if(!d?.gym?.done)return out;const sets=[];
+  if(d.gym.sessions?.length){for(const ss of d.gym.sessions)for(const ex of ss.ex||[])for(const x of ex.sets||[])if(x.t!=='warmup'&&x.kg>0&&x.r>0)sets.push([liftKey(ex.n),x.kg,x.r])}
+  else for(const l of d.gym.lifts||[])if(+l.kg>0)sets.push([liftKey(l.n),+l.kg,+l.reps||1]);
+  for(const [n,kg,r] of sets)KEY_LIFTS.forEach((K,i)=>{if(K.test(n))out[i]=Math.max(out[i],e1rm(kg,r))});return out}
+function renderStrength(st){
+  const tot=st.liftE.reduce((a,e,i)=>a+liftLvOf(i,e),0);$('strTotal').textContent=tot?'· total Lv '+tot:'';
+  $('strLevels').innerHTML=KEY_LIFTS.map((K,i)=>{const e=st.liftE[i],l=liftLvOf(i,e);
+    if(!l)return`<div class="slc"><div class="slb" style="background:var(--panel);border-color:var(--line);color:var(--muted)">?</div><b>${esc(K.name)}</b><span class="small muted">No sets yet. Your first one sets your starting level.</span></div>`;
+    const t=lvTier(l),[c,d]=TIER[t],a=liftLvNeed(i,l),b=liftLvNeed(i,l+1),pc=l>=LV_MAX?100:Math.min(100,(e-a)/(b-a)*100),up=Math.max(0.1,Math.round((b-e)*10)/10);
+    const nextRank=l<LV_MAX&&Math.ceil(l/4)*4+1<=LV_MAX&&lvTier(Math.ceil(l/4)*4+1)!==t?TIER_NAME[lvTier(Math.ceil(l/4)*4+1)]+' at Lv '+(Math.ceil(l/4)*4+1):'';
+    return`<div class="slc"><div class="slb" style="background:${c};border-color:${d};color:${LV_INK[t]}">${l}</div><b>${esc(K.name)}</b><span class="small"><b>${TIER_NAME[t]}</b> rank · est. 1RM ${Math.round(e*10)/10}kg</span>
+      <div><div class="bar"><i style="width:${pc}%;background:${t==='celestial'?TIER[t][3]:c}"></i></div><span class="small muted">${l>=LV_MAX?'Max level!':`+${up}kg est. 1RM to Lv ${l+1}${nextRank?' · '+nextRank:''}`}</span></div></div>`}).join('')}
+/* ---------- weekly review ---------- */
+function weekReview(st,ws){
+  const we=addDays(ws,6),acc=st.weeks[ws],ks=Object.keys(st.byDay).filter(k=>k>=ws&&k<=we).sort();
+  if(!acc||!ks.length)return'<p class="muted">Nothing logged that week.</p>';
+  const wg=weekGoals(S.goals(),ws),D=k=>S.days[k]||{},sum=f=>ks.reduce((a,k)=>a+f(k),0);
+  const xp=sum(k=>st.byDay[k].xp),gold=sum(k=>st.byDay[k].gold),pws=addDays(ws,-7),pxp=[...Array(7)].reduce((a,_,i)=>a+(st.byDay[addDays(pws,i)]?.xp||0),0);
+  const sl=ks.map(k=>+D(k).sleep?.hours).filter(h=>h>0),slAvg=sl.length?Math.round(sl.reduce((a,b)=>a+b,0)/sl.length*10)/10:null;
+  const qs=WQ.map(q=>({q,v:q.val(acc),g:q.goal(wg),ok:!!acc.done[q.id]})),nDone=qs.filter(x=>x.ok).length;
+  const f=(q,v)=>q.fmt?q.fmt(v):v;
+  const sess=gymSessions().filter(x=>x.k>=ws&&x.k<=we),lifts=KEY_LIFTS.map(K=>{const p=liftSeries(K.test,sess);if(!p.length)return null;const b=p.reduce((m,x)=>x.kg>m.kg||(x.kg===m.kg&&x.r>m.r)?x:m,p[0]);return`${esc(K.short)} ${b.kg}kg × ${b.r}`}).filter(Boolean);
+  const prs=st.prs.filter(p=>p.date>=ws&&p.date<=we),ups=st.liftUps.filter(u=>u.date>=ws&&u.date<=we),drops=st.drops.filter(d=>d.date>=ws&&d.date<=we),shielded=st.shielded.filter(k=>k>=ws&&k<=we);
+  const weak=qs.filter(x=>!x.ok).sort((a,b)=>a.v/a.g-b.v/b.g)[0];
+  const tile=(a,b)=>`<div class="rt"><b class="px">${a}</b><span>${b}</span></div>`;
+  const verdict=acc.full?(acc.boss?'Boss week beaten. Legendary.':'All four quests done. Brilliant week.'):nDone===3?'3 of 4 quests done. So close.':nDone?nDone+' of 4 quests done.':'No quests finished that week. Fresh start now.';
+  return`<p style="margin:0 0 4px"><b>${verdict}</b>${acc.boss?' (boss week)':''} ${pxp?`<span class="small muted">${xp>=pxp?'+':''}${(xp-pxp).toLocaleString()} XP vs the week before.</span>`:''}</p>
+  <div class="wrq">${qs.map(x=>`<div class="${x.ok?'ok':''}"><b>${x.ok?'✔':'✘'} ${esc(x.q.name)}</b><br>${f(x.q,x.v)} / ${f(x.q,x.g)}</div>`).join('')}</div>
+  <div class="recapgrid">${tile(ks.length+'/7','days logged')}${tile(xp.toLocaleString(),'XP earned')}${tile(gold.toLocaleString(),'gold earned')}${tile(slAvg==null?'–':slAvg+'h','average sleep')}${tile(fmtK(sum(k=>steps(D(k)))),'steps')}${tile(sum(k=>st.byDay[k].hits===3?1:0),'perfect days')}</div>
+  ${lifts.length?`<p><b>Key lifts:</b> ${lifts.join(' · ')}</p>`:''}
+  ${ups.length?`<p><b>Strength levels:</b> ${ups.map(u=>esc(KEY_LIFTS[u.i].short)+' reached Lv '+u.lv).join(', ')}.</p>`:''}
+  ${prs.length?`<p><b>PRs:</b> ${prs.slice(-5).map(p=>esc(p.n)+' '+p.kg+'kg × '+p.reps).join(', ')}.</p>`:''}
+  ${drops.length?`<p><b>Loot:</b> ${drops.map(d=>esc(IT[d.item].name)).join(', ')}.</p>`:''}
+  ${shielded.length?`<p class="small muted">A streak shield saved ${shielded.length} missed day${shielded.length>1?'s':''}.</p>`:''}
+  <p style="margin-bottom:0"><b>Focus this week:</b> ${weak?`${esc(weak.q.name)}. You got ${f(weak.q,weak.v)} of ${f(weak.q,weak.g)} last time.`:'Same again. Keep the run going.'}</p>`}
+const wkLabel=ws=>parseYmd(ws).toLocaleDateString(undefined,{day:'numeric',month:'short'})+' to '+parseYmd(addDays(ws,6)).toLocaleDateString(undefined,{day:'numeric',month:'short'});
+function renderTodayReview(st){const ws=addDays(weekStart(today()),-7),el=$('weekReview');
+  if(!st.weeks[ws]||S.profile.reviewSeen===ws){el.innerHTML='';return}
+  el.innerHTML=`<div class="card wrv" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3>Weekly review: ${wkLabel(ws)}</h3><button type="button" id="revDone">Got it</button></div><div style="margin-top:10px">${weekReview(st,ws)}</div></div>`}
+$('weekReview').addEventListener('click',e=>{if(e.target.id!=='revDone'||!S.ready)return;S.profile.reviewSeen=addDays(weekStart(today()),-7);saveProfile()});
+let revWs=null;
+function renderReview(st){if(!revWs)revWs=addDays(weekStart(today()),-7);$('revName').textContent=wkLabel(revWs);$('revNext').disabled=revWs>=weekStart(today());$('revBody').innerHTML=weekReview(st,revWs)}
+$('revPrev').addEventListener('click',()=>{revWs=addDays(revWs,-7);renderReview(compute())});
+$('revNext').addEventListener('click',()=>{revWs=addDays(revWs,7);renderReview(compute())});
 function liftSeries(test,sess){const by={};for(const ss of sess)for(const ex of ss.ex||[]){if(!test(liftKey(ex.n)))continue;
   for(const x of ex.sets){if(x.t==='warmup'||!(x.kg>0&&x.r>0))continue;const cur=by[ss.k];if(!cur||x.kg>cur.kg||(x.kg===cur.kg&&x.r>cur.r))by[ss.k]={k:ss.k,kg:x.kg,r:x.r,n:ex.n}}}
   return Object.values(by).sort((a,b)=>a.k<b.k?-1:1)}
@@ -959,7 +1023,7 @@ function exHistory(sess){const H={};for(const ss of [...sess].reverse())for(cons
   let best=null,vol=0,reps=0;for(const x of work){if(x.kg>0&&x.r>0){vol+=x.kg*x.r;const e=e1rm(x.kg,x.r);if(!best||e>best.e)best={kg:x.kg,r:x.r,e}}if(x.r>0)reps+=x.r}
   (H[key]??={n:ex.n,rows:[]}).rows.push({k:ss.k,sets:work.length,reps,vol:Math.round(vol),best})}return H}
 function renderGym(st){
-  const sess=gymSessions();renderLiftCharts(sess);const t=today(),ws=weekStart(t),ms=t.slice(0,8)+'01';
+  const sess=gymSessions();renderStrength(st);renderLiftCharts(sess);const t=today(),ws=weekStart(t),ms=t.slice(0,8)+'01';
   const volOf=ss=>Math.round((ss.ex||[]).reduce((a,ex)=>a+ex.sets.filter(x=>x.t!=='warmup').reduce((b,x)=>b+(x.kg>0&&x.r>0?x.kg*x.r:0),0),0));
   const setsOf=ss=>(ss.ex||[]).reduce((a,ex)=>a+ex.sets.filter(x=>x.t!=='warmup').length,0);
   const wk=sess.filter(x=>x.k>=ws),mo=sess.filter(x=>x.k>=ms);
@@ -1060,10 +1124,10 @@ function render(){
   if(tab==='armoury')renderArmoury(st);
   if(tab==='rewards')renderRewards(st);
   if(tab==='gym')renderGym(st);
-  if(tab==='history'){renderHistory(st);renderRecap(st);renderPRs(st)}
+  if(tab==='history'){renderHistory(st);renderReview(st);renderRecap(st);renderPRs(st)}
   if(tab==='settings')fillGoals();
   if(tab==='feel')renderFeel();
-  if(tab==='today')preview();
+  if(tab==='today'){renderTodayReview(st);preview()}
 }
 function renderArmoury(st){
   const eq=S.profile.equipped||{},owned=st.owned,ench=S.profile.ench||{};
