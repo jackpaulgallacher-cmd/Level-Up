@@ -746,7 +746,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 51</p>
+      <p class="small muted" style="margin-top:16px">App version 52</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5247,7 +5247,7 @@ let gid=0;
 /* ---------- game data ---------- */
 const PILLARS=[{k:'str',name:'Strength',c:'var(--str)'},{k:'ten',get name(){return SPN()},c:'var(--ten)'},{k:'fuel',name:'Fuel',c:'var(--fuel)'},{k:'rest',name:'Rest',c:'var(--rest)'}];
 const TITLES=[[1,'Novice'],[3,'Apprentice'],[5,'Squire'],[8,'Knight'],[12,'Champion'],[18,'Warlord'],[25,'Legend'],[35,'Mythic']];
-const DEFAULT_GOALS={sleepH:8,bed:'23:00',wSteps:50000,wGym:2,wGym2:3,wTen:2,wTen2:3,wEat:6,name:'Jack',remind:'20:00',sport:'tennis'};
+const DEFAULT_GOALS={sleepH:8,bed:'23:00',wSteps:50000,wGym:2,wGym2:3,wTen:2,wTen2:3,wEat:6,name:'',remind:'20:00',sport:'tennis'};
 const SPORTS={tennis:{n:'Tennis',ic:'ten',kinds:['Drills','Lesson','Match','Serve practice','Hitting'],def:'Hitting',hk:['Tennis','Pickleball','Squash','Badminton','TableTennis']},
   running:{n:'Running',ic:'run',kinds:['Easy run','Long run','Intervals','Tempo','Parkrun','Race'],def:'Easy run',hk:['Running']},
   swimming:{n:'Swimming',ic:'swim',kinds:['Laps','Drills','Open water','Lesson'],def:'Laps',hk:['Swimming']},
@@ -5561,7 +5561,7 @@ function compute(){
 const LS='levelup-save-v1';
 const PEND='levelup-pending',CFG=window.LEVELUP_CONFIG||{};
 const S={days:{},profile:{},ready:false,sb:null,user:null,queue:{},pending:new Set((()=>{try{return JSON.parse(localStorage.getItem(PEND)||'[]')}catch(e){return[]}})()),
-  goals(){const g={...DEFAULT_GOALS,...(this.profile.goals||{})};if(!g.name||g.name==='Hero')g.name='Jack';return g},
+  goals(){const g={...DEFAULT_GOALS,...(this.profile.goals||{})};if(g.name==='Hero')g.name='';return g},
   cache(){try{localStorage.setItem(LS,JSON.stringify({days:this.days,profile:this.profile}))}catch(e){}},
   savePend(){try{localStorage.setItem(PEND,JSON.stringify([...this.pending]))}catch(e){}},
   async save(key){this.cache();if(!this.sb||!this.user)return;this.pending.add(key);this.savePend();
@@ -5627,7 +5627,7 @@ function heroState(st){const eq=S.profile.equipped||{},g=s=>IT[eq[s]]&&IT[eq[s]]
   const E=S.profile.ench||{};for(const k in E)if(g(k)&&IT[E[k]]?.glow)o.ench[k]=IT[E[k]].glow;return o}
 function drawScene3D(st){if(H3fail||!window.Hero3D?.ok)return false;const el=$('scene3d');
   try{if(!H3){H3=Hero3D.stage(el,{});el.addEventListener('pointerdown',()=>el.classList.add('touched'),{once:true})}H3.set(heroState(st));const g=!!S.days[today()]?.gym?.done;if(S.ready){if(H3gym===false&&g)setTimeout(()=>H3.cheer&&H3.cheer(),400);H3gym=g}}catch(e){console.warn('3D off',e);H3fail=true;el.hidden=true;$('scene').style.display='';return false}
-  el.hidden=false;$('scene').style.display='none';$('s3name').textContent=S.goals().name||'Jack';$('s3streak').textContent=st.streak>0?st.streak+' day streak':'';return true}
+  el.hidden=false;$('scene').style.display='none';$('s3name').textContent=S.goals().name||'Hero';$('s3streak').textContent=st.streak>0?st.streak+' day streak':'';return true}
 function thumbArgs(it){if(!['head','body','legs','hand','back','pet'].includes(it.slot))return null;
   if(it.tier)return[it.slot,it.id,it.tier];if(it.id==='titanhelm')return['head',it.id,'titan'];return[it.slot,it.id,'']}
 function hydrate3D(root){if(!window.Hero3D?.ok)return;(root||document).querySelectorAll('[data-i3d]').forEach(n=>{const [k,id,t]=n.dataset.i3d.split('|');n.removeAttribute('data-i3d');
@@ -5790,7 +5790,7 @@ $('notifBtn').addEventListener('click',async()=>{if(!('Notification' in self)){$
 function checkRemind(){if(!S.ready)return;const g=S.goals(),t=today(),now=new Date(),[hh,mm]=(g.remind||'20:00').split(':').map(Number);
   if(now.getHours()*60+now.getMinutes()<hh*60+mm||S.days[t])return;
   let k='';try{k=localStorage.getItem('levelup-reminded')||''}catch(e){}if(k===t)return;try{localStorage.setItem('levelup-reminded',t)}catch(e){}
-  toast('Reminder: log today to keep your '+compute().streak+' day streak going');
+  {const sk=compute().streak;toast(sk>0?'Reminder: log today to keep your '+sk+' day streak going':'Reminder: log today to start a streak')}
   if(self.Notification&&Notification.permission==='granted'){try{new Notification('Level Up',{body:'Time to log your day and keep your streak going.'})}catch(e){navigator.serviceWorker?.ready.then(r=>r.showNotification('Level Up',{body:'Time to log your day and keep your streak going.'})).catch(()=>{})}}}
 setInterval(checkRemind,60000);setTimeout(checkRemind,4000);
 
@@ -6068,6 +6068,7 @@ function render(){
   if(tab==='gym')renderGym(st);
   if(tab==='history'){renderHistory(st);renderReview(st);renderRecap(st);renderPRs(st)}
   if(tab==='settings'){fillGoals();paint3D()}
+  setTimeout(askName,800);
   applySport();
   if(tab==='feel')renderFeel();
   if(tab==='friends')renderFriends(st);
@@ -6339,7 +6340,7 @@ $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)
 function fillGoals(){if(document.activeElement?.closest('#goalForm'))return;const g=S.goals();
   $('gSleep').value=g.sleepH;$('gBed').value=g.bed;$('gSteps').value=g.wSteps;$('gGym').value=g.wGym;$('gGym2').value=g.wGym2;$('gTen').value=g.wTen;$('gTen2').value=g.wTen2;$('gSport').value=g.sport||'tennis';$('gEat').value=g.wEat;$('gName').value=g.name;$('gRemind').value=g.remind||'20:00'}
 $('goalForm').addEventListener('submit',e=>{e.preventDefault();if(!S.ready)return;const n=(id,d)=>num($(id).value)||d;
-  S.profile.goals={sleepH:n('gSleep',8),bed:$('gBed').value||'23:00',wSteps:n('gSteps',50000),wGym:n('gGym',2),wGym2:n('gGym2',3),wTen:n('gTen',2),wTen2:n('gTen2',3),sport:$('gSport').value||'tennis',wEat:n('gEat',6),name:$('gName').value.trim().slice(0,24)||'Jack',remind:$('gRemind').value||'20:00'};
+  S.profile.goals={sleepH:n('gSleep',8),bed:$('gBed').value||'23:00',wSteps:n('gSteps',50000),wGym:n('gGym',2),wGym2:n('gGym2',3),wTen:n('gTen',2),wTen2:n('gTen2',3),sport:$('gSport').value||'tennis',wEat:n('gEat',6),name:$('gName').value.trim().slice(0,24)||(S.profile.goals&&S.profile.goals.name)||'',remind:$('gRemind').value||'20:00'};
   document.activeElement?.blur();saveProfile();toast('Goals saved')});
 $('copyBackup').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify({days:S.days,profile:S.profile}));$('backupMsg').textContent='Copied to clipboard.'}catch(e){$('backupMsg').textContent='Copy was blocked by the browser.'}});
 
@@ -6512,6 +6513,15 @@ function iosGuide(){const o=document.createElement('div');o.className='overlay i
   o.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">Add Level Up to your home screen</h2><p class="small muted" style="margin:0">It then opens like a normal app, full screen with its own icon.</p><ol><li>Tap the Share button ${sh} in Safari (bottom bar on iPhone, top bar on iPad).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Level Up from your home screen.</li></ol><button class="primary" type="button" style="width:100%">Got it</button></div>`;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.append(o)}
 paintInst();
+let nameAsked=false;
+function askName(){if(nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.name))return;if(!$('login').hidden)return;if(S.sb&&!['synced','local'].includes(S.sync))return;if(S.sb&&S.user&&S.sync!=='synced')return;
+  nameAsked=true;const o=document.createElement('div');o.className='overlay iosg';
+  o.innerHTML=`<form class="card" style="max-width:400px;margin:auto;display:grid;gap:12px"><h2 style="margin:0">Name your hero</h2><p class="small muted" style="margin:0">This is the name your friends see on the leaderboard. You can change it later in Goals.</p>
+    <label>Hero name<input id="nmIn" maxlength="24" required autocomplete="nickname" placeholder="Your name"></label>
+    <label>Your sport<select id="nmSport"><option value="tennis">Tennis</option><option value="running">Running</option><option value="swimming">Swimming</option><option value="cycling">Cycling</option><option value="sports">Sports (any)</option></select></label>
+    <button class="primary" type="submit">Let's go</button></form>`;
+  o.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;S.profile.goals={...(S.profile.goals||{}),name:nm,sport:$('nmSport').value};saveProfile();o.remove();toast(`Welcome, ${nm}! Customise your hero in the Armoury.`)});
+  document.body.append(o);setTimeout(()=>$('nmIn').focus(),50)}
 function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
 async function boot(){
   if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){setSync('local');return}
