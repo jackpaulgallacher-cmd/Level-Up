@@ -257,9 +257,8 @@ label{font-weight:600;font-size:14px}
 .wq .top{font-weight:600}.wq .top>b{font-family:var(--fpx);font-weight:600;font-size:16px}
 
 /* ---- backdrop glow-up: soft scene-matched sky instead of the checker grid (app v28) ---- */
-body{background:var(--bg);background-image:none;position:relative;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:
+body{background:transparent;background-image:none}
+html{min-height:100%;background-color:#0c0e26;background:
   radial-gradient(1.2px 1.2px at 22px 34px,light-dark(transparent,rgba(255,255,255,.75)),transparent),
   radial-gradient(1px 1px at 120px 90px,light-dark(transparent,rgba(255,255,255,.55)),transparent),
   radial-gradient(1.5px 1.5px at 170px 20px,light-dark(transparent,rgba(255,240,200,.7)),transparent),
@@ -280,17 +279,17 @@ nav.tabs{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-fil
 
 /* ---- dark boxes in both modes; light mode = gentle dusk backdrop (app v30) ---- */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-html.day body::before{background:
+html.lu-day{background-color:#2c2b55;background:
   radial-gradient(50vmax 30vmax at 80% 0%,rgba(255,214,170,.28),transparent 70%),
   radial-gradient(60vmax 40vmax at 0% 100%,rgba(176,150,220,.22),transparent 70%),
   linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),
   linear-gradient(180deg,#2c2b55 0%,#4a3d6e 45%,#7c6283 78%,#a57f86 100%);
  background-size:auto,auto,48px 48px,48px 48px,auto}
-html.day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
+html.lu-day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
 </style>
 </head>
 <body>
-<script>try{const t=localStorage.getItem('lu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('day',!d)}catch(e){}</script>
+<script>try{const t=localStorage.getItem('lu-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('lu-day',!d)}catch(e){}</script>
 <header class="top"><div class="wrap">
   <span class="logo">Level Up</span>
   <span class="chips">
@@ -505,7 +504,7 @@ html.day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 30</p>
+      <p class="small muted" style="margin-top:16px">App version 31</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6006,7 +6005,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 boot();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function themeIcon(){const d=isDark(),b=$('themeBtn');document.documentElement.classList.toggle('day',!d);if(!b)return;
+function themeIcon(){const d=isDark(),b=$('themeBtn');document.documentElement.classList.toggle('lu-day',!d);if(!b)return;
   b.innerHTML=d?'<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="#ffd23a"><rect x="5" y="0" width="2" height="2"/><rect x="5" y="10" width="2" height="2"/><rect x="0" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="1" y="1" width="2" height="2"/><rect x="9" y="1" width="2" height="2"/><rect x="1" y="9" width="2" height="2"/><rect x="9" y="9" width="2" height="2"/><rect x="3" y="3" width="6" height="6"/></svg>'
    :'<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="#cfd6ff"><rect x="4" y="1" width="5" height="1"/><rect x="2" y="2" width="4" height="1"/><rect x="1" y="3" width="4" height="6"/><rect x="2" y="9" width="8" height="1"/><rect x="4" y="10" width="5" height="1"/><rect x="5" y="8" width="6" height="1"/><rect x="9" y="7" width="2" height="1"/></svg>';
   b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
