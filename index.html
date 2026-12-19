@@ -377,7 +377,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 13</p>
+      <p class="small muted" style="margin-top:16px">App version 14</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -915,7 +915,8 @@ function liftChart(pts){
   return `<svg viewBox="0 0 ${W} ${H}" class="lchart" role="img" aria-label="Heaviest set over time">${g}</svg>`}
 function renderLiftCharts(sess){
   $('liftCharts').innerHTML=KEY_LIFTS.map(d=>{const pts=liftSeries(d.test,sess);
-    if(!pts.length)return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">No sets found yet. It fills in once Hevy has this exercise.</p></div>`;
+    if(!pts.length){const names=[...new Set(sess.flatMap(ss=>(ss.ex||[]).map(ex=>ex.n)))];
+      return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">${names.length?'No matching exercise in your workouts yet.':sess.length?'Your workouts were imported before set details were saved. Tap Import full history on the Health sync tab to fill them in.':'No workouts yet. Add your Hevy key on the Health sync tab.'}</p></div>`}
     const a=pts[0],z=pts[pts.length-1],best=pts.reduce((m,p)=>p.kg>m.kg?p:m,a),diff=Math.round((z.kg-a.kg)*10)/10;
     return`<div class="card lc"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(d.name)}</b><span class="small muted">${pts.length} workout${pts.length>1?'s':''}</span></div>
       <div class="lchead"><span class="px">${z.kg}kg</span><span class="small">latest · best ${best.kg}kg × ${best.r}${pts.length>1?` · <b>${diff>0?'+':''}${diff}kg</b> since ${parseYmd(a.k).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}</span></div>
@@ -1131,7 +1132,10 @@ let hevyBusy=false;
 const hevyKeyGet=()=>S.profile.hevyKey||lsGet(HEVY_KEY);
 async function hevyImport(manual,full){
   const key=hevyKeyGet();if(!key||hevyBusy||!S.ready)return;
-  const last=+lsGet(HEVY_LAST)||0;if(!manual&&Date.now()-last<30*60e3)return;
+  const last=+lsGet(HEVY_LAST)||0;
+  const stale=Object.values(S.days).some(d=>d?.gym?.hevy?.length&&!d.gym.sessions);
+  if(stale&&!manual){manual=true;full=true}
+  if(!manual&&Date.now()-last<30*60e3)return;
   hevyBusy=true;const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
   try{
     const since=full?'2000-01-01':last&&!manual?addDays(ymd(new Date(last)),-3):addDays(today(),-60);const byDay={};
