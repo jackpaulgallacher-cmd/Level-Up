@@ -549,6 +549,21 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 @media (max-width:640px){header.top .instbtn{order:1}}
 .iosg .card{max-width:400px;margin:auto;text-align:left}.iosg ol{padding-left:22px;line-height:1.6}.iosg .shr{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid var(--edge);background:var(--panel2);vertical-align:middle;margin:0 2px}.iosg .shr svg{width:14px!important;height:14px!important;position:static!important;inset:auto!important;max-width:none!important}
 #lgInvite{background:color-mix(in srgb,#5fd3c6 18%,var(--panel2));border:2px solid #5fd3c6;padding:10px 12px;margin:0;font-weight:600}
+.s3share{right:8px;bottom:48px;display:flex;align-items:center;gap:6px}
+.s3share::before{content:'';width:12px;height:12px;background:linear-gradient(#fff 0 0) 5px 0/2px 8px no-repeat,linear-gradient(#fff 0 0) 0 6px/12px 2px no-repeat,linear-gradient(#fff 0 0) 0 6px/2px 6px no-repeat,linear-gradient(#fff 0 0) 10px 6px/2px 6px no-repeat,linear-gradient(#fff 0 0) 0 10px/12px 2px no-repeat}
+.petsay{position:absolute;left:50%;top:14%;transform:translate(-10%,0) scale(.6);opacity:0;z-index:4;max-width:min(70%,320px);background:#fff;color:#1b1d3a;font-family:var(--ftx);font-weight:700;font-size:13px;line-height:1.35;padding:8px 12px;border:3px solid #1b1d3a;box-shadow:4px 4px 0 #0006;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.petsay::after{content:'';position:absolute;left:18px;bottom:-11px;width:12px;height:12px;background:#fff;border-right:3px solid #1b1d3a;border-bottom:3px solid #1b1d3a;transform:rotate(45deg)}
+.petsay.on{opacity:1;transform:translate(-10%,0) scale(1)}
+.petsay b{color:#c0392b}
+.tbadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#ff5a4e;color:#fff;font-family:var(--ftx);font-size:11px;font-weight:800;line-height:1;animation:tbp 1.6s ease-in-out infinite}
+@keyframes tbp{50%{transform:scale(1.15)}}
+.duel.hot{border-color:#ff5a4e;box-shadow:0 0 0 2px #ff5a4e55}
+.shareov .sharebox{background:var(--panel,#1b1d3a);border:3px solid var(--edge,#5fe0d0);padding:14px;max-width:min(94vw,440px);width:100%;display:flex;flex-direction:column;gap:12px;max-height:94vh}
+.shareov img{width:100%;height:auto;display:block;max-height:70vh;object-fit:contain}
+.shareov .row{gap:8px}.shareov .row button{flex:1}
+.wkvol{margin-top:16px}
+.wkvol .exbars i{background:repeating-linear-gradient(0deg,#5fe0d0 0 8px,#3aa89a 8px 10px)}
+.wkvol .exbars>div.cur i{background:repeating-linear-gradient(0deg,#ffd23a 0 8px,#d9a514 8px 10px)}
 </style>
 </head>
 <body>
@@ -568,7 +583,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 
 <section class="hero"><div class="wrap">
   <svg class="scene" id="scene" viewBox="0 0 320 200" role="img" aria-label="Your hero"></svg>
-  <div class="scene s3d" id="scene3d" role="img" aria-label="Your hero in 3D" hidden><div class="s3tag" id="s3name"></div><div class="s3streak" id="s3streak"></div><div class="s3hint">Drag to look around · tap to call your pet</div><button type="button" class="s3btn s3map" id="s3map" aria-label="Open world map">Map</button><button type="button" class="s3btn s3home" id="s3home" hidden>Back to camp</button></div>
+  <div class="scene s3d" id="scene3d" role="img" aria-label="Your hero in 3D" hidden><div class="s3tag" id="s3name"></div><div class="s3streak" id="s3streak"></div><div class="s3hint">Drag to look around · tap to call your pet</div><button type="button" class="s3btn s3map" id="s3map" aria-label="Open world map">Map</button><button type="button" class="s3btn s3share" id="s3share" aria-label="Share a picture of your hero">Share</button><div class="petsay" id="petSay" aria-live="polite"></div><button type="button" class="s3btn s3home" id="s3home" hidden>Back to camp</button></div>
   <div class="card stats">
     <div class="lvl"><span class="n" id="lvlNum">1</span><div><h1 id="title">Novice</h1><div class="muted small" id="xpText">0 / 100 XP to next level</div></div></div>
     <div class="bar" style="margin-top:10px"><i id="xpBar" style="width:0"></i></div>
@@ -635,6 +650,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
     <h2>Gym log</h2>
     <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under Health sync and your workouts fill in here automatically.</p>
     <div class="recapgrid" id="gymStats"></div>
+    <div class="card wkvol" id="gymVol"></div>
     <h3 style="margin-top:20px">Strength levels <span class="small muted" id="strTotal"></span></h3><p class="small muted" style="margin:0 0 8px">Each key lift levels up as your estimated one-rep max climbs. Every level gained earns 40 XP and 15 gold. Ranks follow the armour tiers, Leather up to Celestial, every 4 levels.</p>
     <div class="slv" id="strLevels"></div>
     <h3 style="margin-top:20px">Key lifts</h3><p class="small muted" style="margin:0 0 8px">Heaviest working set each workout. Hover or tap a point for details. They update as new workouts come in.</p>
@@ -795,7 +811,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 55</p>
+      <p class="small muted" style="margin-top:16px">App version 56</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5964,7 +5980,7 @@ function renderGym(st){
   const wk=sess.filter(x=>x.k>=ws),mo=sess.filter(x=>x.k>=ms);
   const tile=(a,b)=>`<div class="rt"><b class="px">${a}</b><span>${b}</span></div>`;
   $('gymStats').innerHTML=tile(wk.length,'workouts this week')+tile(wk.reduce((a,x)=>a+volOf(x),0).toLocaleString()+'kg','volume this week')+tile(wk.reduce((a,x)=>a+setsOf(x),0),'sets this week')+tile(mo.length,'workouts this month')+tile(st.prs.length,'PRs all time')+tile(sess.length,'workouts logged');
-  const hasHevy=sess.some(x=>!x.manual);$('gymIntro').hidden=hasHevy;
+  renderWkVol(sess,volOf,ws);const hasHevy=sess.some(x=>!x.manual);$('gymIntro').hidden=hasHevy;
   if(!sess.length){$('gymSessions').innerHTML='<p class="muted">No workouts yet. Once your Hevy key is added, every workout shows here.</p>';$('gymMore').hidden=true}
   else{const prSet=new Set(st.prs.map(p=>p.date+'|'+liftKey(p.n)));
     $('gymSessions').innerHTML=sess.slice(0,gymShow).map(ss=>`<details class="card gsess" ${ss===sess[0]?'open':''}><summary><b>${esc(ss.title)}</b><span class="small muted">${parseYmd(ss.k).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}${ss.min?' · '+ss.min+' min':''} · ${(ss.ex||[]).length} exercises · ${volOf(ss).toLocaleString()}kg${ss.manual?' · logged by hand':''}</span></summary>
@@ -6044,6 +6060,7 @@ $('logForm').addEventListener('submit',async e=>{e.preventDefault();
   try{await p}catch(err){toast('Could not save, check your connection')}
 });
 function afterSave(before,after,curDate){
+  setTimeout(()=>petReact(before,after,curDate),900);
   const nd=after.drops.filter(x=>!before.drops.some(y=>y.item===x.item));
   const w=weekStart(curDate),newQ=WQ.filter(q=>after.weeks[w]?.done[q.id]&&!before.weeks[w]?.done[q.id]);
   if(nd.length)celebrate('Chest opened!',`You found the ${IT[nd[0].item].name}. Equip it in the Armoury.`,IT[nd[0].item],'chest');
@@ -6122,7 +6139,7 @@ function render(){
   applySport();
   if(tab==='feel')renderFeel();
   if(tab==='friends')renderFriends(st);
-  frPublish(st);
+  frPublish(st);if(FR.on()&&tab!=='friends')frLoad(false);paintDuelBadge(st);
   if(tab==='today'){renderTodayReview(st);preview();renderQuick(st);renderActs(st)}
   animBars($('pillars'));const sec=document.querySelector(`[data-tab="${tab}"]`);if(sec)animBars(sec,tabFresh);tabFresh=false;
 }
@@ -6153,7 +6170,7 @@ function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals
 function frPublish(st){if(!FR||!FR.on()||!S.ready)return;const c=myCard(st),j=JSON.stringify(c);if(j===frLast)return;clearTimeout(frT);frT=setTimeout(()=>{frLast=j;FR.publish(c).catch(e=>console.warn('friend card',e))},1500)}
 async function frLoad(force){if(!FR.on()||frBusy)return;if(!force&&frList&&Date.now()-frAt<60000)return;frBusy=true;
   try{if(!frCodeV)frCodeV=await FR.code();frList=await FR.list();frAt=Date.now()}catch(e){console.warn('friends',e);$('frMsg').textContent='Could not load friends: '+(e.message||e)}
-  frBusy=false;if(tab==='friends')render()}
+  frBusy=false;if(tab==='friends')render();else paintDuelBadge(compute())}
 function frWeek(c,ws){return c&&c.wk&&c.wk.ws===ws?c.wk:{xp:0,gym:0,ten:0,steps:0,eat:0,q:0}}
 function heroImg(c,cls){const L=JSON.stringify(c.look||{});return`<span class="${cls||'fhero'}" ${window.Hero3D?.ok?`data-i3d="hero|${esc(L)}|"`:''}><span class="fini">${esc((c.name||'?')[0].toUpperCase())}</span></span>`}
 function renderFriends(st){const on=FR.on();$('frOff').hidden=on;$('frOn').hidden=!on;
@@ -6214,7 +6231,7 @@ function renderDuels(st,all){const el=$('frDuels'),uid=FR.uid?FR.uid():'',T=toda
   for(const m of all){if(m.me)continue;for(const e of m.card.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))incoming.push({...e,from:m.id,name:m.card.name||'Friend'})}
   const live=mine.filter(d=>d.status==='active'),pend=mine.filter(d=>d.status==='pending'&&d.role==='out'),done=mine.filter(d=>d.status==='done').slice(-3).reverse();
   const vs=(d)=>{const M=DUEL_M[d.metric],a=duelScore(d,st),oc=cardOf(d.opp),oe=(oc?.duels||[]).find(x=>x.id===d.id),b=oe?.score??0,tot=Math.max(1,a+b),left=d.start?Math.max(0,Math.round((parseYmd(duelEnd(d))-parseYmd(T))/864e5)):7,fin=d.start&&T>duelEnd(d);
-    return`<div class="duel"><div class="dtop"><b>${esc(M.n)}</b><span class="small muted">vs ${esc(nm(d.opp))}${d.stake?` · ${d.stake} gold at stake`:''}</span></div>
+    return`<div class="duel ${d.start&&!fin&&left===0?'hot':''}"><div class="dtop"><b>${esc(M.n)}</b><span class="small muted">vs ${esc(nm(d.opp))}${d.stake?` · ${d.stake} gold at stake`:''}</span></div>
       <div class="vs"><div class="side ${a>=b&&a>0?'lead':''}"><b>${M.f(a)}</b><small>You</small></div><span class="x">VS</span><div class="side ${b>a?'lead':''}"><b>${M.f(b)}</b><small>${esc(nm(d.opp))}</small></div></div>
       <div class="tug"><i class="a" style="width:${a/tot*100}%"></i><i class="b" style="width:${b/tot*100}%"></i></div>
       <p class="small muted" style="margin:6px 0 0">${!d.start?'Starting…':fin?`Finished. Waiting for ${esc(nm(d.opp))}'s final score.`:left===0?'Last day!':`${left+1} days left · ends ${parseYmd(duelEnd(d)).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}`}</p></div>`};
@@ -6236,6 +6253,88 @@ $('frDuels').addEventListener('click',e=>{const b=e.target.closest('button');if(
     S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:e2.stake||0,role:'in',status:'active',start:today(),at:Date.now()}];saveProfile();jingle('boss');toast('Duel on! 7 days, starting today.')}
   if(b.dataset.ddec){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.ddec);if(!e2)return;S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:0,role:'in',status:'declined',at:Date.now()}];saveProfile()}
   if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}});
+
+/* ---------- share card ---------- */
+function grabScene(cb){const c=document.querySelector('#scene3d canvas');if(!c||$('scene3d').hidden){cb(null);return}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{try{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);
+    const px=t.getContext('2d').getImageData(t.width>>1,t.height>>1,1,1).data;cb(px[3]?t:null)}catch(e){cb(null)}}))}
+function petTitle(pv){return pv?(pv.elder&&(S.profile.evolved||[]).includes(pv.id)?(ELDER_NAME[pv.id]||pv.name):pv.name):''}
+async function makeShareCard(){const st=compute(),pv=petView(st),c=myCard(st),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await Promise.all(['700 40px "Pixelify Sans"','400 40px Silkscreen','700 40px Inter','500 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1640');g.addColorStop(1,'#0c0b1d');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const scene=await new Promise(r=>grabScene(r)),SH=760;
+  if(scene){const k=Math.max(W/scene.width,SH/scene.height),sw=W/k,sh=SH/k;x.drawImage(scene,(scene.width-sw)/2,(scene.height-sh)/2,sw,sh,0,0,W,SH)}
+  else{const u=await new Promise(r=>{if(!window.Hero3D?.ok)return r(null);Hero3D.thumb('hero',JSON.stringify(c.look||{}),undefined,r)});if(u){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=u});x.imageSmoothingEnabled=false;x.drawImage(im,W/2-300,40,600,600)}}
+  const fade=x.createLinearGradient(0,SH-220,0,SH);fade.addColorStop(0,'rgba(12,11,29,0)');fade.addColorStop(1,'#120f2a');x.fillStyle=fade;x.fillRect(0,SH-220,W,220);
+  x.font='400 44px Silkscreen';x.textBaseline='top';{const lw=x.measureText('LEVEL UP').width;x.fillStyle='rgba(10,10,24,.72)';x.fillRect(36,32,lw+40,80);x.strokeStyle='rgba(255,210,58,.8)';x.lineWidth=4;x.strokeRect(38,34,lw+36,76)}x.fillStyle='#ffd23a';x.fillText('LEVEL UP',56,52);
+  x.fillStyle='#ff5a4e';x.font='400 150px Silkscreen';x.textBaseline='alphabetic';const lv=String(st.level);x.fillText(lv,56,SH+70);const lw=x.measureText(lv).width;
+  x.fillStyle='#fff';x.font='700 76px "Pixelify Sans"';x.fillText(titleOf(st.level),56+lw+28,SH+18);
+  x.fillStyle='#cfc8ff';x.font='600 40px Inter';x.fillText(S.goals().name||'Hero',56+lw+30,SH+70);
+  if(pv){x.fillStyle='#ffb3c7';x.font='600 34px Inter';x.fillText(`${petTitle(pv)} · ${pv.stg.n} Lv ${pv.lv}`,56,SH+130)}
+  const w=c.wk||{},tiles=[[st.streak,'day streak'],[(w.xp||0).toLocaleString(),'XP this week'],[`${w.q||0}/4`,'weekly quests'],[st.workouts,'workouts']];
+  const tw=(W-112-3*20)/4;tiles.forEach(([v,l],i)=>{const tx=56+i*(tw+20),ty=SH+180;x.fillStyle='#ffffff10';x.fillRect(tx,ty,tw,150);x.strokeStyle='#5fe0d0';x.lineWidth=4;x.strokeRect(tx+2,ty+2,tw-4,146);
+    x.fillStyle='#fff';x.font='700 56px "Pixelify Sans"';x.fillText(String(v),tx+22,ty+76);x.fillStyle='#b9b4d8';x.font='500 26px Inter';x.fillText(l,tx+22,ty+122)});
+  const lifts=st.liftE.map((e,i)=>({i,l:liftLvOf(i,e)})).filter(o=>o.l>0);
+  if(lifts.length){x.fillStyle='#ffd23a';x.font='700 34px "Pixelify Sans"';x.fillText('Strength levels',56,SH+400);x.fillStyle='#e9e6ff';x.font='600 30px Inter';const parts=lifts.map(o=>`${KEY_LIFTS[o.i].short} Lv ${o.l}`);x.fillText(parts.slice(0,2).join('   ·   '),56,SH+448);if(parts.length>2)x.fillText(parts.slice(2).join('   ·   '),56,SH+492)}
+  x.fillStyle='#8f89b8';x.font='500 26px Inter';x.fillText('Train, eat, sleep, level up. Join me on Level Up',56,H-34);
+  return cv}
+async function shareCard(){const b=$('s3share');b.disabled=true;let cv;try{cv=await makeShareCard()}catch(e){console.warn(e);toast('Could not make the picture');b.disabled=false;return}b.disabled=false;
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png')),url=URL.createObjectURL(blob),file=new File([blob],'level-up.png',{type:'image/png'});
+  const o=document.createElement('div');o.className='overlay shareov';o.innerHTML=`<div class="sharebox"><img alt="Your Level Up card" src="${url}"><div class="row"><button type="button" class="primary sh-go">Share</button><button type="button" class="sh-save">Save picture</button><button type="button" class="sh-x">Close</button></div></div>`;
+  const close=()=>{o.remove();URL.revokeObjectURL(url)};
+  o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.sh-x'))return close();
+    if(e.target.closest('.sh-save')){const a=document.createElement('a');a.href=url;a.download='level-up.png';document.body.append(a);a.click();a.remove();toast('Picture saved')}
+    if(e.target.closest('.sh-go')){const inv=frCodeV?`${location.origin}${location.pathname}?invite=${frCodeV}`:location.origin+location.pathname;
+      try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Level Up',text:`I'm level ${compute().level} on Level Up. Join me: ${inv}`});
+        else{const a=document.createElement('a');a.href=url;a.download='level-up.png';document.body.append(a);a.click();a.remove();toast('Sharing isn\'t available here, so the picture was saved instead')}}catch(err){}}});
+  document.body.append(o)}
+$('s3share').addEventListener('click',e=>{e.stopPropagation();shareCard()});
+$('s3share').addEventListener('pointerdown',e=>e.stopPropagation());
+
+/* ---------- duel alerts ---------- */
+function duelAlerts(st){if(!FR.on()||!frList)return{n:0,inc:[],last:[]};const uid=FR.uid(),mine=S.profile.duels||[],T=today(),inc=[],last=[];
+  for(const r of frList)for(const e of r.card?.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))inc.push({id:e.id,name:r.card.name||'A friend',metric:e.metric});
+  for(const d of mine)if(d.status==='active'&&d.start&&duelEnd(d)===T)last.push(d);
+  return{n:inc.length+last.length,inc,last}}
+function paintDuelBadge(st){const b=document.querySelector('#tabs [data-k="friends"]');if(!b)return;const a=duelAlerts(st);let el=b.querySelector('.tbadge');
+  if(!a.n){el&&el.remove();return}if(!el){el=document.createElement('span');el.className='tbadge';b.append(el)}el.textContent=a.n;
+  el.title=[...a.inc.map(i=>`${i.name} challenged you`),...a.last.map(()=>'A duel ends today')].join(', ');
+  let seen=[];try{seen=JSON.parse(lsGet('lu-duel-seen')||'[]')}catch(e){}const fresh=a.inc.filter(i=>!seen.includes(i.id));
+  if(fresh.length){toast(`${fresh[0].name} challenged you to a duel: ${(DUEL_M[fresh[0].metric]?.n||'').toLowerCase()}. Open Friends to accept.`);lsSet('lu-duel-seen',JSON.stringify([...seen,...fresh.map(i=>i.id)].slice(-40)))}}
+
+/* ---------- pet reactions ---------- */
+let petSayT=0;
+function petSay(html,cheer){const el=$('petSay');if(!el||$('scene3d').hidden)return;el.innerHTML=html;el.classList.add('on');clearTimeout(petSayT);petSayT=setTimeout(()=>el.classList.remove('on'),5200);if(cheer&&H3&&H3.cheer)try{H3.cheer()}catch(e){}}
+function petReact(before,after,k,extra){const pv=petView(after);if(!pv)return;const nm=esc(petTitle(pv)),a=after.byDay[k]?.wq||[],b=before.byDay[k]?.wq||[],nw=a.filter(q=>!b.includes(q)).concat(extra||[]);
+  const pr=nw.find(q=>q.startsWith('PR: ')),lv=nw.find(q=>/ Lv \d+$/.test(q)&&!q.includes('grew')),grew=nw.find(q=>q.includes(' grew to Lv ')),quest=nw.find(q=>!q.startsWith('PR')&&!/ Lv \d+$/.test(q)&&!q.includes('grew')&&q!=='streak shield');
+  const perfect=after.byDay[k]?.hits===3&&before.byDay[k]?.hits!==3;
+  const pick=a=>a[Math.floor(Math.random()*a.length)];let t=null;
+  if(grew)t=`<b>${nm}</b> grew stronger! ${esc(grew.replace(/^.* grew to /,'Now '))}.`;
+  else if(pr)t=pick([`<b>${nm}</b> can't believe it. New PR on ${esc(pr.slice(4))}!`,`<b>${nm}</b> does a victory lap. ${esc(pr.slice(4))} PR!`]);
+  else if(lv)t=`<b>${nm}</b> is impressed: ${esc(lv)}!`;
+  else if(quest)t=pick([`<b>${nm}</b> cheers: ${esc(quest)} done!`,`<b>${nm}</b> spins with joy. ${esc(quest)}!`]);
+  else if(perfect)t=pick([`Perfect day! <b>${nm}</b> is bouncing.`,`<b>${nm}</b> loves a perfect day.`]);
+  if(t)petSay(t,true)}
+function petHello(){const st=compute(),pv=petView(st);if(!pv)return;const k='lu-pet-hello',T=today();if(lsGet(k)===T)return;lsSet(k,T);const nm=esc(petTitle(pv));
+  const t=pv.mood==='happy'?`<b>${nm}</b> is happy to see you. Let's keep the streak going!`:pv.mood==='okay'?`<b>${nm}</b> wonders what we're doing today.`:`<b>${nm}</b> is sleepy. Log a good day to wake them up.`;
+  setTimeout(()=>petSay(t,pv.mood==='happy'),2500)}
+setTimeout(petHello,1500);
+
+/* ---------- Hevy wins ---------- */
+function hevyWins(before,after,full){const ks=new Set(before.prs.map(p=>p.date+p.n+p.kg+p.reps)),prs=after.prs.filter(p=>!ks.has(p.date+p.n+p.kg+p.reps));
+  const ls=new Set(before.liftUps.map(u=>u.date+u.i+u.lv)),ups=after.liftUps.filter(u=>!ls.has(u.date+u.i+u.lv));if(!prs.length&&!ups.length)return;
+  if(full){toast(`Hevy import found ${prs.length} PR${prs.length===1?'':'s'}.`);return}
+  const top=prs.slice(-3).map(p=>`${p.n} ${p.kg}kg × ${p.reps}`),lv=ups.slice(-2).map(u=>`${KEY_LIFTS[u.i].short} Lv ${u.lv}`),xp=prs.length*30+ups.reduce((a,u)=>a+40,0);
+  celebrate(prs.length?(prs.length>1?`${prs.length} new PRs!`:'New PR!'):'Strength level up!',[top.join(', '),lv.length?'Level up: '+lv.join(', '):''].filter(Boolean).join('. ')+`. +${xp} XP from your workout.`,null,'quest');
+  const k=(prs[prs.length-1]||ups[ups.length-1]).date;setTimeout(()=>petReact(before,after,k),900)}
+
+/* ---------- weekly volume ---------- */
+function renderWkVol(sess,volOf,ws){const el=$('gymVol');if(!el)return;if(!sess.length){el.hidden=true;return}el.hidden=false;
+  const wks=[...Array(12)].map((_,i)=>addDays(ws,-7*(11-i))),v=wks.map(w=>sess.filter(x=>x.k>=w&&x.k<addDays(w,7)).reduce((a,x)=>a+volOf(x),0)),mx=Math.max(1,...v),past=v.slice(0,11).filter(x=>x>0),avg=past.length?past.reduce((a,b)=>a+b,0)/past.length:0;
+  const cur=v[11],dif=avg?Math.round((cur/avg-1)*100):null;
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Weekly volume</h3><span class="small muted">${cur.toLocaleString()}kg this week${dif!=null?` · ${dif>=0?'+':''}${dif}% vs your average`:''}</span></div>
+    <div class="exbars" style="margin-top:12px">${wks.map((w,i)=>`<div class="${i===11?'cur':''}" title="Week of ${parseYmd(w).toLocaleDateString(undefined,{day:'numeric',month:'short'})}: ${v[i].toLocaleString()}kg"><i style="height:${v[i]?Math.max(4,v[i]/mx*100):1}%"></i><span>${parseYmd(w).getDate()}</span></div>`).join('')}</div>
+    <p class="small muted" style="margin:4px 0 0">Total kg lifted per week (weight × reps on working sets), last 12 weeks. This week is gold.</p>`}
 /* ---------- 3D status ---------- */
 function gpuInfo(){try{const c=document.createElement('canvas'),gl=c.getContext('webgl2')||c.getContext('webgl');if(!gl)return'WebGL is not available in this browser';const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'unknown graphics';gl.getExtension('WEBGL_lose_context')?.loseContext();return r}catch(err){return'error: '+err.message}}
 function paint3D(){const el=$('g3dMsg');if(!el)return;const f=localStorage.getItem('h3d'),g=gpuInfo(),on=!!window.Hero3D?.ok&&!H3fail,sw=/swiftshader|llvmpipe|software|basic render/i.test(g);
@@ -6594,7 +6693,7 @@ async function hevyImport(manual,full){
   const stale=Object.values(S.days).some(d=>d?.gym?.hevy?.length&&!d.gym.sessions);
   if(stale&&!manual){manual=true;full=true}
   if(!manual&&Date.now()-last<30*60e3)return;
-  hevyBusy=true;const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
+  hevyBusy=true;const hvBefore=compute();const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
   try{
     const since=full?'2000-01-01':last&&!manual?addDays(ymd(new Date(last)),-3):addDays(today(),-60);const byDay={};
     for(let page=1;page<=(full?400:12);page++){if(full)msg(`Reading your Hevy history… page ${page}`);
@@ -6615,7 +6714,7 @@ async function hevyImport(manual,full){
       const gym={...g0,done:true,type:g0.type||'Strength',min:g0.hevy?h.min:Math.max(g0.min||0,h.min),lifts:keepManual?g0.lifts:h.lifts,hevy:h.ids,sessions:h.sessions.sort((a,b)=>a.start<b.start?-1:1)};
       if(JSON.stringify(gym)===JSON.stringify(g0))continue;
       const obj={...old,gym,at:Date.now()};S.days[k]=obj;n++;if(full&&n%10===0)msg(`Saving workouts… ${n} days`);await S.save(dayKey(k),{...obj,date:k});if(k===curDate&&!dirty)fillForm(S.days[k])}
-    if(n)render();
+    if(n){render();hevyWins(hvBefore,compute(),full)}
     lsSet(HEVY_LAST,String(Date.now()));
     const t=n?`Imported ${n} day${n>1?'s':''} of Hevy workouts.`:'Hevy is up to date.';msg(t+' Last checked '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.');if(n&&!manual)toast(t);
   }catch(e){msg(e instanceof TypeError?'Could not reach Hevy from here. Hevy import works in your installed Level Up app, not inside Claude.':e.message)}
