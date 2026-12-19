@@ -384,7 +384,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 17</p>
+      <p class="small muted" style="margin-top:16px">App version 18</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -1144,7 +1144,10 @@ async function importText(txt){
   return `Imported ${Object.keys(h).join(', ')} for ${date}.`;
 }
 let hashDone=false;
-async function hashImport(){if(hashDone||!S.ready)return;hashDone=true;const m=location.hash.match(/^#import=(.*)$/);if(!m)return;
+async function hashImport(){if(hashDone||!S.ready)return;
+  let skip=false;try{skip=!!localStorage.getItem('levelup-skip-login')}catch(e){}
+  if(S.sb&&!skip&&(!S.user||S.sync==='busy')){if(S.user)setTimeout(hashImport,800);else if(/^#import=/.test(location.hash))toast('Sign in and your Health numbers will import straight after.');return}
+  hashDone=true;const m=location.hash.match(/^#import=(.*)$/);if(!m)return;
   let txt='';try{txt=decodeURIComponent(m[1])}catch(e){txt=m[1]}
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   const r=await importText(txt);toast(r.startsWith('Imported')?'Health: '+r:r)}
