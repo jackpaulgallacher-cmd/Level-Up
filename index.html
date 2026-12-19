@@ -721,7 +721,11 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 47</p>
+    <div class="card" style="margin-top:16px;max-width:640px"><h3>3D world</h3>
+      <p class="small" id="g3dMsg"></p>
+      <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
+    </div>
+      <p class="small muted" style="margin-top:16px">App version 48</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6033,7 +6037,7 @@ function render(){
   if(tab==='rewards')renderRewards(st);
   if(tab==='gym')renderGym(st);
   if(tab==='history'){renderHistory(st);renderReview(st);renderRecap(st);renderPRs(st)}
-  if(tab==='settings')fillGoals();
+  if(tab==='settings'){fillGoals();paint3D()}
   if(tab==='feel')renderFeel();
   if(tab==='friends')renderFriends(st);
   frPublish(st);
@@ -6150,6 +6154,13 @@ $('frDuels').addEventListener('click',e=>{const b=e.target.closest('button');if(
     S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:e2.stake||0,role:'in',status:'active',start:today(),at:Date.now()}];saveProfile();jingle('boss');toast('Duel on! 7 days, starting today.')}
   if(b.dataset.ddec){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.ddec);if(!e2)return;S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:0,role:'in',status:'declined',at:Date.now()}];saveProfile()}
   if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}});
+/* ---------- 3D status ---------- */
+function gpuInfo(){try{const c=document.createElement('canvas'),gl=c.getContext('webgl2')||c.getContext('webgl');if(!gl)return'WebGL is not available in this browser';const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'unknown graphics';gl.getExtension('WEBGL_lose_context')?.loseContext();return r}catch(err){return'error: '+err.message}}
+function paint3D(){const el=$('g3dMsg');if(!el)return;const f=localStorage.getItem('h3d'),g=gpuInfo(),on=!!window.Hero3D?.ok&&!H3fail,sw=/swiftshader|llvmpipe|software|basic render/i.test(g);
+  el.innerHTML=`3D is <b>${on?'on':'off'}</b> on this device${f==='force'?' (forced on)':f==='off'?' (turned off)':' (automatic)'}. Graphics: <code>${esc(g)}</code>.${!on&&sw?' Your browser is drawing without the graphics card, usually because hardware acceleration is off. In Chrome go to Settings, System, turn on "Use graphics acceleration when available", then relaunch. Or force 3D on below (may run slowly).':''}${H3fail?' The 3D scene hit an error on this device.':''}`;
+  $('g3dOn').hidden=f==='force';$('g3dAuto').hidden=!f}
+$('g3dOn').addEventListener('click',()=>{localStorage.setItem('h3d','force');location.reload()});
+$('g3dAuto').addEventListener('click',()=>{localStorage.removeItem('h3d');location.reload()});
 /* ---------- quick log ---------- */
 let qlMinsOpen=false;
 function qlDay(){const k=today();return curDate===k&&dirty?readForm():(S.days[k]||{})}
