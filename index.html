@@ -712,10 +712,10 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <label>Sleep target (hours)<input type="number" id="gSleep" min="4" max="12" step="0.25"></label>
       <label>Bedtime target<input type="time" id="gBed"></label>
       <label>Hero name<input id="gName" maxlength="24"></label>
-      <label>Daily reminder time<input type="time" id="gRemind"></label>
+      <label hidden>Daily reminder time<input type="time" id="gRemind"></label>
       <div style="align-self:end"><button class="primary" type="submit" style="width:100%">Save goals</button></div>
     </form>
-    <div class="card" style="max-width:640px;margin-top:16px">
+    <div class="card" style="max-width:640px;margin-top:16px" hidden>
       <h3>Daily reminder</h3>
       <p class="small">The most reliable reminder on both your phone and PC is a repeating calendar event at your reminder time. Download it, then open the file to add it to your calendar.</p>
       <div class="row"><button id="icsBtn" type="button">Add reminder to my calendar</button><button id="notifBtn" type="button">Also notify me while the app is open</button></div>
@@ -732,7 +732,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
         <li><b>Gold</b> is a fifth of each day's XP, plus quests and chests.</li>
       </ul>
     </div>
-    <div class="card" style="margin-top:16px;max-width:640px"><h3>Backup</h3>
+    <div class="card" style="margin-top:16px;max-width:640px" hidden><h3>Backup</h3>
       <p class="small muted">Copy a backup of everything, or paste one in. To move your progress from the Claude version, press Copy backup in its Goals tab, then paste it here.</p>
       <div class="row"><button id="copyBackup">Copy backup</button><span class="small muted" id="backupMsg"></span></div>
       <textarea id="importBox" placeholder="Paste a backup here" style="margin-top:10px"></textarea>
@@ -746,7 +746,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 52</p>
+      <p class="small muted" style="margin-top:16px">App version 53</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6521,7 +6521,7 @@ function askName(){if(nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.nam
     <label>Your sport<select id="nmSport"><option value="tennis">Tennis</option><option value="running">Running</option><option value="swimming">Swimming</option><option value="cycling">Cycling</option><option value="sports">Sports (any)</option></select></label>
     <button class="primary" type="submit">Let's go</button></form>`;
   o.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;S.profile.goals={...(S.profile.goals||{}),name:nm,sport:$('nmSport').value};saveProfile();o.remove();toast(`Welcome, ${nm}! Customise your hero in the Armoury.`)});
-  document.body.append(o);setTimeout(()=>$('nmIn').focus(),50)}
+  document.body.append(o);setTimeout(()=>{const i=$('nmIn');if(i)i.focus()},50)}
 function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
 async function boot(){
   if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){setSync('local');return}
