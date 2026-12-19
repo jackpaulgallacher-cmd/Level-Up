@@ -395,6 +395,54 @@ nav.tabs button{display:inline-flex;align-items:center;gap:6px}.tabic{width:20px
 .qlog{margin-bottom:16px;padding:14px 16px}
 .qlog .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .qlog h3{margin:0 0 10px}
+.acts{margin-bottom:16px;padding:14px 16px}
+.acts h3{margin:0 0 10px}
+.actg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;min-height:76px;background:#232858;border:2px solid #3a4180;color:inherit;cursor:pointer;position:relative}
+.actt:hover{border-color:#5a64b8}
+.actt .ai{width:52px;height:52px;flex:none;display:grid;place-items:center;background:#161a3d;border:2px solid #2d3368}
+.actt .ai svg,.actt .ai img,.actt .ai canvas{width:46px!important;height:46px!important}
+.actt b{display:block;font-family:var(--fpx);font-size:15px;font-weight:600}
+.actt small{display:block;color:#b8bde0;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.35;margin-top:2px}
+.actt.ready{border-color:#ffd23a;box-shadow:0 0 0 2px #ffd23a55,0 0 18px #ffd23a44;animation:actp 1.6s ease-in-out infinite}
+.actt .tm{height:5px;background:#161a3d;margin-top:6px}.actt .tm i{display:block;height:100%;background:#7fe07f}
+@keyframes actp{50%{box-shadow:0 0 0 3px #ffd23a88,0 0 26px #ffd23a77}}
+@media(max-width:430px){.actg{grid-template-columns:1fr}}
+.actov .acard{background:#1b1f47;border:3px solid #3a4180;width:min(480px,100%);max-height:calc(100dvh - 40px);overflow:auto;position:relative;animation:pop .3s ease-out;padding:18px 16px 16px}
+.actov .acard h2{margin:0 0 4px;padding-right:44px}
+.actov .mapx.ix{position:absolute;right:10px;top:10px}
+.advd{display:flex;gap:10px;align-items:center;padding:10px;border:2px solid #353c7a;background:#222754;margin-top:8px;width:100%;text-align:left;color:inherit;cursor:pointer}
+.advd[disabled]{opacity:.45;cursor:not-allowed}
+.advd .dn{font-weight:700}.advd .dm{font-family:Inter,system-ui,sans-serif;font-size:13px;color:#b8bde0}
+.advd .sw{width:42px;height:42px;flex:none;border:2px solid #0006}
+.advd .go{margin-left:auto;font-family:var(--fpx);font-size:13px;color:#ffd23a;white-space:nowrap}
+.relics{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.relic{border:2px solid var(--rc,#444a70);background:#1a1e44;padding:8px 6px;text-align:center;font-size:11.5px;line-height:1.25}
+.relic.no{opacity:.35;filter:grayscale(1)}
+.relic svg{width:40px;height:40px;display:block;margin:0 auto 4px}
+.relic .c{color:#b8bde0}
+.advbox{background:#151937;border:2px solid #2d3368;padding:12px;margin:10px 0}
+.advbox .bar{height:12px}
+.story{font-size:15px;line-height:1.5;background:#f3e6c4;color:#3b2a14;padding:14px 16px;border:3px solid #8a6a3a;margin:10px 0;font-style:italic}
+.loot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.loot span{background:#232858;border:2px solid #3a4180;padding:6px 10px;font-weight:700}
+.fishc{position:relative;border:3px solid #0008;margin:8px 0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fishc canvas{display:block;width:100%;image-rendering:pixelated;aspect-ratio:320/200}
+.fishc .fmsg{position:absolute;left:0;right:0;top:10px;text-align:center;font-family:var(--fpx);font-size:18px;color:#fff;text-shadow:2px 2px 0 #000;pointer-events:none}
+.freel{margin:8px 0 4px}
+.fbar{position:relative;height:34px;background:#123058;border:3px solid #0a1630;overflow:hidden}
+.fbar .fz{position:absolute;top:0;bottom:0;background:#7fe07f66;border-left:3px solid #7fe07f;border-right:3px solid #7fe07f}
+.fbar .ff{position:absolute;top:4px;width:30px;height:20px;margin-left:-15px}
+.fbar .ff svg{width:30px;height:20px}
+.fprog{height:10px;background:#161a3d;border:2px solid #0a1630;margin-top:6px}.fprog i{display:block;height:100%;background:#ffd23a;transition:width .08s linear}
+.fbtn{width:100%;min-height:58px;font-size:20px;margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fbtn.hold{filter:brightness(1.25);transform:translateY(2px)}
+.flog{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.flog>div{border:2px solid var(--rc,#444a70);background:#1a1e44;padding:6px;text-align:center;font-size:11.5px;line-height:1.25}
+.flog>div.no{opacity:.4}
+.flog svg{width:56px;height:34px;display:block;margin:0 auto 4px}
+.ftabs{display:flex;gap:6px;margin:8px 0}.ftabs button{flex:1}.ftabs button[aria-pressed=true]{background:#3a4180;border-color:#ffd23a}
+.catch{text-align:center}.catch svg{width:150px;height:90px;display:block;margin:6px auto}
 .qrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:8px}
 .qb{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;padding:10px 12px;text-align:left;position:relative;overflow:hidden}
 .qb .ql{display:flex;align-items:center;gap:6px;font-size:16px}
@@ -536,6 +584,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
   <section data-tab="today">
     <div id="weekReview"></div>
     <div class="card qlog" id="qlog"><div class="qhead"><h3>Quick log · today</h3><span class="small muted" id="qlLeft"></span></div><div class="qrow" id="qlRow"></div><div class="qmins" id="qlMins" hidden></div><p class="small muted qinfo" id="qlInfo"></p></div>
+    <div class="card acts" id="acts"><h3>Adventures</h3><div class="actg" id="actRow"></div></div>
     <div class="row" style="justify-content:space-between;margin-bottom:14px">
       <h2 style="margin:0">Daily log</h2>
       <div class="row"><button id="prevDay" aria-label="Previous day">‹</button><input type="date" id="logDate" style="width:auto"><button id="nextDay" aria-label="Next day">›</button></div>
@@ -746,7 +795,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 53</p>
+      <p class="small muted" style="margin-top:16px">App version 54</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5551,6 +5600,7 @@ function compute(){
   let bw=0,cw=0;for(const ws of Object.keys(st.weeks).sort()){cw=st.weeks[ws].full?(st.weeks[addDays(ws,-7)]?.full?cw+1:1):0;bw=Math.max(bw,cw)}st.bestWeeks=bw;
   {const sq=S.profile.squad||[];st.squadWins=sq.length;st.xp+=150*sq.length;st.gold+=60*sq.length}
   {st.duelWins=0;for(const d of S.profile.duels||[]){if(d.status!=='done'||!d.result)continue;if(d.result.r==='win'){st.duelWins++;st.xp+=50;st.gold+=d.stake||0}else if(d.result.r==='loss')st.gold-=d.stake||0}}
+  {const F=S.profile.fish,A=S.profile.adv;if(F){st.gold+=F.gold||0;st.xp+=F.xp||0}if(A){st.gold+=A.gold||0;st.xp+=A.xp||0}}
   const spent=(S.profile.spent||[]).reduce((a,s)=>a+(s.cost||0),0);
   st.spent=spent;st.gold-=spent;st.purchases=(S.profile.spent||[]).length;
   st.level=levelOf(st.xp,lvlNeed);st.owned=owned;
@@ -5623,7 +5673,7 @@ function heroState(st){const eq=S.profile.equipped||{},g=s=>IT[eq[s]]&&IT[eq[s]]
   o.level=st.level;const h=g('head');if(h){if(IT[h].tier)o.headTier=IT[h].tier;else if(h==='titanhelm')o.headTier='titan';else o.headItem=h}
   const b=g('body');if(b){if(IT[b].tier)o.bodyTier=IT[b].tier;else o.outfit=b}
   const l=g('legs');if(l&&IT[l].tier)o.legsTier=IT[l].tier;
-  o.hand=g('hand');o.back=g('back');const pv=petView(st);if(pv)o.pet={id:pv.id,scale:pv.s,mood:pv.mood,elder:pv.elder&&(S.profile.evolved||[]).includes(pv.id)&&evoPending!==pv.id};
+  o.hand=g('hand');o.back=g('back');const pv=S.profile.adv?.cur?null:petView(st);if(pv)o.pet={id:pv.id,scale:pv.s,mood:pv.mood,elder:pv.elder&&(S.profile.evolved||[]).includes(pv.id)&&evoPending!==pv.id};
   const E=S.profile.ench||{};for(const k in E)if(g(k)&&IT[E[k]]?.glow)o.ench[k]=IT[E[k]].glow;return o}
 function drawScene3D(st){if(H3fail||!window.Hero3D?.ok)return false;const el=$('scene3d');
   try{if(!H3){H3=Hero3D.stage(el,{});el.addEventListener('pointerdown',()=>el.classList.add('touched'),{once:true})}H3.set(heroState(st));const g=!!S.days[today()]?.gym?.done;if(S.ready){if(H3gym===false&&g)setTimeout(()=>H3.cheer&&H3.cheer(),400);H3gym=g}}catch(e){console.warn('3D off',e);H3fail=true;el.hidden=true;$('scene').style.display='';return false}
@@ -6073,7 +6123,7 @@ function render(){
   if(tab==='feel')renderFeel();
   if(tab==='friends')renderFriends(st);
   frPublish(st);
-  if(tab==='today'){renderTodayReview(st);preview();renderQuick(st)}
+  if(tab==='today'){renderTodayReview(st);preview();renderQuick(st);renderActs(st)}
   animBars($('pillars'));const sec=document.querySelector(`[data-tab="${tab}"]`);if(sec)animBars(sec,tabFresh);tabFresh=false;
 }
 function countUp(el,to,fmt,key){if(!el)return;const from=el._cv;if(from==null||key!==el._ck||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(el._cr);el._cv=to;el._ck=key;el.textContent=fmt(to);return}
@@ -6218,6 +6268,160 @@ function openCustom(){const cur={body:'m',skin:1,hair:'short',hairC:0,base:'tee'
     if(k==='body'&&L.body!==val&&!S.profile.look){L.hair=val==='f'?'long':'short'}L[k]=val;paint();show()});
   document.body.append(o);paint();show()}
 $('custBtn').addEventListener('click',openCustom);
+/* ---------- activities: pet adventures + fishing ---------- */
+const ADV=[
+ {id:'moss',n:'Mossy Hollow',h:2,lv:1,g:14,x:10,c:['#3f7a3a','#6fbf5a'],rel:[['acorn','Acorn charm',0],['mothjar','Glow-moth jar',1],['badge','Old ranger badge',2]],
+  s:['{p} chased a glowing moth through the ferns and came back covered in moss.','{p} found a hollow log full of shiny things and dragged the best bits home.','{p} napped under a giant mushroom, then sniffed out a buried stash.']},
+ {id:'ruins',n:'Sunken Ruins',h:4,lv:3,g:30,x:20,c:['#2e6a8a','#7fd0d8'],rel:[['coin','Barnacle coin',0],['bell','Tide bell',2],['crown','Coral crown',3]],
+  s:['{p} paddled out to the old stone arches and dived for treasure at low tide.','{p} followed a crab into a flooded hall and found a chest wedged in the sand.','{p} outsmarted a grumpy eel guarding the ruins and swam off with its loot.']},
+ {id:'caves',n:'Crystal Caves',h:6,lv:6,g:48,x:30,c:['#4a3a8a','#b18cff'],rel:[['quartz','Quartz shard',1],['echo','Echo stone',2],['geode','Heart geode',4]],
+  s:['{p} squeezed through a tunnel that hummed like a song and found glittering crystals.','{p} got lost in the echoing caves, then followed the glow back out with full pockets.','{p} woke a sleepy cave bat, made friends, and was shown a secret vein of gems.']},
+ {id:'peaks',n:'Ember Peaks',h:8,lv:10,g:70,x:45,c:['#8a3a2a','#ff9a2e'],rel:[['cinder','Cinder feather',2],['scale','Dragon scale',3],['pearl','Magma pearl',4]],
+  s:['{p} climbed the smoking ridge and picked through warm rocks by a lava stream.','{p} dodged falling embers all the way up and found a nest left by something big.','{p} warmed up by a hot spring at the summit and spotted treasure in the ash.']},
+ {id:'sky',n:'Sky Isles',h:12,lv:15,g:100,x:65,c:['#3a6ab8','#dff4ff'],rel:[['wisp','Cloud wisp',2],['compass','Storm compass',4],['star','Star fragment',5]],
+  s:['{p} rode a gust of wind up to the floating islands and explored the ruins in the clouds.','{p} hopped from cloud to cloud and found a fallen star still glowing on the grass.','{p} rode out a thunderstorm on a floating rock and came back with a crackling prize.']}];
+const ADV_END=['Tired, happy and ready for a snack.','Tail wagging the whole way home.','A little muddy, very proud.','Already looking at the map for the next trip.'];
+const RELIC_ART=(c1,c2,k)=>{const shapes={0:'<rect x="6" y="5" width="4" height="6" fill="C1"/><rect x="5" y="3" width="6" height="3" fill="C2"/>',1:'<rect x="4" y="4" width="8" height="8" fill="C1"/><rect x="6" y="6" width="4" height="4" fill="C2"/>',2:'<rect x="7" y="2" width="2" height="12" fill="C1"/><rect x="4" y="5" width="8" height="6" fill="C2"/><rect x="6" y="7" width="4" height="2" fill="C1"/>'};
+  return`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${shapes[k].replace(/C1/g,c1).replace(/C2/g,c2)}<rect x="5" y="4" width="1" height="1" fill="#fff8"/></svg>`};
+function advCur(){return S.profile.adv?.cur||null}
+function advPetName(id){const st=compute(),pv=petView(st);return pv&&pv.id===id?pv.name:(IT[id]?.name||'Your pet')}
+function advResult(cur){const D=ADV.find(a=>a.id===cur.dest),r=rng(hash('adv'+cur.start+cur.dest)),boost=cur.boost?1.5:1,pl=1+(cur.plv||1)*.02;
+  const gold=Math.round(D.g*boost*pl*(0.85+r()*0.3)),xp=Math.round(D.x*boost*pl);let relic=null;
+  if(r()<(cur.boost?.5:.35)){const w=[1,.6,.35],t=r()*2.0;let a=0;for(let i=0;i<3;i++){a+=w[i];if(t<a||i===2){relic=D.rel[i];break}}}
+  const story=D.s[Math.floor(r()*D.s.length)]+' '+ADV_END[Math.floor(r()*ADV_END.length)];
+  return{D,gold,xp,relic,story}}
+function todayHits(){const d=S.days[today()];return d?scoreDay(d,S.goals()).hits:0}
+function fmtLeft(ms){if(ms<=0)return'back now';const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?`${h}h ${m%60}m left`:`${m}m left`}
+function openAdventure(){const o=document.createElement('div');o.className='overlay actov';let v=null;
+  const paint=()=>{const st=compute(),pv=petView(st),cur=advCur(),A=S.profile.adv||{},rel=A.rel||{};
+    let body='';
+    if(cur){const D=ADV.find(a=>a.id===cur.dest),left=cur.end-Date.now(),pct=Math.min(100,(1-left/(cur.end-cur.start))*100),nm=esc(advPetName(cur.pet));
+      body=left<=0?`<div class="advbox"><b>${nm} is back from ${D.n}!</b><p class="small muted" style="margin:4px 0 10px">Tap to hear what happened and collect the loot.</p><button type="button" class="primary acol" style="width:100%">Collect loot</button></div>`
+       :`<div class="advbox"><b>${nm} is exploring ${D.n}</b>${cur.boost?' <span class="small" style="color:#ffd23a">· pumped up ×1.5</span>':''}<div class="bar" style="margin:10px 0 6px"><i style="width:${pct}%;background:#7fe07f"></i></div><p class="small muted" style="margin:0">${fmtLeft(left)} · back at ${new Date(cur.end).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</p><button type="button" class="arec" style="margin-top:10px">Call back early (no loot)</button></div>`}
+    else if(!pv)body=`<div class="advbox"><p style="margin:0">You need a pet first. Buy or equip one in the Armoury, then send them off on adventures for gold, XP and relics.</p></div>`;
+    else{const h=todayHits();body=`<p class="small" style="margin:6px 0 4px">Send <b>${esc(pv.name)}</b> (Lv ${pv.lv}) somewhere. Longer trips bring back more. ${h>=2?'<b style="color:#ffd23a">You\'ve had a good day, so they\'re pumped up: ×1.5 loot.</b>':'Log a good day first (2 of 3 goals) and they head out pumped up for ×1.5 loot.'}</p>`+
+      ADV.map(D=>{const lock=st.level<D.lv,g=Math.round(D.g*(h>=2?1.5:1)*(1+pv.lv*.02));return`<button type="button" class="advd" data-d="${D.id}" ${lock?'disabled':''}><span class="sw" style="background:linear-gradient(135deg,${D.c[1]} 0 40%,${D.c[0]} 40%)"></span><span><span class="dn">${D.n}</span><br><span class="dm">${lock?`Unlocks at level ${D.lv}`:`${D.h} hours · about ${g} gold, relic chance`}</span></span><span class="go">${lock?'Lv '+D.lv:'Send ›'}</span></button>`}).join('')}
+    const all=ADV.flatMap(D=>D.rel.map(r=>({D,r}))),have=all.filter(x=>rel[x.r[0]]).length;
+    o.querySelector('.abody').innerHTML=`<h2>Pet adventures</h2><p class="small muted" style="margin:0">${A.trips||0} trips · ${(A.gold||0).toLocaleString()} gold found</p>${body}
+      <h3 style="margin:16px 0 0">Relic shelf <span class="small muted">${have} of ${all.length}</span></h3>
+      <div class="relics">${all.map(({D,r})=>{const R=RARITY[r[2]],n=rel[r[0]]||0;return`<div class="relic ${n?'':'no'}" style="--rc:${n?R[2]:'#444a70'}">${RELIC_ART(D.c[0],D.c[1],r[2]%3)}<b>${n?esc(r[1]):'???'}</b><br><span class="c">${n?R[1]+(n>1?' ×'+n:''):D.n}</span></div>`}).join('')}</div>`};
+  o.innerHTML='<div class="acard" role="dialog" aria-label="Pet adventures"><button class="mapx ix" type="button" aria-label="Close">✕</button><div class="abody"></div></div>';
+  const close=()=>{clearInterval(v);o.remove();render()};
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.ix')){close();return}
+    const b=e.target.closest('.advd');if(b&&!b.disabled){const st=compute(),pv=petView(st),D=ADV.find(a=>a.id===b.dataset.d);if(!pv)return;const now=Date.now();
+      S.profile.adv={...(S.profile.adv||{}),cur:{dest:D.id,pet:pv.id,plv:pv.lv,start:now,end:now+D.h*3600e3,boost:todayHits()>=2}};saveProfile();chirp('send');toast(`${pv.name} set off for ${D.n}!`);paint();return}
+    if(e.target.closest('.arec')){const A={...S.profile.adv};delete A.cur;S.profile.adv=A;saveProfile();paint();return}
+    if(e.target.closest('.acol')){close();advCollect()}});
+  document.body.append(o);paint();v=setInterval(()=>{if(!o.isConnected)clearInterval(v);else if(!o.querySelector('.advd:hover'))paint()},20000)}
+function advCollect(){const cur=advCur();if(!cur||Date.now()<cur.end)return;const before=compute(),R=advResult(cur),A={...(S.profile.adv||{})};
+  delete A.cur;A.trips=(A.trips||0)+1;A.gold=(A.gold||0)+R.gold;A.xp=(A.xp||0)+R.xp;if(R.relic){A.rel={...(A.rel||{})};A.rel[R.relic[0]]=(A.rel[R.relic[0]]||0)+1}
+  A.log=[{d:cur.dest,at:cur.end,g:R.gold,r:R.relic?.[0]||null},...(A.log||[])].slice(0,12);S.profile.adv=A;saveProfile();
+  const nm=advPetName(cur.pet),Rr=R.relic?RARITY[R.relic[2]]:null,o=document.createElement('div');o.className='overlay actov';
+  o.innerHTML=`<div class="acard" role="dialog" aria-label="Adventure loot" style="text-align:center"><h2 style="padding:0">${esc(nm)} is home!</h2><p class="small muted" style="margin:0">Back from ${R.D.n}</p>
+    <div class="story">${esc(R.story.replace(/\{p\}/g,nm))}</div>
+    <div class="loot"><span style="color:#ffd23a">+${R.gold} gold</span><span style="color:#7fe07f">+${R.xp} XP</span></div>
+    ${R.relic?`<div class="relic" style="--rc:${Rr[2]};max-width:180px;margin:8px auto;font-size:14px">${RELIC_ART(R.D.c[0],R.D.c[1],R.relic[2]%3).replace('<svg','<svg style="width:72px;height:72px"')}<b>${esc(R.relic[1])}</b><br><span class="c" style="color:${Rr[2]}">${Rr[1]} relic</span></div>`:'<p class="small muted">No relic this time.</p>'}
+    <button type="button" class="primary" style="width:100%;margin-top:10px">Nice</button></div>`;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.primary')){o.remove();const after=compute();if(after.level>before.level)celebrate(`Level ${after.level}!`,`New rank: ${titleOf(after.level)}.`,null,'level');else if(H3&&H3.burst)H3.burst('quest')}});
+  document.body.append(o);jingle(R.relic&&R.relic[2]>=3?'chest':'quest')}
+
+/* fishing */
+const FISH=[['perch','Pebble perch',0,[.2,.9],8,5,['#7d8c6a','#b9c49a','#55623f'],0],['minnow','Reed minnow',0,[.05,.3],9,5,['#8fa7b8','#d8e4ec','#5f7686'],1],
+ ['trout','Copper trout',1,[.6,2.4],16,10,['#c27a3a','#f0c08a','#8a4a1e'],1],['pike','Moss pike',1,[1.5,5],18,12,['#4f7a3a','#a8c878','#2e4a22'],1],
+ ['dart','Bluefin dart',2,[.8,3],30,18,['#3d73ff','#a8c4ff','#1d3a9a'],0],['char','Frost char',2,[1,4],34,20,['#8fd8ff','#eefaff','#4a8ab8'],1],
+ ['eel','Glimmer eel',3,[1.5,6],55,30,['#b45cff','#e8c8ff','#6a2aa8'],2],['cat','Lantern catfish',3,[3,12],60,32,['#5a4a3a','#ffd76a','#2e241a'],0],
+ ['koi','Ember koi',4,[2,8],110,55,['#ff7a2e','#fff0d8','#c23a12'],0],['sturg','Thunder sturgeon',4,[8,30],120,60,['#6a7a9a','#d8f0ff','#ffe14a'],1],
+ ['starkoi','Starlight koi',5,[3,10],220,100,['#ff5fc8','#fff6ff','#7a5cff'],0],['void','Void angler',5,[5,18],250,110,['#2a2240','#b18cff','#5fe0d0'],0]];
+const FISH_W=[50,27,14,6,2.5,.5];
+function fishSVG(f,cls=''){const [b,l,d]=f[6],sh=f[7];let r='';const px=(x,y,w,h,c)=>r+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  if(sh===2){px(1,4,16,3,b);px(3,6,12,1,l);px(17,3,3,4,b);px(0,3,2,2,d);px(16,4,1,1,'#000');px(5,3,10,1,d)}
+  else if(sh===1){px(4,3,12,5,b);px(5,7,10,1,l);px(16,4,3,3,b);px(1,2,3,3,d);px(1,6,3,3,d);px(3,4,2,3,b);px(7,1,5,2,d);px(16,4,1,1,'#000');px(8,4,1,3,d);px(11,4,1,3,d)}
+  else{px(5,2,10,7,b);px(4,3,1,5,b);px(15,3,2,5,b);px(6,7,8,2,l);px(1,1,3,3,d);px(1,7,3,3,d);px(3,4,2,3,d);px(8,0,4,2,d);px(9,9,3,1,d);px(15,4,1,1,'#000');px(7,3,1,1,'#fff8')}
+  return`<svg class="${cls}" viewBox="0 0 20 10" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+function fishCasts(){const F=S.profile.fish||{},t=today(),d=S.days[t]||{},max=1+((d.gym?.done||d.tennis?.done)?2:0),used=F.day===t?(F.used||0):0;return{max,used,left:Math.max(0,max-used)}}
+function chirp(k){try{if(localStorage.getItem('lu-sound')==='off')return;const A=window.__lua||(window.__lua=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();const o=A.createOscillator(),g=A.createGain(),t=A.currentTime;
+  const P={cast:[300,700,.18,'triangle'],bite:[900,500,.12,'square'],splash:[220,90,.3,'sawtooth'],win:[520,1040,.25,'triangle'],lose:[300,140,.35,'triangle'],send:[440,880,.2,'triangle']}[k]||[440,440,.1,'sine'];
+  o.type=P[3];o.frequency.setValueAtTime(P[0],t);o.frequency.exponentialRampToValueAtTime(P[1],t+P[2]);g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+P[2]+.05);o.connect(g).connect(A.destination);o.start(t);o.stop(t+P[2]+.06)}catch(e){}}
+function openFishing(){const o=document.createElement('div');o.className='overlay actov';let raf=0,tab='pond';
+  const G={ph:'idle',t:0,bx:200,by:120,cx:200,cy:120,nib:[],bite:0,fish:null,z:.35,zv:0,f:.5,ft:.5,fnext:0,prog:.3,hold:false,msg:'',msgT:0,splash:[],last:0};
+  const night=typeof isDark==='function'&&isDark();
+  o.innerHTML=`<div class="acard" role="dialog" aria-label="Fishing"><button class="mapx ix" type="button" aria-label="Close">✕</button><div class="abody"></div></div>`;
+  const body=()=>o.querySelector('.abody');
+  const paint=()=>{const c=fishCasts(),F=S.profile.fish||{},n=F.n||{};
+    const head=`<h2>Pond fishing</h2><p class="small muted" style="margin:0">${c.left} of ${c.max} cast${c.max>1?'s':''} left today · ${c.max<3?'log a gym or sport session for 2 more':'gym or sport logged: 3 casts'}</p>
+      <div class="ftabs"><button type="button" data-t="pond" aria-pressed="${tab==='pond'}">Pond</button><button type="button" data-t="log" aria-pressed="${tab==='log'}">Fish log ${Object.keys(n).length}/${FISH.length}</button></div>`;
+    if(tab==='log'){body().innerHTML=head+`<p class="small muted" style="margin:0">${(F.total||0)} caught · ${(F.gold||0).toLocaleString()} gold earned</p><div class="flog">${FISH.map(f=>{const R=RARITY[f[2]],k=n[f[0]]||0;return`<div class="${k?'':'no'}" style="--rc:${k?R[2]:'#444a70'}">${k?fishSVG(f):fishSVG(['','','',0,0,0,['#2a2e5a','#2a2e5a','#1e2148'],f[7]])}<b>${k?esc(f[1]):'???'}</b><br><span style="color:${k?R[2]:'#8a8fb8'}">${R[1]}</span>${k?`<br><span class="small muted">×${k} · best ${(F.best?.[f[0]]||0).toFixed(1)}kg</span>`:''}</div>`}).join('')}</div>`;return}
+    body().innerHTML=head+`<div class="fishc"><canvas width="320" height="200"></canvas><div class="fmsg"></div></div>
+      <div class="freel" ${G.ph==='reel'?'':'hidden'}><div class="fbar"><div class="fz"></div><div class="ff"></div></div><div class="fprog"><i></i></div></div>
+      <button type="button" class="primary fbtn">${G.ph==='idle'?(c.left?'Cast':'No casts left'):G.ph==='reel'?'Hold to reel':'Hook!'}</button>
+      <p class="small muted" style="margin:8px 0 0" id="fhelp"></p>`;
+    if(G.ph==='idle'&&!c.left)o.querySelector('.fbtn').disabled=true;help()};
+  const help=()=>{const h=o.querySelector('#fhelp');if(!h)return;h.textContent=G.ph==='idle'?'Cast, then watch the bobber. Little nibbles are fakes: tap Hook only on the big splash.':G.ph==='wait'?'Wait for the big splash…':G.ph==='reel'?'Hold the button to push the green zone right, let go to drift left. Keep the fish inside it to fill the gold bar. On a computer you can hold Space.':''};
+  const say=(m,t=1.6)=>{G.msg=m;G.msgT=t;const e=o.querySelector('.fmsg');if(e)e.textContent=m};
+  const spend=()=>{const t=today(),F={...(S.profile.fish||{})};if(F.day!==t){F.day=t;F.used=0}F.used++;S.profile.fish=F;saveProfile()};
+  const pick=()=>{const boost=todayHits()>=2,w=FISH_W.map((x,i)=>i>=2&&boost?x*1.6:x),tot=w.reduce((a,b)=>a+b,0);let r=Math.random()*tot,ri=0;for(;ri<5;ri++){if(r<w[ri])break;r-=w[ri]}const opts=FISH.filter(f=>f[2]===ri);return opts[Math.floor(Math.random()*opts.length)]};
+  const btn=()=>o.querySelector('.fbtn');
+  const startCast=()=>{if(!fishCasts().left)return;G.ph='cast';G.t=0;G.cx=110+Math.random()*120;G.cy=95+Math.random()*45;chirp('cast');
+    const wait=1.8+Math.random()*3.2;G.bite=wait+.9;G.nib=[];const nn=Math.floor(Math.random()*3);for(let i=0;i<nn;i++)G.nib.push(.9+Math.random()*(wait-.6));paint();btn().textContent='Hook!';btn().disabled=true;setTimeout(()=>{if(G.ph==='cast'){G.ph='wait';G.t=0;const b=btn();if(b){b.disabled=false}help()}},900)};
+  const hook=()=>{if(G.ph!=='wait')return;const dt=G.t-G.bite;
+    if(dt<0){if(G.nib.some(n=>Math.abs(G.t-n)<.35)){say('Just a nibble… wait');}else say('Too early!');G.bite+=0.8+Math.random();return}
+    if(dt>1.0){spend();G.ph='idle';chirp('lose');say('It got away!');paint();return}
+    spend();G.fish=pick();G.ph='reel';G.z=.35;G.zv=0;G.f=.5;G.ft=.5;G.fnext=0;G.prog=.3;chirp('bite');paint();
+    o.querySelector('.ff').innerHTML=fishSVG(G.fish);say('Fish on!')};
+  const land=ok=>{G.ph='idle';G.hold=false;if(!ok){chirp('lose');say('It slipped the hook!');paint();return}
+    const f=G.fish,kg=+(f[3][0]+Math.pow(Math.random(),1.6)*(f[3][1]-f[3][0])).toFixed(1),F={...(S.profile.fish||{})},n={...(F.n||{})},best={...(F.best||{})},first=!n[f[0]],before=compute();
+    n[f[0]]=(n[f[0]]||0)+1;const rec=kg>(best[f[0]]||0)&&!first;best[f[0]]=Math.max(best[f[0]]||0,kg);const gold=f[4]+(first?f[4]:0),xp=f[5];
+    Object.assign(F,{n,best,gold:(F.gold||0)+gold,xp:(F.xp||0)+xp,total:(F.total||0)+1});S.profile.fish=F;saveProfile();chirp('win');paint();
+    const R=RARITY[f[2]],c=document.createElement('div');c.className='overlay actov';
+    c.innerHTML=`<div class="acard catch" style="border-color:${R[2]}">${first?'<div class="small" style="color:#ffd23a;font-family:var(--fpx)">NEW FISH!</div>':''}<div style="color:${R[2]};font-weight:700">${R[1]}</div>${fishSVG(f)}<h2 style="padding:0">${esc(f[1])}</h2><p style="margin:4px 0">${kg}kg${rec?' · <b style="color:#ffd23a">new record!</b>':''}</p><div class="loot"><span style="color:#ffd23a">+${gold} gold${first?' (first catch ×2)':''}</span><span style="color:#7fe07f">+${xp} XP</span></div><button type="button" class="primary" style="width:100%;margin-top:8px">Keep fishing</button></div>`;
+    c.addEventListener('click',e=>{if(e.target===c||e.target.closest('.primary')){c.remove();const a=compute();if(a.level>before.level)celebrate(`Level ${a.level}!`,`New rank: ${titleOf(a.level)}.`,null,'level')}});document.body.append(c);if(f[2]>=3)jingle('chest')};
+  const draw=(cv,now)=>{const x=cv.getContext('2d'),T=now/1000,R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.round(w),Math.round(h))};
+    const sky=night?['#0f1230','#1c1f4a','#2a2c66']:['#5a4a8a','#c0698f','#f2a46a'];for(let i=0;i<3;i++)R(0,i*20,320,20,sky[i]);
+    if(night){for(let i=0;i<24;i++)R((i*97)%320,(i*53)%50,1,1,i%3?'#fff8':'#fff')}else R(240,30,18,18,'#ffe08a');
+    for(let i=0;i<20;i++){const h=10+((i*37)%14);R(i*16,60-h,16,h,night?'#14301e':'#2f5a2e');R(i*16+4,60-h-6,8,6,night?'#183a24':'#3a6e36')}
+    R(0,60,320,140,night?'#16305e':'#2f6db0');
+    for(let y=64;y<200;y+=7){const o2=((T*12*(1+y/200))+(y*13))%40;for(let xx=-40;xx<320;xx+=40)R(xx+o2,y,14,1,night?'#24467e':'#4f8fd0')}
+    R(14,150,26,8,'#3f8a3a');R(18,148,10,3,'#5fb04f');R(250,82,20,6,'#3f8a3a');R(255,80,8,3,'#5fb04f');
+    for(let i=0;i<7;i++){const s=Math.sin(T*1.5+i)*1.5;R(286+i*4+s,120-(i%3)*10,2,80,'#4f7a2a');R(286+i*4+s,116-(i%3)*10,3,8,'#8a5a2a')}
+    for(let i=0;i<8;i++)R(0,176+i*0,320,0,'#000');R(0,172,150,28,'#7a5230');for(let i=0;i<150;i+=15)R(i,172,1,28,'#5a3a20');R(0,172,150,3,'#9a6a40');R(20,165,6,35,'#5a3a20');R(120,165,6,35,'#5a3a20');
+    let bx=G.cx,by=G.cy;if(G.ph==='cast'){const p=Math.min(1,G.t/.9);bx=140+(G.cx-140)*p;by=150+(G.cy-150)*p-Math.sin(p*Math.PI)*60}
+    const tipX=150,tipY=118;x.strokeStyle='#6a4a2a';x.lineWidth=3;x.beginPath();x.moveTo(90,200);x.lineTo(tipX,tipY);x.stroke();
+    if(G.ph!=='idle'){let dip=0,under=false;if(G.ph==='wait'){for(const n of G.nib){const d=G.t-n;if(d>0&&d<.35)dip=2+Math.sin(d*30)*1.5}if(G.t>=G.bite&&G.t<G.bite+1.0){under=true}}
+      if(G.ph==='reel'){bx=60+G.f*200;by=110+Math.sin(T*6)*4;under=true}
+      x.strokeStyle='#fff9';x.lineWidth=1;x.beginPath();x.moveTo(tipX,tipY);x.quadraticCurveTo((tipX+bx)/2,Math.max(tipY,by)+10,bx,by);x.stroke();
+      if(under){R(bx-6,by-1,12,2,'#fff');R(bx-9,by+1,4,1,'#cfe8ff');R(bx+5,by+1,4,1,'#cfe8ff');if(G.ph==='wait'){R(bx-2,by-26,4,12,'#ffd23a');R(bx-2,by-11,4,4,'#ffd23a')}if(G.ph==='reel'){R(bx-14,by+4,28,8,'#0b1d3a88')}}
+      else{R(bx-3,by-6+dip,6,4,'#ff4a3a');R(bx-3,by-2+dip,6,3,'#fff');R(bx-1,by-9+dip,2,3,'#333');if(dip)R(bx-7,by+2,14,1,'#cfe8ff')}}
+    if(G.ph==='idle'&&G.msgT<=0){x.fillStyle='#fff';}};
+  const loop=now=>{if(!o.isConnected)return;const dt=Math.min(.05,(now-(G.last||now))/1000);G.last=now;G.t+=dt;if(G.msgT>0){G.msgT-=dt;if(G.msgT<=0){const e=o.querySelector('.fmsg');if(e)e.textContent=''}}
+    if(G.ph==='wait'&&G.t>G.bite+1.0){spend();G.ph='idle';chirp('lose');paint();say('It got away! Tap Hook on the splash.')}
+    if(G.ph==='wait'&&G.t>=G.bite&&G.t-dt<G.bite){chirp('splash');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}
+    if(G.ph==='reel'){const ri=G.fish[2],zw=[.34,.31,.27,.23,.2,.17][ri],sp=[.35,.45,.6,.75,.9,1.05][ri];
+      G.zv+=(G.hold?2.4:-2.0)*dt;G.zv*=.985;G.z+=G.zv*dt;if(G.z<0){G.z=0;G.zv=Math.abs(G.zv)*.3}if(G.z>1-zw){G.z=1-zw;G.zv=-Math.abs(G.zv)*.3}
+      G.fnext-=dt;if(G.fnext<=0){G.ft=Math.random();G.fnext=.4+Math.random()*(1.4-ri*.15)}G.f+=(G.ft-G.f)*Math.min(1,sp*dt*2.2);
+      const inz=G.f>=G.z&&G.f<=G.z+zw;G.prog+=(inz?.32:-(.2+ri*.03))*dt;
+      const fz=o.querySelector('.fz'),ff=o.querySelector('.ff'),fp=o.querySelector('.fprog i');if(fz){fz.style.left=G.z*100+'%';fz.style.width=zw*100+'%';ff.style.left=G.f*100+'%';fp.style.width=Math.max(0,Math.min(1,G.prog))*100+'%';fz.style.background=inz?'#7fe07f88':'#7fe07f33'}
+      if(G.prog>=1)land(true);else if(G.prog<=0)land(false)}
+    const cv=o.querySelector('canvas');if(cv)draw(cv,now);raf=requestAnimationFrame(loop)};
+  const down=e=>{const b=e.target.closest('.fbtn');if(!b||b.disabled)return;e.preventDefault();if(G.ph==='reel'){G.hold=true;b.classList.add('hold')}};
+  const up=()=>{G.hold=false;o.querySelector('.fbtn')?.classList.remove('hold')};
+  o.addEventListener('pointerdown',down);o.addEventListener('pointerup',up);o.addEventListener('pointercancel',up);o.addEventListener('pointerleave',up);
+  o.addEventListener('contextmenu',e=>e.preventDefault());
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.ix')){if(G.ph==='reel'){spend()}cancelAnimationFrame(raf);o.remove();document.removeEventListener('keydown',kd);document.removeEventListener('keyup',ku);render();return}
+    const t=e.target.closest('.ftabs button');if(t&&G.ph!=='reel'){tab=t.dataset.t;paint();return}
+    const b=e.target.closest('.fbtn');if(!b||b.disabled)return;if(G.ph==='idle')startCast();else if(G.ph==='wait')hook()});
+  const kd=e=>{if(e.code!=='Space'||!o.isConnected)return;e.preventDefault();if(e.repeat)return;if(G.ph==='reel'){G.hold=true;o.querySelector('.fbtn')?.classList.add('hold')}else if(G.ph==='idle')startCast();else if(G.ph==='wait')hook()};
+  const ku=e=>{if(e.code==='Space')up()};
+  document.addEventListener('keydown',kd);document.addEventListener('keyup',ku);
+  document.body.append(o);paint();raf=requestAnimationFrame(loop)}
+function renderActs(st){const el=$('actRow');if(!el)return;const pv=petView(st),cur=advCur(),c=fishCasts(),F=S.profile.fish||{};
+  let a;if(cur){const D=ADV.find(x=>x.id===cur.dest),left=cur.end-Date.now(),nm=esc(advPetName(cur.pet));a=left<=0?{r:1,t:`${nm} is back!`,s:`Home from ${D.n}. Tap to collect the loot.`}:{t:`${nm} is exploring`,s:`${D.n} · ${fmtLeft(left)}`,p:(1-left/(cur.end-cur.start))*100}}
+  else a=pv?{t:'Pet adventure',s:`Send ${esc(pv.name)} exploring for gold, XP and relics.`}:{t:'Pet adventure',s:'Get a pet in the Armoury to send them exploring.'};
+  const lastF=FISH.filter(f=>F.n?.[f[0]]).sort((x,y)=>y[2]-x[2])[0]||FISH[0];
+  el.innerHTML=`<button type="button" class="actt ${a.r?'ready':''}" data-a="adv"><span class="ai">${pv&&!cur?itemIcon(IT[pv.id]):`<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="10" fill="#e8d6a8"/><rect x="2" y="3" width="12" height="1" fill="#8a6a3a"/><rect x="2" y="12" width="12" height="1" fill="#8a6a3a"/><rect x="4" y="6" width="3" height="1" fill="#a33"/><rect x="7" y="7" width="2" height="1" fill="#a33"/><rect x="9" y="8" width="2" height="1" fill="#a33"/><rect x="10" y="9" width="2" height="2" fill="#c22"/></svg>`}</span><span style="flex:1;min-width:0"><b>${a.t}</b><small>${a.s}</small>${a.p!=null?`<span class="tm" style="display:block"><i style="width:${Math.max(3,a.p)}%"></i></span>`:''}</span></button>
+   <button type="button" class="actt ${c.left?'ready':''}" data-a="fish"><span class="ai">${fishSVG(lastF)}</span><span><b>Go fishing</b><small>${c.left?`${c.left} cast${c.left>1?'s':''} left today`:'Out of casts. '+(c.max<3?'Log a gym or sport session for 2 more.':'Back tomorrow.')} · ${Object.keys(F.n||{}).length}/${FISH.length} fish found</small></span></button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('#actRow .actt');if(!b)return;if(b.dataset.a==='fish')openFishing();else{const cur=advCur();if(cur&&Date.now()>=cur.end)advCollect();else openAdventure()}});
+setInterval(()=>{if(document.visibilityState==='visible'&&$('actRow')&&!$('actRow').closest('[hidden]')&&S.ready)renderActs(compute())},30000);
+
 /* ---------- quick log ---------- */
 let qlMinsOpen=false;
 function qlDay(){const k=today();return curDate===k&&dirty?readForm():(S.days[k]||{})}
