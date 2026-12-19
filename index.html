@@ -302,7 +302,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="card"><h3>3. Hevy workouts (automatic)</h3>
-        <p class="small">Gym sessions, minutes and your top 3 lifts come in from Hevy each time you open Level Up, which also feeds your PRs. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is kept on this device only, so add it on your phone and PC separately.</p>
+        <p class="small">Gym sessions, minutes and your top 3 lifts come in from Hevy each time you open Level Up, which also feeds your PRs. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is saved privately in your account, so you only add it once for all your devices.</p>
         <label>Hevy API key<input id="hevyKey" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
         <div class="row" style="margin-top:10px"><button id="hevySave" class="primary" type="button">Save and import</button><button id="hevyNow" type="button">Import now</button><button id="hevyForget" type="button" hidden>Remove key</button></div>
         <p class="small muted" id="hevyMsg"></p>
@@ -976,6 +976,8 @@ const titleOf=L=>TITLES.filter(t=>t[0]<=L).pop()[1];
 
 /* ---------- UI: render ---------- */
 function render(){
+  if(S.ready&&!S.profile.hevyKey&&lsGet(HEVY_KEY)){S.profile.hevyKey=lsGet(HEVY_KEY);lsSet(HEVY_KEY,null);setTimeout(saveProfile,0)}
+  if(S.ready&&$('hevyKey'))paintHevy();
   if(S.ready&&!hashDone)setTimeout(hashImport,0);if(S.ready&&!hevyBusy)setTimeout(()=>hevyImport(false),0);
   const st=compute();
   st.perfectToday=st.byDay[today()]?.hits===3;
@@ -1082,8 +1084,9 @@ async function hashImport(){if(hashDone||!S.ready)return;hashDone=true;const m=l
 const HEVY_KEY='levelup-hevy-key',HEVY_LAST='levelup-hevy-last';
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 let hevyBusy=false;
+const hevyKeyGet=()=>S.profile.hevyKey||lsGet(HEVY_KEY);
 async function hevyImport(manual){
-  const key=lsGet(HEVY_KEY);if(!key||hevyBusy||!S.ready)return;
+  const key=hevyKeyGet();if(!key||hevyBusy||!S.ready)return;
   const last=+lsGet(HEVY_LAST)||0;if(!manual&&Date.now()-last<30*60e3)return;
   hevyBusy=true;const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
   try{
@@ -1110,10 +1113,10 @@ async function hevyImport(manual){
     const t=n?`Imported ${n} day${n>1?'s':''} of Hevy workouts.`:'Hevy is up to date.';msg(t+' Last checked '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.');if(n&&!manual)toast(t);
   }catch(e){msg(e instanceof TypeError?'Could not reach Hevy from here. Hevy import works in your installed Level Up app, not inside Claude.':e.message)}
   finally{hevyBusy=false}}
-function paintHevy(){const k=lsGet(HEVY_KEY);$('hevyKey').value=k?'••••••••'+k.slice(-4):'';$('hevyForget').hidden=!k}
-$('hevySave').addEventListener('click',()=>{const v=$('hevyKey').value.trim();if(!v||v.startsWith('••')){$('hevyMsg').textContent='Paste your Hevy API key first.';return}lsSet(HEVY_KEY,v);lsSet(HEVY_LAST,null);paintHevy();hevyImport(true)});
-$('hevyNow').addEventListener('click',()=>{if(!lsGet(HEVY_KEY)){$('hevyMsg').textContent='Add your API key first.';return}hevyImport(true)});
-$('hevyForget').addEventListener('click',()=>{lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);paintHevy();$('hevyMsg').textContent='Removed your Hevy key from this device.'});
+function paintHevy(){if(document.activeElement===$('hevyKey'))return;const k=hevyKeyGet();$('hevyKey').value=k?'••••••••'+k.slice(-4):'';$('hevyForget').hidden=!k}
+$('hevySave').addEventListener('click',()=>{const v=$('hevyKey').value.trim();if(!v||v.startsWith('••')){$('hevyMsg').textContent='Paste your Hevy API key first.';return}lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=v;saveProfile();$('hevyKey').blur();paintHevy();hevyImport(true)});
+$('hevyNow').addEventListener('click',()=>{if(!hevyKeyGet()){$('hevyMsg').textContent='Add your API key first.';return}hevyImport(true)});
+$('hevyForget').addEventListener('click',()=>{lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);delete S.profile.hevyKey;saveProfile();paintHevy();$('hevyMsg').textContent='Removed your Hevy key.'});
 document.querySelectorAll('.selflink').forEach(e=>{if(location.protocol==='https:'&&!/claude/.test(location.host))e.textContent=location.origin+location.pathname});
 paintHevy();setInterval(()=>hevyImport(false),10*60e3);
 
