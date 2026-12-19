@@ -384,7 +384,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 18</p>
+      <p class="small muted" style="margin-top:16px">App version 19</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -1134,12 +1134,13 @@ $('pasteBtn').addEventListener('click',async()=>{
 });
 async function importText(txt){
   const h={};let date=today();
+  txt=String(txt).replace(/sleep\s*[=:]\s*(\d+(?:[.,]\d+)?)\s*h(?:ou)?rs?,?\s*(?:(\d+)\s*m(?:in(?:ute)?s?)?)?/i,(a,hh,mm)=>'sleep='+(parseFloat(hh.replace(',','.'))+(mm?+mm/60:0)).toFixed(2));
   for(const m of txt.matchAll(/([a-z]+)\s*[=:]\s*([0-9][0-9.,:\-]*)/gi)){const k=m[1].toLowerCase(),v=m[2].replace(/,/g,'');
     if(k==='date'&&/^\d{4}-\d\d-\d\d$/.test(v))date=v;
     else if(k==='bed'||k==='bedtime'){if(/^\d{1,2}:\d\d$/.test(v))h.bed=v.padStart(5,'0')}
     else if(['sleep','steps','score'].includes(k)){const hm=k==='sleep'&&v.match(/^(\d+):(\d\d)(?::(\d\d))?$/);const n=hm?(+hm[1]+hm[2]/60+(hm[3]||0)/3600):parseFloat(v);if(Number.isFinite(n))h[k]=n}}
   if(h.sleep!=null){if(h.sleep>1440)h.sleep/=3600;else if(h.sleep>24)h.sleep/=60}
-  if(!Object.keys(h).length)return 'Nothing recognised. Expect text like sleep=7.4; steps=9000.';
+  if(!Object.keys(h).length)return 'Nothing recognised. It received: "'+(txt.trim().slice(0,90)||'(empty)')+'". Expected something like sleep=7.4;steps=9000.';
   await saveDay(date,mergeHealth(date,h));if(date===curDate&&!dirty)fillForm(S.days[date]);
   return `Imported ${Object.keys(h).join(', ')} for ${date}.`;
 }
