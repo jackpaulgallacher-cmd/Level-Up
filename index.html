@@ -171,6 +171,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
 .lchart .pt{fill:var(--str);stroke:var(--panel);stroke-width:2}.lchart .ptl{fill:var(--str);stroke:var(--panel);stroke-width:3}.lchart .ptb{fill:var(--gold);stroke:var(--ink);stroke-width:2}
 .lchart .xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .ltip{position:absolute;z-index:60;background:var(--ink);color:var(--bg);padding:6px 10px;font:600 13px system-ui,sans-serif;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
+.rangeseg{max-width:560px;margin:0 0 12px}.rangeseg button{font-size:14px;min-height:40px}.rangeseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -252,6 +253,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
     <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under Health sync and your workouts fill in here automatically.</p>
     <div class="recapgrid" id="gymStats"></div>
     <h3 style="margin-top:20px">Key lifts</h3><p class="small muted" style="margin:0 0 8px">Heaviest working set each workout. Hover or tap a point for details. They update as new workouts come in.</p>
+    <div class="seg rangeseg" id="lcRange" role="group" aria-label="Time range"><button type="button" data-r="all">All time</button><button type="button" data-r="365">Year</button><button type="button" data-r="91">3 months</button><button type="button" data-r="30">Month</button><button type="button" data-r="7">Week</button></div>
     <div class="liftcharts" id="liftCharts"></div>
     <div class="grid" style="margin-top:16px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)" id="gymGrid">
       <div><h3>Workouts</h3><div id="gymSessions"></div><button id="gymMore" type="button" hidden style="margin-top:10px">Show older workouts</button></div>
@@ -382,7 +384,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 15</p>
+      <p class="small muted" style="margin-top:16px">App version 16</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -928,9 +930,13 @@ function liftChart(pts,W){
   g+=`<line class="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" visibility="hidden"/>`;
   g+=pts.map((p,i)=>{const x=X(p),l=i?(X(pts[i-1])+x)/2:L,r=i<pts.length-1?(X(pts[i+1])+x)/2:W-Rr;return`<rect class="hit" x="${l}" y="${T}" width="${Math.max(1,r-l)}" height="${H-T-B}" fill="transparent" data-x="${x}" data-tip="${esc(fmt(p.k,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' · '+p.kg+'kg × '+p.r)}"/>`}).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="lchart" role="img" aria-label="Heaviest set over time, from ${pts[0].kg}kg to ${last.kg}kg">${g}</svg>`}
+let lcR='all';try{lcR=localStorage.getItem('levelup-lc-range')||'all'}catch(e){}
 function renderLiftCharts(sess){
+  document.querySelectorAll('#lcRange button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===lcR));
+  const from=lcR==='all'?'':addDays(today(),-(+lcR)+1),rl={all:'',365:'in the last year',91:'in the last 3 months',30:'in the last month',7:'this week'}[lcR];
   const cw=$('liftCharts').clientWidth||900,cols=cw>=860?2:1,W=Math.max(280,Math.floor((cw-(cols-1)*12)/cols)-30);
-  $('liftCharts').innerHTML=KEY_LIFTS.map(d=>{const pts=liftSeries(d.test,sess);
+  $('liftCharts').innerHTML=KEY_LIFTS.map(d=>{const allPts=liftSeries(d.test,sess),pts=allPts.filter(p=>p.k>=from);
+    if(allPts.length&&!pts.length)return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">No sets ${rl}. Last done ${parseYmd(allPts[allPts.length-1].k).toLocaleDateString(undefined,{day:'numeric',month:'short'})} at ${allPts[allPts.length-1].kg}kg.</p></div>`;
     if(!pts.length){const names=[...new Set(sess.flatMap(ss=>(ss.ex||[]).map(ex=>ex.n)))];
       return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">${names.length?'No matching exercise in your workouts yet.':sess.length?'Your workouts were imported before set details were saved. Tap Import full history on the Health sync tab to fill them in.':'No workouts yet. Add your Hevy key on the Health sync tab.'}</p></div>`}
     const a=pts[0],z=pts[pts.length-1],best=pts.reduce((m,p)=>p.kg>m.kg?p:m,a),diff=Math.round((z.kg-a.kg)*10)/10;
@@ -938,6 +944,7 @@ function renderLiftCharts(sess){
       <div class="lchead"><span class="px">${z.kg}kg</span><span class="small">latest · best ${best.kg}kg × ${best.r}${pts.length>1?` · <b>${diff>0?'+':''}${diff}kg</b> since ${parseYmd(a.k).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}</span></div>
       ${liftChart(pts,W)}</div>`}).join('');
 }
+$('lcRange').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lcR=b.dataset.r;lsSet('levelup-lc-range',lcR);renderLiftCharts(gymSessions())});
 $('liftCharts').addEventListener('pointerover',e=>{const h=e.target.closest('.hit');const tip=$('ltip');document.querySelectorAll('.lchart .xh').forEach(l=>l.setAttribute('visibility','hidden'));if(!h){tip.hidden=true;return}const xh=h.closest('svg').querySelector('.xh');xh.setAttribute('x1',h.dataset.x);xh.setAttribute('x2',h.dataset.x);xh.setAttribute('visibility','visible');tip.textContent=h.dataset.tip;tip.hidden=false;const r=h.getBoundingClientRect();tip.style.left=Math.min(innerWidth-120,Math.max(120,r.left+r.width/2))+'px';tip.style.top=(r.top+scrollY-40)+'px'});
 $('liftCharts').addEventListener('pointerleave',()=>{$('ltip').hidden=true;document.querySelectorAll('.lchart .xh').forEach(l=>l.setAttribute('visibility','hidden'))});
 let lcW=0;addEventListener('resize',()=>{const w=$('liftCharts').clientWidth;if(tab==='gym'&&Math.abs(w-lcW)>40){lcW=w;renderLiftCharts(gymSessions())}});
