@@ -483,6 +483,11 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .duel.win{border-color:#ffd967}.duel.loss{opacity:.8}
 .dpick{display:grid;gap:8px;margin:10px 0}.dpick .seg button{font-size:13px;padding:6px 4px;min-height:40px}.dpick .seg button[aria-pressed=true]{background:#ff8a4a;color:#10142a;border-color:var(--edge)}
 .dbtn{width:100%;margin:0 0 10px;background:linear-gradient(#ffa060,#e0642a)!important;color:#fff!important;border-color:#7a2a10!important;text-shadow:0 2px 0 #7a2a10}
+.instbtn{min-height:44px;padding:6px 14px;margin-left:auto;font-size:15px;background:linear-gradient(#5cc06a,#3b9c48)!important;color:#fff!important;border-color:#1d3b22!important;text-shadow:0 2px 0 #23602d}
+.instbtn:not([hidden])+.themebtn{margin-left:8px}
+@media (max-width:640px){header.top .instbtn{order:1}}
+.iosg .card{max-width:400px;margin:auto;text-align:left}.iosg ol{padding-left:22px;line-height:1.6}.iosg .shr{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid var(--edge);background:var(--panel2);vertical-align:middle;margin:0 2px}.iosg .shr svg{width:14px!important;height:14px!important;position:static!important;inset:auto!important;max-width:none!important}
+#lgInvite{background:color-mix(in srgb,#5fd3c6 18%,var(--panel2));border:2px solid #5fd3c6;padding:10px 12px;margin:0;font-weight:600}
 </style>
 </head>
 <body>
@@ -495,6 +500,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
     <span class="chip" id="chipStreak">0 day streak</span>
     <span class="chip" id="chipSync">…</span><span class="chip shieldchip" id="chipShield">0 shields</span>
   </span>
+  <button class="instbtn" id="instBtn" type="button" hidden>Install app</button>
   <button class="themebtn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Light / dark mode"></button>
 </div></header>
 <div class="banner" id="banner" hidden></div>
@@ -669,7 +675,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <div class="frtop">
         <div class="card"><h3>Your friend code</h3><div class="frcode" id="frCode">······</div>
           <div class="row"><button type="button" id="frShare" class="primary">Share invite</button><button type="button" id="frCopy">Copy code</button></div>
-          <p class="small muted" style="margin:8px 0 0">Your friend signs up on this app, then adds your code. Friends only see your hero, level, streak and this week's quest progress, never your notes or health data.</p></div>
+          <p class="small muted" style="margin:8px 0 0">Send your invite link: your friend taps it, makes an account and you're friends straight away. Or they can type your code. Friends only see your hero, level, streak and this week's quest progress, never your notes or health data.</p></div>
         <div class="card"><h3>Add a friend</h3><form class="fradd" id="frAddForm"><input id="frAddCode" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Friend code"><button type="submit" class="primary">Add</button></form><p class="small" id="frMsg" style="margin:8px 0 0"></p></div>
       </div>
       <div class="card squad" id="frSquad"></div>
@@ -725,7 +731,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 48</p>
+      <p class="small muted" style="margin-top:16px">App version 49</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -742,6 +748,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 <div id="login" hidden>
   <form class="card" id="loginForm">
     <h2 style="margin:0">Sign in</h2>
+    <p id="lgInvite" class="small" hidden>You've been invited! Create an account and you'll be friends with whoever sent the link.</p>
     <p class="small muted" style="margin:0">Sign in so your progress syncs between your phone and PC.</p>
     <label>Email<input type="email" id="lgEmail" autocomplete="email" required></label>
     <label>Password<input type="password" id="lgPass" autocomplete="current-password" minlength="6" required></label>
@@ -6094,7 +6101,7 @@ function renderFriends(st){const on=FR.on();$('frOff').hidden=on;$('frOn').hidde
   document.querySelectorAll('#lbSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===frSort))}
 $('lbSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;frSort=b.dataset.s;render()});
 $('frCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(frCodeV||'');toast('Code copied')}catch(e){toast('Your code is '+frCodeV)}});
-$('frShare').addEventListener('click',async()=>{const t=`Add me on Level Up! My friend code is ${frCodeV}. ${location.href.split('#')[0]}`;try{if(navigator.share)await navigator.share({title:'Level Up',text:t});else{await navigator.clipboard.writeText(t);toast('Invite copied, paste it to your friend')}}catch(e){}});
+$('frShare').addEventListener('click',async()=>{const t=`Join me on Level Up! Tap this link, make an account and we'll be friends straight away: ${location.origin}${location.pathname}?invite=${frCodeV}`;try{if(navigator.share)await navigator.share({title:'Level Up',text:t});else{await navigator.clipboard.writeText(t);toast('Invite copied, paste it to your friend')}}catch(e){}});
 $('frAddForm').addEventListener('submit',async e=>{e.preventDefault();const c=$('frAddCode').value.trim().toUpperCase();if(!c)return;$('frMsg').textContent='Adding…';
   try{await FR.add(c);$('frMsg').textContent='Friend added!';$('frAddCode').value='';await frLoad(true);jingle('quest')}catch(err){$('frMsg').textContent=err.message||String(err)}});
 $('frBoard').addEventListener('click',e=>{const b=e.target.closest('.lbrow');if(b)openFriend(b.dataset.f)});
@@ -6439,14 +6446,30 @@ async function afterSignIn(user){
   const{data,error}=await S.sb.from('levelup_docs').select('key');
   if(!error){const have=new Set(data.map(r=>r.key));for(const k of Object.keys(S.days))if(!have.has(dayKey(k)))S.pending.add(dayKey(k));if(!have.has('profile')&&Object.keys(S.profile).length)S.pending.add('profile');S.savePend()}
   await S.flush();await S.pull();
+  if(localStorage.getItem('lu-invite'))setTimeout(redeemInvite,400);
 }
-function showLogin(){$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
+async function redeemInvite(){const c=localStorage.getItem('lu-invite');if(!c||!FR.on())return;
+  try{await FR.add(c);localStorage.removeItem('lu-invite');frList=null;toast("You're now friends! Have a look in the Friends tab.");jingle('quest')}
+  catch(e){const m=e.message||'';if(/own code|No one has/i.test(m))localStorage.removeItem('lu-invite');toast('Invite: '+m)}}
+(()=>{try{const u=new URL(location.href),c=u.searchParams.get('invite');if(c){localStorage.setItem('lu-invite',c.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8));u.searchParams.delete('invite');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})();
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEvt=null;
+function paintInst(){$('instBtn').hidden=isStandalone()||!(instEvt||isIOS)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;paintInst()});
+addEventListener('appinstalled',()=>{instEvt=null;paintInst();toast('Level Up is installed. Open it from your home screen or Start menu.')});
+$('instBtn').addEventListener('click',async()=>{if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;paintInst();return}iosGuide()});
+function iosGuide(){const o=document.createElement('div');o.className='overlay iosg';const sh='<span class="shr" aria-label="Share"><svg viewBox="0 0 8 8" width="14" height="14" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="5" fill="currentColor"/><rect x="2" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="1" y="4" width="1" height="4" fill="currentColor"/><rect x="6" y="4" width="1" height="4" fill="currentColor"/><rect x="1" y="7" width="6" height="1" fill="currentColor"/></svg></span>';
+  o.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">Add Level Up to your home screen</h2><p class="small muted" style="margin:0">It then opens like a normal app, full screen with its own icon.</p><ol><li>Tap the Share button ${sh} in Safari (bottom bar on iPhone, top bar on iPad).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Level Up from your home screen.</li></ol><button class="primary" type="button" style="width:100%">Got it</button></div>`;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.append(o)}
+paintInst();
+function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
 async function boot(){
   if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){setSync('local');return}
   S.sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
   let session=null;try{session=(await S.sb.auth.getSession()).data.session}catch(e){}
   if(session)await afterSignIn(session.user);
-  else{setSync('local');if(!localStorage.getItem('levelup-skip-login'))showLogin()}
+  else{setSync('local');if(!localStorage.getItem('levelup-skip-login')||localStorage.getItem('lu-invite'))showLogin()}
   S.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_OUT'){S.user=null;setSync('local')}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.user)S.flush().then(()=>S.pull())});
   addEventListener('online',()=>{if(S.user)S.flush().then(()=>S.pull())});
