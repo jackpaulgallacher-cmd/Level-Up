@@ -468,6 +468,21 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .fstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.fstats div{background:var(--panel2);border:2px solid var(--edge);padding:8px;text-align:center}.fstats b{display:block;font-family:var(--fpx);font-size:20px}.fstats small{color:var(--muted);font-size:12px}
 .fq{display:grid;gap:6px;margin:8px 0 12px}.fq .top{display:flex;justify-content:space-between;font-size:13px}
 .frempty{padding:18px;text-align:center}
+
+/* v46: duels */
+.duels{margin-top:14px;border-color:#ff8a4a;box-shadow:0 0 0 3px #ff8a4a2e,0 0 30px #ff8a4a22}
+.duel{border:2px solid var(--edge);background:var(--panel2);padding:10px 12px;margin-top:10px}
+.duel .dtop{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.duel .dtop b{font-family:var(--fpx);font-size:17px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0 4px}
+.vs .side{text-align:center}.vs .side b{display:block;font-family:var(--fpx);font-size:24px}.vs .side small{color:var(--muted)}
+.vs .side.lead b{color:#ffd967;text-shadow:0 0 10px #ffd96788}
+.vs .x{font-family:Silkscreen,monospace;font-size:18px;color:#ff8a4a}
+.tug{height:12px;display:flex;border:2px solid var(--edge);background:var(--panel)}.tug i{display:block;height:100%;transition:width .75s cubic-bezier(.2,.8,.2,1)}.tug i.a{background:linear-gradient(#ffd967,#f0ae22)}.tug i.b{background:linear-gradient(#ff9a7a,#d0402a);margin-left:auto}
+.duel .row{gap:8px;margin-top:8px}.duel .row button{flex:1;min-height:40px}
+.duel.win{border-color:#ffd967}.duel.loss{opacity:.8}
+.dpick{display:grid;gap:8px;margin:10px 0}.dpick .seg button{font-size:13px;padding:6px 4px;min-height:40px}.dpick .seg button[aria-pressed=true]{background:#ff8a4a;color:#10142a;border-color:var(--edge)}
+.dbtn{width:100%;margin:0 0 10px;background:linear-gradient(#ffa060,#e0642a)!important;color:#fff!important;border-color:#7a2a10!important;text-shadow:0 2px 0 #7a2a10}
 </style>
 </head>
 <body>
@@ -658,6 +673,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
         <div class="card"><h3>Add a friend</h3><form class="fradd" id="frAddForm"><input id="frAddCode" maxlength="8" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Friend code"><button type="submit" class="primary">Add</button></form><p class="small" id="frMsg" style="margin:8px 0 0"></p></div>
       </div>
       <div class="card squad" id="frSquad"></div>
+      <div class="card duels" id="frDuels"></div>
       <div class="seg lbseg" id="lbSeg" role="group" aria-label="Leaderboard"><button type="button" data-s="wk" aria-pressed="true">This week</button><button type="button" data-s="lv" aria-pressed="false">Level</button><button type="button" data-s="st" aria-pressed="false">Streak</button></div>
       <div class="lb" id="frBoard"></div>
     </div>
@@ -705,7 +721,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 45</p>
+      <p class="small muted" style="margin-top:16px">App version 46</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5500,6 +5516,7 @@ function compute(){
   let w=weekStart(today());if(!st.weeks[w]?.full)w=addDays(w,-7);let wr=0;while(st.weeks[w]?.full){wr++;w=addDays(w,-7)}st.weekStreak=wr;
   let bw=0,cw=0;for(const ws of Object.keys(st.weeks).sort()){cw=st.weeks[ws].full?(st.weeks[addDays(ws,-7)]?.full?cw+1:1):0;bw=Math.max(bw,cw)}st.bestWeeks=bw;
   {const sq=S.profile.squad||[];st.squadWins=sq.length;st.xp+=150*sq.length;st.gold+=60*sq.length}
+  {st.duelWins=0;for(const d of S.profile.duels||[]){if(d.status!=='done'||!d.result)continue;if(d.result.r==='win'){st.duelWins++;st.xp+=50;st.gold+=d.stake||0}else if(d.result.r==='loss')st.gold-=d.stake||0}}
   const spent=(S.profile.spent||[]).reduce((a,s)=>a+(s.cost||0),0);
   st.spent=spent;st.gold-=spent;st.purchases=(S.profile.spent||[]).length;
   st.level=levelOf(st.xp,lvlNeed);st.owned=owned;
@@ -6032,7 +6049,7 @@ function animBars(el,fromZero){if(!el)return;const bars=[...el.querySelectorAll(
 
 /* ---------- friends ---------- */
 // FR is the backend. The Claude version has none; the web app (Supabase) fills it in.
-var FR={on:()=>!!(S.sb&&S.user),why:()=>S.sb?'Sign in to add friends: Goals tab, Account and sync, Sign in.':'Sync is not set up on this copy, so friends are off.',
+var FR={on:()=>!!(S.sb&&S.user),uid:()=>S.user&&S.user.id,why:()=>S.sb?'Sign in to add friends: Goals tab, Account and sync, Sign in.':'Sync is not set up on this copy, so friends are off.',
  async code(){const u=S.user.id;const{data,error}=await S.sb.from('levelup_public').select('code').eq('user_id',u).maybeSingle();if(error)throw frErr(error);if(data)return data.code;
   for(let i=0;i<6;i++){const c=frGen(),r=await S.sb.from('levelup_public').insert({user_id:u,code:c,card:{}});if(!r.error)return c;if(!/duplicate|unique/i.test(r.error.message))throw frErr(r.error)}throw new Error('Could not make a friend code, try again')},
  async publish(card){if(!frCodeV)frCodeV=await this.code();const{error}=await S.sb.from('levelup_public').update({card,updated_at:new Date().toISOString()}).eq('user_id',S.user.id);if(error)throw frErr(error)},
@@ -6046,7 +6063,7 @@ function myLook(st){const h=heroState(st);return{outfit:h.outfit,headTier:h.head
 function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),wxp=[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(ws,i)]?.xp||0),0),pv=petView(st);
   return{v:1,name:S.goals().name||'Hero',level:st.level,title:titleOf(st.level),xp:st.xp,streak:st.streak,best:st.best,wkStreak:st.weekStreak||0,
     wk:{ws,xp:wxp,gym:a.gym,ten:a.ten,steps:a.steps,eat:a.eat,q:WQ.filter(q=>q.val(a)>=q.goal(g)).length,g:{gym:g.wGym,ten:g.wTen,steps:g.wSteps,eat:g.wEat}},
-    look:myLook(st),pet:pv?{name:pv.name,stage:pv.stg.n,lv:pv.lv}:null,squad:(S.profile.squad||[]).length}}
+    look:myLook(st),pet:pv?{name:pv.name,stage:pv.stg.n,lv:pv.lv}:null,squad:(S.profile.squad||[]).length,duels:cardDuels(st)}}
 function frPublish(st){if(!FR||!FR.on()||!S.ready)return;const c=myCard(st),j=JSON.stringify(c);if(j===frLast)return;clearTimeout(frT);frT=setTimeout(()=>{frLast=j;FR.publish(c).catch(e=>console.warn('friend card',e))},1500)}
 async function frLoad(force){if(!FR.on()||frBusy)return;if(!force&&frList&&Date.now()-frAt<60000)return;frBusy=true;
   try{if(!frCodeV)frCodeV=await FR.code();frList=await FR.list();frAt=Date.now()}catch(e){console.warn('friends',e);$('frMsg').textContent='Could not load friends: '+(e.message||e)}
@@ -6064,6 +6081,7 @@ function renderFriends(st){const on=FR.on();$('frOff').hidden=on;$('frOn').hidde
     <div class="bar"><i style="width:${Math.min(100,sum/tgt*100)}%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><span class="small"><b>${sum}</b> / ${tgt} sessions</span><span class="small">${won?'Complete, reward claimed':done?'Complete!':''}</span></div>
     <div class="sqheads">${all.map(m=>{const w=frWeek(m.card,ws);return`<span>${esc(m.me?'You':m.card.name||'Friend')} · ${w.gym+w.ten}</span>`}).join('')}</div>`;
   if(done&&!won&&S.ready){S.profile.squad=[...(S.profile.squad||[]),ws];setTimeout(()=>{saveProfile();celebrate('Squad quest complete!','You trained together and hit the target. +150 XP and 60 gold.',null,'quest')},0)}
+  duelSync(st,all);renderDuels(st,all);
   // leaderboard
   const key={wk:m=>frWeek(m.card,ws).xp,lv:m=>(m.card.xp||0),st:m=>m.card.streak||0}[frSort],val={wk:m=>`${frWeek(m.card,ws).xp.toLocaleString()}<small>XP this week</small>`,lv:m=>`Lv ${m.card.level||1}<small>${(m.card.xp||0).toLocaleString()} XP</small>`,st:m=>`${m.card.streak||0}<small>day streak</small>`}[frSort];
   const rows=all.slice().sort((a,b)=>key(b)-key(a));
@@ -6083,11 +6101,55 @@ function openFriend(id){const st=compute(),ws=weekStart(today()),me=id==='me',r=
     <h2>${esc(c.name)}${me?' (you)':''}</h2><p class="small muted" style="margin:4px 0 0">Lv ${c.level} ${esc(c.title||'')}${c.pet?` · ${esc(c.pet.name)}, ${esc(c.pet.stage)} Lv ${c.pet.lv}`:''}</p>
     <div class="fstats"><div><b>${c.level}</b><small>level</small></div><div><b>${c.streak||0}</b><small>day streak</small></div><div><b>${w.q}/4</b><small>quests this week</small></div></div>
     <div class="fq">${bar('Gym',w.gym,g.gym)}${bar('Tennis',w.ten,g.ten)}${bar('Steps',w.steps,g.steps,fmtK)}${bar('Eat-well days',w.eat,g.eat)}</div>
-    ${me?'':`<button type="button" class="frrm" style="width:100%">Remove friend</button>`}</div></div>`;
+    ${me?'':`<button type="button" class="dbtn" data-duel="${esc(id)}">Challenge to a duel</button><div class="dpickw"></div><button type="button" class="frrm" style="width:100%">Remove friend</button>`}</div></div>`;
   let v=null;const close=()=>{v&&v.destroy();o.classList.add('out');setTimeout(()=>o.remove(),250)};
-  o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.ix'))close();if(e.target.closest('.frrm')){if(!confirmRm(e.target.closest('.frrm')))return;try{await FR.remove(id);frList=(frList||[]).filter(x=>x.user_id!==id);close();render();toast('Friend removed')}catch(err){toast(err.message||'Could not remove')}}});
+  o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.ix'))close();if(e.target.closest('.dbtn')){duelPicker(o.querySelector('.dpickw'),id,c.name,close);e.target.closest('.dbtn').hidden=true;return}if(e.target.closest('.frrm')){if(!confirmRm(e.target.closest('.frrm')))return;try{await FR.remove(id);frList=(frList||[]).filter(x=>x.user_id!==id);close();render();toast('Friend removed')}catch(err){toast(err.message||'Could not remove')}}});
   document.body.append(o);if(window.Hero3D?.ok){try{v=Hero3D.viewer(o.querySelector('.fhero2'),'hero',JSON.stringify(c.look||{}))}catch(e){}}}
 function confirmRm(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove friend'}},3000);return false}
+
+/* ---------- duels ---------- */
+const DUEL_M={steps:{n:'Most steps',u:'steps',f:v=>v.toLocaleString()},sessions:{n:'Most workouts',u:'gym + tennis',f:String},xp:{n:'Most XP',u:'XP',f:v=>v.toLocaleString()},eat:{n:'Most eat-well days',u:'eat-well days',f:String}};
+const DUEL_STAKES=[0,25,50,100];
+const duelEnd=d=>addDays(d.start,6);
+function duelScore(d,st){if(!d.start)return 0;let v=0;const T=today();for(let i=0;i<7;i++){const k=addDays(d.start,i);if(k>T)break;const x=S.days[k];if(!x&&d.metric!=='xp')continue;
+  if(d.metric==='steps')v+=steps(x);else if(d.metric==='sessions')v+=(x.gym?.done?1:0)+(x.tennis?.done?1:0);else if(d.metric==='eat')v+=eatWell(x)?1:0;else if(d.metric==='xp')v+=st.byDay[k]?.xp||0}return v}
+function cardDuels(st){const T=today();return(S.profile.duels||[]).filter(d=>d.status!=='done'||(d.start&&addDays(duelEnd(d),21)>=T)).map(d=>({id:d.id,opp:d.opp,metric:d.metric,stake:d.stake,start:d.start||null,status:d.status,score:d.start?duelScore(d,st):null,final:!!(d.start&&T>duelEnd(d))}))}
+function duelSet(id,patch){S.profile.duels=(S.profile.duels||[]).map(d=>d.id===id?{...d,...patch}:d)}
+function duelSync(st,all){if(!S.ready||!FR.uid)return;const uid=FR.uid(),T=today();let ch=false,won=null,lost=null;
+  for(const m of all){if(m.me)continue;for(const e of m.card.duels||[]){if(e.opp!==uid)continue;const mine=(S.profile.duels||[]).find(x=>x.id===e.id);if(!mine)continue;
+    if(mine.role==='out'&&mine.status==='pending'&&e.status==='active'&&e.start){duelSet(e.id,{status:'active',start:e.start});ch=true}
+    else if(mine.role==='out'&&mine.status==='pending'&&e.status==='declined'){duelSet(e.id,{status:'declined'});ch=true;toast(`${m.card.name||'Your friend'} turned down your duel`)}
+    else if(mine.role==='in'&&mine.status==='active'&&!mine.start&&e.start){duelSet(e.id,{start:e.start});ch=true}
+    const cur=(S.profile.duels||[]).find(x=>x.id===e.id);
+    if(cur.status==='active'&&cur.start&&T>duelEnd(cur)&&e.final&&e.score!=null){const me=duelScore(cur,st),them=e.score,r=me>them?'win':me<them?'loss':'tie';duelSet(e.id,{status:'done',result:{me,them,r}});ch=true;if(r==='win')won={...cur,them:m.card.name};else if(r==='loss')lost={...cur,them:m.card.name}}}}
+  if(ch)setTimeout(()=>{saveProfile();if(won)celebrate('Duel won!',`You beat ${won.them} at ${DUEL_M[won.metric].n.toLowerCase()}.${won.stake?` +${won.stake} gold`:''} +50 XP.`,null,'quest');else if(lost)toast(`${lost.them} won the duel this time.${lost.stake?` -${lost.stake} gold`:''} Rematch?`)},0)}
+function renderDuels(st,all){const el=$('frDuels'),uid=FR.uid?FR.uid():'',T=today(),nm=id=>{const m=all.find(x=>x.id===id);return m?(m.card.name||'Friend'):'Old friend'},cardOf=id=>all.find(x=>x.id===id)?.card;
+  const mine=S.profile.duels||[],incoming=[];
+  for(const m of all){if(m.me)continue;for(const e of m.card.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))incoming.push({...e,from:m.id,name:m.card.name||'Friend'})}
+  const live=mine.filter(d=>d.status==='active'),pend=mine.filter(d=>d.status==='pending'&&d.role==='out'),done=mine.filter(d=>d.status==='done').slice(-3).reverse();
+  const vs=(d)=>{const M=DUEL_M[d.metric],a=duelScore(d,st),oc=cardOf(d.opp),oe=(oc?.duels||[]).find(x=>x.id===d.id),b=oe?.score??0,tot=Math.max(1,a+b),left=d.start?Math.max(0,Math.round((parseYmd(duelEnd(d))-parseYmd(T))/864e5)):7,fin=d.start&&T>duelEnd(d);
+    return`<div class="duel"><div class="dtop"><b>${esc(M.n)}</b><span class="small muted">vs ${esc(nm(d.opp))}${d.stake?` · ${d.stake} gold at stake`:''}</span></div>
+      <div class="vs"><div class="side ${a>=b&&a>0?'lead':''}"><b>${M.f(a)}</b><small>You</small></div><span class="x">VS</span><div class="side ${b>a?'lead':''}"><b>${M.f(b)}</b><small>${esc(nm(d.opp))}</small></div></div>
+      <div class="tug"><i class="a" style="width:${a/tot*100}%"></i><i class="b" style="width:${b/tot*100}%"></i></div>
+      <p class="small muted" style="margin:6px 0 0">${!d.start?'Starting…':fin?`Finished. Waiting for ${esc(nm(d.opp))}'s final score.`:left===0?'Last day!':`${left+1} days left · ends ${parseYmd(duelEnd(d)).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}`}</p></div>`};
+  let h=`<h3 style="margin:0">Duels</h3><p class="small" style="margin:6px 0 0">Challenge a friend to 7 days of most steps, workouts, XP or eat-well days. Put gold on it if you dare: the winner takes the stake and +50 XP. Tap a friend below to start one.</p>`;
+  h+=incoming.map(e=>`<div class="duel"><div class="dtop"><b>${esc(e.name)} challenged you!</b><span class="small muted">${esc(DUEL_M[e.metric]?.n||'')} · 7 days${e.stake?` · ${e.stake} gold`:''}</span></div><div class="row"><button type="button" class="primary" data-dacc="${esc(e.id)}" data-from="${esc(e.from)}">Accept</button><button type="button" data-ddec="${esc(e.id)}" data-from="${esc(e.from)}">Decline</button></div></div>`).join('');
+  h+=live.map(vs).join('');
+  h+=pend.map(d=>`<div class="duel"><div class="dtop"><b>${esc(DUEL_M[d.metric].n)}</b><span class="small muted">sent to ${esc(nm(d.opp))}${d.stake?` · ${d.stake} gold`:''}</span></div><p class="small muted" style="margin:6px 0 0">Waiting for them to accept.</p><div class="row"><button type="button" data-dcan="${esc(d.id)}">Cancel challenge</button></div></div>`).join('');
+  h+=done.map(d=>{const r=d.result||{},M=DUEL_M[d.metric];return`<div class="duel ${r.r}"><div class="dtop"><b>${r.r==='win'?'Won':r.r==='loss'?'Lost':'Draw'} · ${esc(M.n)}</b><span class="small muted">vs ${esc(nm(d.opp))}</span></div><p class="small" style="margin:6px 0 0">${M.f(r.me||0)} to ${M.f(r.them||0)}${d.stake&&r.r!=='tie'?` · ${r.r==='win'?'+':'-'}${d.stake} gold`:''}</p></div>`}).join('');
+  el.innerHTML=h}
+function duelPicker(host,oppId,oppName,close){let metric='steps',stake=0;const st=compute();
+  const draw=()=>{host.innerHTML=`<div class="dpick"><label>What's the duel?</label><div class="seg" data-g="m">${Object.entries(DUEL_M).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${k===metric}">${{steps:'Steps',sessions:'Workouts',xp:'XP',eat:'Eat-well'}[k]}</button>`).join('')}</div>
+    <label>Gold at stake</label><div class="seg" data-g="s">${DUEL_STAKES.map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===stake}" ${v>st.gold?'disabled':''}>${v?v+' gold':'Just pride'}</button>`).join('')}</div>
+    <button type="button" class="primary dsend">Send challenge to ${esc(oppName||'friend')}</button></div>`};draw();
+  host.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const g=b.closest('.seg')?.dataset.g;if(g==='m'){metric=b.dataset.v;draw();return}if(g==='s'){stake=+b.dataset.v;draw();return}
+    if(b.classList.contains('dsend')){if((S.profile.duels||[]).some(d=>d.opp===oppId&&(d.status==='pending'||d.status==='active'))){toast('You already have a duel going with them');return}
+      S.profile.duels=[...(S.profile.duels||[]),{id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),opp:oppId,metric,stake,role:'out',status:'pending',at:Date.now()}];saveProfile();jingle('quest');toast('Challenge sent!');close()}}}
+$('frDuels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.ready)return;const all=frList||[];
+  if(b.dataset.dacc){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.dacc);if(!e2)return;if(e2.stake>compute().gold){toast(`You need ${e2.stake} gold to accept`);return}
+    S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:e2.stake||0,role:'in',status:'active',start:today(),at:Date.now()}];saveProfile();jingle('boss');toast('Duel on! 7 days, starting today.')}
+  if(b.dataset.ddec){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.ddec);if(!e2)return;S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:0,role:'in',status:'declined',at:Date.now()}];saveProfile()}
+  if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}});
 /* ---------- quick log ---------- */
 let qlMinsOpen=false;
 function qlDay(){const k=today();return curDate===k&&dirty?readForm():(S.days[k]||{})}
