@@ -371,6 +371,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
+      <p class="small muted" style="margin-top:16px">App version 12</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -1225,7 +1226,7 @@ $('importBtn').addEventListener('click',async()=>{let j;try{j=JSON.parse($('impo
   S.cache();afterLoad();$('importMsg').textContent=`Imported ${n} days.`;$('importBox').value='';
   if(S.user){for(const k of Object.keys(j.days))S.pending.add(dayKey(k));S.pending.add('profile');S.savePend();setSync('busy');await S.flush();setSync(S.pending.size?'offline':'synced')}});
 $('clipBtn').addEventListener('click',async()=>{try{$('pasteBox').value=await navigator.clipboard.readText();$('pasteBtn').click()}catch(e){$('pasteMsg').textContent='Your browser blocked the clipboard. Paste into the box and tap Import text.'}});
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
 boot();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
