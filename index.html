@@ -82,7 +82,6 @@ main{padding-block:20px 60px}
 .items{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .item{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .item svg{width:100%;aspect-ratio:1;background:linear-gradient(light-dark(#e7f3ff,#262b55),light-dark(#cfe5f9,#1b1f44));border-radius:10px}
-.item.rare{border-color:var(--rest)}.item.epic{border-color:var(--coral)}
 .item b{font-size:15px}.item .meta{font-size:13px;color:var(--muted)}
 .item button{min-height:40px;padding:4px 8px;font-size:14px}
 .badges{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
@@ -169,8 +168,6 @@ header.top{border-bottom:4px solid #000;background:#1b1d3a;color:#eef0ff}
 .pill{grid-template-columns:100px minmax(0,1fr) 70px}.pill small{white-space:nowrap}
 .chip{border:2px solid color-mix(in srgb,var(--bg) 30%,transparent)}
 .item svg{image-rendering:pixelated;background:linear-gradient(light-dark(#bfe1ff,#262b55) 70%,light-dark(#7cbf8c,#1a3a2c) 70%)}
-.item.rare{border-color:var(--rest);box-shadow:5px 5px 0 color-mix(in srgb,var(--rest) 45%,transparent)}
-.item.epic{border-color:var(--coral);box-shadow:5px 5px 0 color-mix(in srgb,var(--coral) 45%,transparent)}
 .ench{filter:drop-shadow(0 0 1.5px var(--g)) drop-shadow(0 0 3px var(--g));animation:glow 1.8s ease-in-out infinite}
 .ghost{opacity:.85;filter:drop-shadow(0 0 2px var(--g,#9fd0ff))}
 @keyframes glow{0%,100%{filter:drop-shadow(0 0 1px var(--g)) drop-shadow(0 0 2px var(--g))}50%{filter:drop-shadow(0 0 2px var(--g)) drop-shadow(0 0 5px var(--g)) brightness(1.15)}}
@@ -235,8 +232,6 @@ nav.tabs button:hover{color:var(--ink)}
 nav.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);border-color:var(--edge);box-shadow:inset 0 2px 0 var(--hi),inset 0 -4px 0 var(--gold)}
 .card,.item{border:2px solid var(--edge);background:var(--panel);box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo),0 4px 0 color-mix(in srgb,var(--edge) 22%,transparent)}
 .card{padding:18px}
-.item.rare{border-color:var(--rest);box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo),0 4px 0 color-mix(in srgb,var(--rest) 40%,transparent)}
-.item.epic{border-color:var(--coral);box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo),0 4px 0 color-mix(in srgb,var(--coral) 40%,transparent)}
 .item b{font-family:var(--fpx);font-weight:600;font-size:16px;line-height:1.2}.item .meta{font-size:13px;line-height:1.35}
 input,select,textarea{border:2px solid var(--line);background:var(--panel2);box-shadow:inset 0 2px 0 var(--lo)}
 input:focus,select:focus,textarea:focus{border-color:var(--focus)}
@@ -302,19 +297,34 @@ html.lu-day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
 .s3home{left:8px;bottom:8px;border-color:rgba(255,255,255,.5)}
 .s3btn:active{transform:scale(.95)}
 .overlay.mapov{animation:mfade .3s ease-out both;background:rgba(6,6,20,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:12px;overflow:auto}
-.overlay.mapov.out{animation:mfade .25s ease-in reverse both}
-.mapcard{width:min(720px,100%);background:#1b1d33;border:3px solid #d9b04a;box-shadow:0 0 0 4px rgba(217,176,74,.18),0 20px 60px rgba(0,0,0,.6);padding:12px;animation:munfold .55s cubic-bezier(.2,1.25,.35,1) both;transform-origin:center;text-align:left}
-.overlay.mapov.out .mapcard{animation:mfold .25s ease-in both}
+.overlay.mapov.out{animation:mfadeout .25s ease-in .38s forwards}@keyframes mfadeout{to{opacity:0}}
+.mapcard{width:100%;background:#1b1d33;border:3px solid #d9b04a;box-shadow:0 0 0 4px rgba(217,176,74,.18),0 20px 60px rgba(0,0,0,.6);padding:12px;text-align:left;animation:munroll .62s cubic-bezier(.3,1,.35,1) .42s both}
+.mapwrap{position:relative;width:min(720px,100% - 28px);margin:auto;animation:mfly .5s cubic-bezier(.2,1.3,.4,1) both;transform-origin:center;perspective:900px}
+.overlay.mapov.out .mapwrap{animation:mflyout .3s cubic-bezier(.5,0,.8,.4) .3s both}
+.overlay.mapov.out .mapcard{animation:mrollup .32s ease-in both}
+.mroll{position:absolute;top:-10px;bottom:-10px;width:18px;z-index:3;pointer-events:none;background:linear-gradient(90deg,#4a2e14,#9b6a36 35%,#e0ad68 52%,#8a5a2c 75%,#4a2e14);box-shadow:0 6px 14px rgba(0,0,0,.5);animation:mrollL .62s cubic-bezier(.3,1,.35,1) .42s both}
+.mroll::before,.mroll::after{content:'';position:absolute;left:-3px;right:-3px;height:12px;background:linear-gradient(90deg,#8a6a1c,#ffe08a 50%,#8a6a1c);border:1px solid #5a4410}.mroll::before{top:-6px}.mroll::after{bottom:-6px}
+.mroll.r{animation-name:mrollR}
+.overlay.mapov.out .mroll.l{animation:mrollL .32s ease-in reverse both}.overlay.mapov.out .mroll.r{animation:mrollR .32s ease-in reverse both}
+.msparks{position:absolute;left:50%;top:40%;width:0;height:0;z-index:4;pointer-events:none}
+.msparks i{position:absolute;width:6px;height:6px;background:#ffe08a;box-shadow:0 0 8px #ffd23a;opacity:0;animation:mspark .8s ease-out both;animation-delay:calc(.45s + var(--k)*12ms)}
+@keyframes mfly{0%{transform:translate(var(--ox,0),var(--oy,0)) scale(.22) rotate(-28deg) rotateX(50deg);opacity:0}35%{opacity:1}100%{transform:none}}
+@keyframes mflyout{to{transform:translate(var(--ox,0),var(--oy,0)) scale(.2) rotate(24deg);opacity:0}}
+@keyframes munroll{0%{clip-path:inset(0 calc(50% - 9px) 0 calc(50% - 9px))}100%{clip-path:inset(0 0 0 0)}}
+@keyframes mrollup{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 calc(50% - 9px) 0 calc(50% - 9px))}}
+@keyframes mrollL{0%{left:calc(50% - 18px)}100%{left:-16px}}
+@keyframes mrollR{0%{right:calc(50% - 18px)}100%{right:-16px}}
+@keyframes mspark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3) rotate(90deg)}}
 @keyframes mfade{from{opacity:0}to{opacity:1}}
 @keyframes munfold{0%{transform:translate(var(--ox,0),var(--oy,0)) scale(.08) rotate(-10deg);opacity:0;clip-path:inset(0 50% 0 50%)}45%{opacity:1;clip-path:inset(0 30% 0 30%)}75%{clip-path:inset(0 0 0 0)}100%{transform:none;clip-path:inset(0 0 0 0)}}
 @keyframes mfold{to{transform:translate(var(--ox,0),var(--oy,0)) scale(.08) rotate(8deg);opacity:0}}
 .maphead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}.maphead h2{font-size:22px;color:var(--gold)}
 .mapx{background:none;border:2px solid #444a70;color:#fff;width:34px;height:34px;font-size:16px;cursor:pointer}
 .mapview{position:relative;aspect-ratio:4/3;border:3px solid #5a4520;box-shadow:inset 0 0 30px rgba(0,0,0,.5);background:repeating-linear-gradient(45deg,#2a2c48 0 12px,#25273f 12px 24px);overflow:hidden}
-.mapview canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s,filter .8s;filter:sepia(.25) saturate(1.1)}.mapview canvas.in{opacity:1;filter:none}
+.mapview canvas{position:absolute;inset:0;width:100%;height:100%;clip-path:circle(0% at 50% 55%);transition:clip-path 1s cubic-bezier(.3,.8,.3,1),filter 1.2s;filter:sepia(.6) brightness(1.2)}.mapview canvas.in{clip-path:circle(85% at 50% 55%);filter:none}
 .mapview::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 40px rgba(40,25,5,.55)}
 .mapload{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fpx);color:#cfc6a0;font-size:14px;animation:shine 1.2s ease-in-out infinite}
-.mpin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;cursor:pointer;z-index:2;animation:mdrop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*55ms + .45s)}
+.mpin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;cursor:pointer;z-index:2;animation:mdrop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i)*60ms + 1s)}
 .mpin i{display:grid;place-items:center;min-width:26px;height:26px;padding:0 4px;font:normal 13px var(--fpx);color:#3a2600;background:#ffd23a;border:2px solid #fff3b8;box-shadow:0 3px 0 #7a5a00,0 4px 10px rgba(0,0,0,.5);position:relative}
 .mpin i::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top:5px solid #fff3b8}
 .mpin.lock i{background:#3a3d5c;color:#c9cbe6;border-color:#8a8db0;box-shadow:0 3px 0 #1a1b2e,0 4px 10px rgba(0,0,0,.5)}.mpin.lock i::after{border-top-color:#8a8db0}
@@ -331,7 +341,24 @@ html.lu-day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
 .maplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}
 .mrow{display:flex;justify-content:space-between;gap:6px;align-items:center;background:#202240;border:2px solid #34375e;color:#fff;padding:6px 8px;cursor:pointer;font:inherit;font-size:13px;text-align:left}
 .mrow b{font-weight:600}.mrow span{font-family:var(--fpx);font-size:11px;color:#7fe07f;white-space:nowrap}.mrow.lock{opacity:.7}.mrow.lock span{color:#c9cbe6}.mrow.sel{border-color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.mapcard,.mpin,.mapsheet.pop,.overlay.mapov{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.mapcard,.mapwrap,.mroll,.msparks,.mpin,.mapsheet.pop,.overlay.mapov{animation:none!important}.mroll.l{left:-16px}.mroll.r{right:-16px}}
+.item[data-r],.petcard[data-r]{position:relative;border-color:var(--rc)!important;box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo),0 0 0 1px color-mix(in srgb,var(--rc) 35%,transparent),0 0 16px color-mix(in srgb,var(--rc) 30%,transparent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 14%,var(--panel)),var(--panel) 55%)!important}
+.item[data-r=common],.petcard[data-r=common]{box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo)!important}
+.item[data-r] .i3d,.item[data-r] svg,.petcard[data-r] .i3d{background:radial-gradient(circle at 50% 48%,color-mix(in srgb,var(--rc) 42%,#2a2e5c),#171a3a 78%)!important}
+.item[data-r=common] .i3d,.item[data-r=common] svg,.petcard[data-r=common] .i3d{background:radial-gradient(circle at 50% 45%,#3a3f7a,#1b1f44 75%)!important}
+.rtag{align-self:flex-start;font-family:var(--fpx);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--rc);background:color-mix(in srgb,var(--rc) 16%,#0d0e20);border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);padding:2px 7px;text-shadow:0 0 8px color-mix(in srgb,var(--rc) 70%,transparent)}
+.petcard .rtag{display:inline-block;margin-bottom:6px}
+.item[data-r=legendary],.petcard[data-r=legendary]{animation:rglow 2.6s ease-in-out infinite}
+.item[data-r=mythic],.petcard[data-r=mythic]{animation:rglow 2s ease-in-out infinite;overflow:hidden}
+.item[data-r=mythic]::after,.petcard[data-r=mythic]::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,140,220,.22) 45%,rgba(255,255,255,.28) 50%,rgba(140,200,255,.2) 55%,transparent 65%);background-size:250% 100%;animation:rsweep 3.2s linear infinite}
+.item[data-r=mythic] .rtag{background:linear-gradient(90deg,#ff5fc8,#b45cff,#5fd3ff,#ff5fc8);background-size:300% 100%;color:#fff;border-color:#ffb3e6;animation:rsweep 3s linear infinite}
+@keyframes rglow{50%{box-shadow:inset 0 2px 0 var(--hi),inset 0 -3px 0 var(--lo),0 0 0 1px color-mix(in srgb,var(--rc) 60%,transparent),0 0 26px color-mix(in srgb,var(--rc) 55%,transparent)}}
+@keyframes rsweep{0%{background-position:150% 0}100%{background-position:-150% 0}}
+.overlay.cele[data-r] .card{border-color:var(--rc);box-shadow:0 0 0 4px color-mix(in srgb,var(--rc) 22%,transparent),0 0 70px color-mix(in srgb,var(--rc) 55%,transparent)}
+.overlay.cele[data-r] .rays{background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 22%,transparent) 0 10deg,transparent 10deg 22deg)}
+.overlay.cele .rtag{display:inline-block;font-size:13px;margin-bottom:6px}
+.overlay.cele .rwrap{filter:drop-shadow(0 0 14px var(--rc,transparent))}
+@media (prefers-reduced-motion:reduce){.item[data-r],.petcard[data-r],.item[data-r]::after,.rtag{animation:none!important}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shine{50%{filter:brightness(1.25)}}
 @keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),105vh) rotate(540deg)}}
@@ -556,7 +583,7 @@ html.lu-day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 37</p>
+      <p class="small muted" style="margin-top:16px">App version 38</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5190,6 +5217,12 @@ ITEMS.push(
  {id:'voidblade',slot:'hand',name:'Voidfire blade',boss:1,rar:'epic',art:()=>sword('#9b5cff','#4b1f8f')+R(69,32,2,32,'#e0c8ff')},
  {id:'griffin',slot:'pet',name:'Storm griffin',boss:1,rar:'epic'});
 for(const it of ITEMS)if(it.slot==='pet')it.art=PETART[PETMAP[it.id]||it.id];
+const RARITY=[['common','Common','#b9bdc8'],['uncommon','Uncommon','#7fd8ff'],['rare','Rare','#3d73ff'],['epic','Epic','#b45cff'],['legendary','Legendary','#ff9a2e'],['mythic','Mythic','#ff5fc8']];
+const RAR_OF={helm_leather:0,leather:0,legs_leather:0,helm_copper:0,chest_copper:0,legs_copper:0,helm:1,plate:1,legs_iron:1,helm_gold:1,goldplate:1,legs_gold:1,helm_emerald:2,chest_emerald:2,legs_emerald:2,helm_sapphire:3,chest_sapphire:3,legs_sapphire:3,helm_bone:4,chest_bone:4,legs_bone:4,helm_celestial:5,chest_celestial:5,legs_celestial:5,
+ headband:0,cap:0,beanie:1,horns:3,crown:4,titanhelm:5,tennis:0,hoodie:0,gi:1,chain:2,dragon:4,racket:0,dumbbell:0,kettle:1,sword:1,proracket:2,axe:2,sapsword:3,hammer:3,trophy:4,voidblade:5,capered:1,capeblue:2,wings:4,
+ tortoise:0,rabbit:0,pup:1,cat:1,ginger:2,fox:2,husky:3,frostbear:3,owl:3,babydragon:4,wolf:4,phoenix:5,griffin:5,e_ember:1,e_frost:2,e_verdant:2,e_storm:3,e_radiant:4};
+for(const it of ITEMS){const r=RARITY[RAR_OF[it.id]??0];it.rar=r[0];it.rarName=r[1];it.rarCol=r[2]}
+const rarTag=it=>`<span class="rtag" style="--rc:${it.rarCol}">${it.rarName}</span>`;
 const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const CHEST_POOL=ITEMS.filter(i=>i.chest).map(i=>i.id),BOSS_POOL=ITEMS.filter(i=>i.boss).map(i=>i.id);
 const BOSS_EPOCH=new Date(2024,0,1);
@@ -5755,13 +5788,16 @@ $('logForm').addEventListener('submit',async e=>{e.preventDefault();
   else if(newQ.length)celebrate('Quest complete',`${newQ.map(q=>q.name).join(' and ')} done for the week.`,null,'quest');
   try{await p}catch(err){toast('Could not save, check your connection')}
 });
+function rustle(back){try{if(localStorage.getItem('lu-sound')==='off')return;const A=window.__lua||(window.__lua=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();
+  const n=A.sampleRate*.7|0,b=A.createBuffer(1,n,A.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(Math.random()<.3?1:.35);const s=A.createBufferSource();s.buffer=b;const f=A.createBiquadFilter();f.type='bandpass';f.Q.value=.8;const g=A.createGain(),t=A.currentTime+.02;
+  f.frequency.setValueAtTime(back?3200:900,t);f.frequency.exponentialRampToValueAtTime(back?900:3600,t+.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.12);g.gain.setValueAtTime(.09,t+(back?.2:.4));g.gain.exponentialRampToValueAtTime(.001,t+.68);s.connect(f);f.connect(g);g.connect(A.destination);s.start(t);s.stop(t+.7)}catch(e){}}
 function jingle(kind){try{if(localStorage.getItem('lu-sound')==='off')return;const A=window.__lua||(window.__lua=new (window.AudioContext||window.webkitAudioContext)());if(A.state==='suspended')A.resume();
   const N={level:[523,659,784,1047,1319],chest:[784,988,1175,1568],quest:[659,784,988,1319],boss:[392,494,587,784,988]}[kind]||[659,784,1047],t0=A.currentTime+.02,g=A.createGain();g.gain.value=.07;g.connect(A.destination);
   N.forEach((f,i)=>{const o=A.createOscillator(),e=A.createGain();o.type=i%2?'triangle':'square';o.frequency.value=f;e.gain.setValueAtTime(0,t0+i*.09);e.gain.linearRampToValueAtTime(1,t0+i*.09+.01);e.gain.exponentialRampToValueAtTime(.001,t0+i*.09+(i===N.length-1?.6:.18));o.connect(e);e.connect(g);o.start(t0+i*.09);o.stop(t0+i*.09+.7)})}catch(e){}}
-function celebrate(big,sub,item,kind){const o=document.createElement('div');o.className='overlay cele';o.dataset.k=kind||'level';
+function celebrate(big,sub,item,kind){const o=document.createElement('div');o.className='overlay cele';o.dataset.k=kind||'level';if(item&&item.rar){o.dataset.r=item.rar;o.style.setProperty('--rc',item.rarCol)}
   const conf=Array.from({length:28},(_,i)=>`<i style="left:${(i*37)%100}%;--d:${(i%7)*.12}s;--x:${((i*53)%60)-30}px;background:${['#ffd23a','#7fe07f','#ff5a4e','#5fe0d0','#b18cff','#ffffff'][i%6]}"></i>`).join('');
   const snd=localStorage.getItem('lu-sound')!=='off';
-  o.innerHTML=`<div class="conf" aria-hidden="true">${conf}</div><div class="card"><div class="rays" aria-hidden="true"></div>${item?itemIcon(item):''}<div class="big">${esc(big)}</div><p>${esc(sub)}</p><button class="primary">Nice</button><button class="sndbtn" type="button">${snd?'Sound on':'Sound off'}</button></div>`;
+  o.innerHTML=`<div class="conf" aria-hidden="true">${conf}</div><div class="card"><div class="rays" aria-hidden="true"></div>${item?rarTag(item)+'<div class="rwrap">'+itemIcon(item)+'</div>':''}<div class="big">${esc(big)}</div><p>${esc(sub)}</p><button class="primary">Nice</button><button class="sndbtn" type="button">${snd?'Sound on':'Sound off'}</button></div>`;
   const close=()=>{o.remove();if(H3&&H3.burst){const el=$('scene3d'),r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){scrollTo({top:0,behavior:'smooth'});setTimeout(()=>H3.burst(kind||'level'),500)}else H3.burst(kind||'level')}};
   o.addEventListener('click',e=>{if(e.target.classList.contains('sndbtn')){const on=localStorage.getItem('lu-sound')==='off';localStorage.setItem('lu-sound',on?'on':'off');e.target.textContent=on?'Sound on':'Sound off';if(on)jingle(kind);return}if(e.target===o||e.target.classList.contains('primary'))close()});
   document.body.append(o);o.querySelector('button.primary').focus();jingle(kind)}
@@ -5772,11 +5808,11 @@ function mapProj([x,z]){return[(x*16+64)/464+.5,.5+(z*16+64)*Math.cos(.5)/348]}
 function openMap(from){const st=compute(),L=st.level,has3d=!!(H3&&H3.mapShot);const next=MAP_AREAS.find(a=>a[0]>L);
   const o=document.createElement('div');o.className='overlay mapov';const r=from&&from.getBoundingClientRect?from.getBoundingClientRect():null;
   if(r){o.style.setProperty('--ox',(r.left+r.width/2-innerWidth/2)+'px');o.style.setProperty('--oy',(r.top+r.height/2-innerHeight/2)+'px')}
-  const got=MAP_AREAS.filter(a=>L>=a[0]).length;
-  o.innerHTML=`<div class="mapcard" role="dialog" aria-label="World map"><div class="maphead"><div><h2>World map</h2><div class="small muted">Level ${L} · ${got} of ${MAP_AREAS.length} areas unlocked</div></div><button class="mapx" type="button" aria-label="Close map">✕</button></div>
+  const got=MAP_AREAS.filter(a=>L>=a[0]).length,t0=performance.now();
+  o.innerHTML=`<div class="mapwrap"><span class="mroll l"></span><span class="mroll r"></span><div class="msparks" aria-hidden="true">${Array.from({length:18},(_,k)=>{const a=k/18*6.283+(k%3)*.3,d=90+(k*37)%110;return`<i style="--k:${k};--dx:${Math.cos(a)*d*1.6}px;--dy:${Math.sin(a)*d}px"></i>`}).join('')}</div><div class="mapcard" role="dialog" aria-label="World map"><div class="maphead"><div><h2>World map</h2><div class="small muted">Level ${L} · ${got} of ${MAP_AREAS.length} areas unlocked</div></div><button class="mapx" type="button" aria-label="Close map">✕</button></div>
     <div class="mapview"><canvas width="1024" height="768"></canvas><div class="mapload">Drawing your world…</div>${MAP_AREAS.map((a,i)=>{const [fx,fy]=mapProj(a[3]);const lock=L<a[0];return`<button type="button" class="mpin ${lock?'lock':'open'} ${a===next?'next':''}" data-i="${i}" style="left:${fx*100}%;top:${fy*100}%;--i:${i}" aria-label="${esc(a[1])}${lock?', locked until level '+a[0]:''}"><i>${lock?a[0]:'★'}</i></button>`}).join('')}</div>
     <div class="mapsheet" hidden></div>
-    <div class="maplist">${MAP_AREAS.map((a,i)=>`<button type="button" class="mrow ${L<a[0]?'lock':''}" data-i="${i}"><b>${esc(a[1])}</b><span>${L<a[0]?'Level '+a[0]:'Unlocked'}</span></button>`).join('')}</div></div>`;
+    <div class="maplist">${MAP_AREAS.map((a,i)=>`<button type="button" class="mrow ${L<a[0]?'lock':''}" data-i="${i}"><b>${esc(a[1])}</b><span>${L<a[0]?'Level '+a[0]:'Unlocked'}</span></button>`).join('')}</div></div></div>`;rustle();
   document.body.append(o);const cv=o.querySelector('canvas'),cx=cv.getContext('2d'),load=o.querySelector('.mapload');
   const paint=(img,pts)=>{if(img)cx.drawImage(img,0,0,1024,768);else{const g=cx.createLinearGradient(0,0,0,768);g.addColorStop(0,'#5d9a3c');g.addColorStop(1,'#6fb247');cx.fillStyle=g;cx.fillRect(0,0,1024,768);
       cx.fillStyle='#3d7a2a';for(let i=0;i<160;i++){const x=(i*397)%1024,y=(i*211)%768;if(Math.hypot(x-560,y-400)>230)cx.fillRect(x-24,y-24,48,48)}const [px,py]=mapProj([-9,7]);cx.fillStyle='#d9c58c';cx.beginPath();cx.ellipse(px*1024,py*768,150,105,0,0,7);cx.fill();cx.fillStyle='#3a7bd5';cx.beginPath();cx.ellipse(px*1024,py*768,125,85,0,0,7);cx.fill();
@@ -5787,14 +5823,14 @@ function openMap(from){const st=compute(),L=st.level,has3d=!!(H3&&H3.mapShot);co
     if(pts)o.querySelectorAll('.mpin').forEach(b=>{const [fx,fy]=pts[+b.dataset.i];b.style.left=fx*100+'%';b.style.top=fy*100+'%'});
     load.remove();cv.classList.add('in')};
   setTimeout(()=>{if(!o.isConnected)return;if(has3d){if(!mapCache||mapCache.L!==L){let r=null;try{r=H3.mapShot(MAP_AREAS.map(a=>a[3]))}catch(e){}mapCache=r&&r.url?{L,url:r.url,pts:r.pts}:null}
-    if(mapCache){const im=new Image();im.onload=()=>paint(im,mapCache.pts);im.onerror=()=>paint(null);im.src=mapCache.url;return}}paint(null)},380);
+    if(mapCache){const im=new Image();im.onload=()=>setTimeout(()=>paint(im,mapCache.pts),Math.max(0,900-(performance.now()-t0)));im.onerror=()=>paint(null);im.src=mapCache.url;return}}setTimeout(()=>paint(null),Math.max(0,900-(performance.now()-t0)))},60);
   const sheet=o.querySelector('.mapsheet');
   const pick=i=>{const a=MAP_AREAS[i],lock=L<a[0];o.querySelectorAll('.mpin,.mrow').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
     sheet.innerHTML=`<div class="mtitle"><b>${esc(a[1])}</b><span class="${lock?'mlock':'mopen'}">${lock?'Locked':'Unlocked'}</span></div><p>${esc(a[2])}</p>${lock?`<div class="small muted">Unlocks at level ${a[0]} · ${a[0]-L} level${a[0]-L===1?'':'s'} to go</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(L/a[0]*100)}%"></i></div>`:(has3d?`<button type="button" class="primary mvisit">Visit</button>`:'')}`;
     sheet.hidden=false;sheet.classList.remove('pop');void sheet.offsetWidth;sheet.classList.add('pop');
     const v=sheet.querySelector('.mvisit');if(v)v.onclick=()=>{close();visitArea(a)}};
-  const close=()=>{if(o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>o.remove(),260)};
-  o.addEventListener('click',e=>{const b=e.target.closest('.mpin,.mrow');if(b){pick(+b.dataset.i);return}if(e.target===o||e.target.closest('.mapx'))close()});
+  const close=()=>{if(o.classList.contains('out'))return;o.classList.add('out');rustle(true);setTimeout(()=>o.remove(),640)};
+  o.addEventListener('click',e=>{const b=e.target.closest('.mpin,.mrow');if(b){pick(+b.dataset.i);return}if(e.target===o||e.target.classList.contains('mapwrap')||e.target.closest('.mapx'))close()});
   o.addEventListener('keydown',e=>{if(e.key==='Escape')close()});o.querySelector('.mapx').focus();
   pick(next&&L>=1?MAP_AREAS.indexOf(next):0)}
 function visitArea(a){if(!H3||!H3.focus)return;const el=$('scene3d'),r=el.getBoundingClientRect(),go=()=>{H3.focus(a[0]<=1?null:a[3]);$('s3home').hidden=a[0]<=1};if(r.top<0||r.bottom>innerHeight){scrollTo({top:0,behavior:'smooth'});setTimeout(go,450)}else go()}
@@ -5830,8 +5866,8 @@ function renderArmoury(st){
     else if(own)btn=eq[it.slot]===it.id?`<button data-unequip="${it.slot}">Unequip</button>`:`<button data-equip="${it.id}">Equip</button>`;
     else if(it.chest||it.boss)btn=`<span class="droptag">${it.boss?'Boss chest only':'Find in a chest'}</span>`;
     else btn=`<button data-buy="${it.id}" ${st.gold<it.cost||lock||needs?'disabled':''}>${needs?'Craft '+esc(needs.name)+' first':lock?'Needs Lv '+it.lvl:(it.req?'Upgrade · ':'Buy · ')+it.cost+' gold'}</button>`;
-    const meta=it.slot==='ench'?esc(it.d):(it.tier?TIER_NAME[it.tier]+' tier · ':'')+(it.slot==='body'?(it.tier?'chestplate':'armour'):it.slot==='legs'?'leggings':it.slot==='hand'?'held':it.slot)+(it.chest?' · '+it.rar+' chest drop':it.boss?' · boss chest only':'');
-    return`<div class="item ${it.rar||''}">${itemIcon(it)}<b>${esc(it.name)}</b><span class="meta">${meta}</span>${btn}</div>`};
+    const meta=it.slot==='ench'?esc(it.d):(it.tier?TIER_NAME[it.tier]+' tier · ':'')+(it.slot==='body'?(it.tier?'chestplate':'armour'):it.slot==='legs'?'leggings':it.slot==='hand'?'held':it.slot)+(it.chest?' · chest drop':it.boss?' · boss chest only':'');
+    return`<div class="item" data-r="${it.rar}" style="--rc:${it.rarCol}">${rarTag(it)}${itemIcon(it)}<b>${esc(it.name)}</b><span class="meta">${meta}</span>${btn}</div>`};
   const own=ITEMS.filter(i=>owned.has(i.id)&&i.slot!=='ench');
   $('owned').innerHTML=own.length?own.map(card).join(''):'<p class="muted">Nothing yet. Log a day to earn gold.</p>';
   $('shopArmour').innerHTML=['head','body','legs'].flatMap(sl=>{const ids=TIER_IDS[sl];let top=-1;ids.forEach((id,i)=>{if(owned.has(id))top=i});return ids.filter(id=>!owned.has(id)).map(id=>IT[id])}).map(card).join('')||'<p class="muted">You have every armour tier. Legend.</p>';
@@ -5856,8 +5892,8 @@ function renderPetLine(st){const pv=petView(st),el=$('petLine');if(!pv){el.inner
 function renderPetCard(st){const pv=petView(st),el=$('petCard');
   if(!pv){el.innerHTML=(st.owned&&[...st.owned].some(i=>IT[i]?.slot==='pet'))?'<p class="small muted">Equip a pet and it grows as you stay consistent.</p>':'';return}
   const a=petNeed(pv.lv),b=petNeed(pv.lv+1),next=PET_STAGES.find(x=>x.from>pv.lv);
-  el.innerHTML=`<div class="card petcard"><span style="display:contents" ${window.Hero3D?.ok?`data-i3d="pet|${pv.id}|"`:''}><svg viewBox="-4 -14 48 58" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(20 38) scale(${pv.s}) translate(-20 -38)">${pv.elder?`<g class="ench" style="--g:#ffd76a">${IT[pv.id].art()}</g>`:IT[pv.id].art()}</g></svg></span>
-  <div><h3 style="margin:0">${esc(pv.name)} · ${pv.stg.n}, Lv ${pv.lv}</h3>
+  const pit=IT[pv.id];el.innerHTML=`<div class="card petcard" data-r="${pit.rar}" style="--rc:${pit.rarCol}"><span style="display:contents" ${window.Hero3D?.ok?`data-i3d="pet|${pv.id}|"`:''}><svg viewBox="-4 -14 48 58" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(20 38) scale(${pv.s}) translate(-20 -38)">${pv.elder?`<g class="ench" style="--g:#ffd76a">${IT[pv.id].art()}</g>`:IT[pv.id].art()}</g></svg></span>
+  <div>${rarTag(pit)}<h3 style="margin:0">${esc(pv.name)} · ${pv.stg.n}, Lv ${pv.lv}</h3>
   <div class="bar" style="margin:8px 0 4px"><i style="width:${pv.lv>=PET_MAX?100:(pv.xp-a)/(b-a)*100}%;background:#ff7aa8"></i></div>
   <p class="small" style="margin:0">${pv.lv>=PET_MAX?'Max level.':`${(b-pv.xp).toLocaleString()} bond XP to Lv ${pv.lv+1}`}${next?` · becomes <b>${next.n}</b> at Lv ${next.from}`:''}</p>
   <p class="small" style="margin:6px 0 0"><b>Mood:</b> ${MOOD_TXT[pv.mood]}${pv.mood!=='happy'&&pv.gap<99?` (last good day ${pv.gap} days ago)`:''}.</p>
