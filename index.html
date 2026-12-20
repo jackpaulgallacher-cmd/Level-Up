@@ -588,6 +588,13 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .xplbox .row{gap:8px}.xplbox .row button{flex:1}
 .gdinv{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-color:var(--gc,#ffd23a);margin-bottom:12px}
 .gdinv .gdcrest{width:64px;height:64px}.gdinv .gdcrest .bic{width:36px;height:36px}
+[data-tab=armoury] .items{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.dres .xplbox{text-align:center}.dres .dvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:14px 0}
+.dres .dvs b{display:block;font-family:var(--fpx);font-size:30px}.dres .dvs .win b{color:#ffd23a}.dres .dvs small{color:#b9b4d8}.dres .x{font-family:var(--fpx);color:#ff9a3d}
+.grc li.miss{opacity:.55}.grc .mvp{display:grid;gap:6px;margin:0 0 14px}.grc .mvp div{display:flex;justify-content:space-between;gap:8px;background:#ffffff0d;padding:6px 10px}
+.howto summary{cursor:pointer;font-family:var(--fpx);font-size:16px}.howto ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}.howto{margin-top:18px}
+.wlc .dots{display:flex;gap:6px;justify-content:center}.wlc .dots i{width:8px;height:8px;background:#ffffff30}.wlc .dots i.on{background:#ffd23a}
+.bkrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}
 </style>
 </head>
 <body>
@@ -667,6 +674,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
         </div>
       </div>
     </form>
+    <details class="card howto"><summary>How Level Up works</summary><div id="howtoBody"></div></details>
   </section>
 
   <!-- ARMOURY -->
@@ -844,6 +852,11 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <textarea id="importBox" placeholder="Paste a backup here" style="margin-top:10px"></textarea>
       <div class="row" style="margin-top:10px"><button id="importBtn">Import backup</button><span class="small muted" id="importMsg"></span></div>
     </div>
+    <div class="card" style="margin-top:16px;max-width:640px"><h3>Backups</h3>
+      <p class="small muted">Level Up saves a copy of your progress to your account once a week and keeps the last 4. If anything ever goes wrong, restore one here.</p>
+      <div id="bkList" class="small"></div>
+      <div class="row" style="margin-top:10px"><button type="button" id="bkNow">Back up now</button><button type="button" id="bkDl">Download a copy</button></div><p class="small muted" id="bkMsg" style="margin:6px 0 0"></p>
+    </div>
     <div class="card" style="margin-top:16px;max-width:640px"><h3>Account & sync</h3>
       <p class="small" id="acctMsg"></p>
       <div class="row"><button id="acctIn">Sign in</button><button id="acctOut">Sign out</button><button id="syncNow">Sync now</button></div>
@@ -852,7 +865,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 62</p>
+      <p class="small muted" style="margin-top:16px">App version 63</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5679,7 +5692,7 @@ const S={days:{},profile:{},ready:false,sb:null,user:null,queue:{},pending:new S
     if(error){setSync('offline');throw error}
     this.pending.delete(key);this.savePend();if(!this.pending.size)setSync('synced')},
   async flush(){for(const k of[...this.pending]){try{await this.push(k)}catch(e){return false}}return true},
-  async pull(){if(!this.sb||!this.user)return;const{data,error}=await this.sb.from('levelup_docs').select('key,data');
+  async pull(){if(!this.sb||!this.user)return;const{data,error}=await this.sb.from('levelup_docs').select('key,data').not('key','like','bk%');
     if(error){setSync('offline');return null}
     for(const r of data){if(this.pending.has(r.key))continue;ingest(r.key,r.data)}
     this.cache();afterLoad();setSync(this.pending.size?'offline':'synced');return data}
@@ -6176,7 +6189,7 @@ function render(){
   if(tab==='rewards')renderRewards(st);
   if(tab==='gym')renderGym(st);
   if(tab==='history'){renderHistory(st);renderReview(st);renderRecap(st);renderPRs(st)}
-  if(tab==='settings'){fillGoals();paint3D()}
+  if(tab==='settings'){fillGoals();paint3D();bkPaint()}
   setTimeout(askName,800);
   applySport();
   if(tab==='feel')renderFeel();
@@ -6209,12 +6222,13 @@ function myLook(st){const h=heroState(st);return{look:h.look,outfit:h.outfit,hea
 function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),wxp=[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(ws,i)]?.xp||0),0),pv=petView(st);
   return{v:1,name:S.goals().name||'Hero',level:st.level,title:titleOf(st.level),xp:st.xp,streak:st.streak,best:st.best,wkStreak:st.weekStreak||0,
     wk:{ws,xp:wxp,gym:a.gym,ten:a.ten,steps:a.steps,eat:a.eat,q:WQ.filter(q=>q.val(a)>=q.goal(g)).length,g:{gym:g.wGym,ten:g.wTen,steps:g.wSteps,eat:g.wEat}},
+    lw:(()=>{const lw=addDays(ws,-7),b=weekAgg(lw,S.days),g2=weekGoals(S.goals(),lw);return{ws:lw,xp:[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(lw,i)]?.xp||0),0),gym:b.gym,ten:b.ten,steps:b.steps,eat:b.eat,q:WQ.filter(q=>q.val(b)>=q.goal(g2)).length}})(),
     look:myLook(st),pet:pv?{name:pv.name,stage:pv.stg.n,lv:pv.lv}:null,squad:(S.profile.squad||[]).length,guild:gdData?{name:gdData.name,crest:gdData.crest,color:gdData.color}:null,duels:cardDuels(st),sport:S.goals().sport||'tennis'}}
 function frPublish(st){if(!FR||!FR.on()||!S.ready)return;const c=myCard(st),j=JSON.stringify(c);if(j===frLast)return;clearTimeout(frT);frT=setTimeout(()=>{frLast=j;FR.publish(c).catch(e=>console.warn('friend card',e))},1500)}
 async function frLoad(force){if(!FR.on()||frBusy)return;if(!force&&frList&&Date.now()-frAt<60000)return;frBusy=true;
   try{if(!frCodeV)frCodeV=await FR.code();frList=await FR.list();frAt=Date.now()}catch(e){console.warn('friends',e);$('frMsg').textContent='Could not load friends: '+(e.message||e)}
   frBusy=false;if(tab==='friends')render();else paintDuelBadge(compute())}
-function frWeek(c,ws){return c&&c.wk&&c.wk.ws===ws?c.wk:{xp:0,gym:0,ten:0,steps:0,eat:0,q:0}}
+function frWeek(c,ws){return c&&c.wk&&c.wk.ws===ws?c.wk:c&&c.lw&&c.lw.ws===ws?c.lw:{xp:0,gym:0,ten:0,steps:0,eat:0,q:0}}
 function heroImg(c,cls){const L=JSON.stringify(c.look||{});return`<span class="${cls||'fhero'}" ${window.Hero3D?.ok?`data-i3d="hero|${esc(L)}|"`:''}><span class="fini">${esc((c.name||'?')[0].toUpperCase())}</span></span>`}
 function renderFriends(st){const on=FR.on();$('frOff').hidden=on;$('frOn').hidden=!on;
   if(!on){$('frOff').innerHTML=`<h3>Play with friends</h3><p>${esc(typeof FR.why==='function'?FR.why():FR.why)}</p>`;return}
@@ -6267,8 +6281,8 @@ function duelSync(st,all){if(!S.ready||!FR.uid)return;const uid=FR.uid(),T=today
     else if(mine.role==='out'&&mine.status==='pending'&&e.status==='declined'){duelSet(e.id,{status:'declined'});ch=true;toast(`${m.card.name||'Your friend'} turned down your duel`)}
     else if(mine.role==='in'&&mine.status==='active'&&!mine.start&&e.start){duelSet(e.id,{start:e.start});ch=true}
     const cur=(S.profile.duels||[]).find(x=>x.id===e.id);
-    if(cur.status==='active'&&cur.start&&T>duelEnd(cur)&&e.final&&e.score!=null){const me=duelScore(cur,st),them=e.score,r=me>them?'win':me<them?'loss':'tie';duelSet(e.id,{status:'done',result:{me,them,r}});ch=true;if(r==='win')won={...cur,them:m.card.name};else if(r==='loss')lost={...cur,them:m.card.name}}}}
-  if(ch)setTimeout(()=>{saveProfile();if(won)celebrate('Duel won!',`You beat ${won.them} at ${DUEL_M[won.metric].n.toLowerCase()}.${won.stake?` +${won.stake} gold`:''} +50 XP.`,null,'quest');else if(lost)toast(`${lost.them} won the duel this time.${lost.stake?` -${lost.stake} gold`:''} Rematch?`)},0)}
+    if(cur.status==='active'&&cur.start&&T>duelEnd(cur)&&e.final&&e.score!=null){const me=duelScore(cur,st),them=e.score,r=me>them?'win':me<them?'loss':'tie';duelSet(e.id,{status:'done',result:{me,them,r}});ch=true;won={...cur,name:m.card.name||'Your friend',res:{me,them,r}}}}}
+  if(ch)setTimeout(()=>{saveProfile();if(won)duelResult(won)},0)}
 function renderDuels(st,all,el0){const el=el0||$('frDuels'),uid=FR.uid?FR.uid():'',T=today(),nm=id=>{const m=all.find(x=>x.id===id);return m?(m.card.name||'Friend'):'Old friend'},cardOf=id=>all.find(x=>x.id===id)?.card;
   const mine=S.profile.duels||[],incoming=[];
   for(const m of all){if(m.me)continue;for(const e of m.card.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))incoming.push({...e,from:m.id,name:m.card.name||'Friend'})}
@@ -6282,7 +6296,7 @@ function renderDuels(st,all,el0){const el=el0||$('frDuels'),uid=FR.uid?FR.uid():
   h+=incoming.map(e=>`<div class="duel"><div class="dtop"><b>${esc(e.name)} challenged you!</b><span class="small muted">${esc(DUEL_M[e.metric]?.n||'')} · 7 days${e.stake?` · ${e.stake} gold`:''}</span></div><div class="row"><button type="button" class="primary" data-dacc="${esc(e.id)}" data-from="${esc(e.from)}">Accept</button><button type="button" data-ddec="${esc(e.id)}" data-from="${esc(e.from)}">Decline</button></div></div>`).join('');
   h+=live.map(vs).join('');
   h+=pend.map(d=>`<div class="duel"><div class="dtop"><b>${esc(DUEL_M[d.metric].n)}</b><span class="small muted">sent to ${esc(nm(d.opp))}${d.stake?` · ${d.stake} gold`:''}</span></div><p class="small muted" style="margin:6px 0 0">Waiting for them to accept.</p><div class="row"><button type="button" data-dcan="${esc(d.id)}">Cancel challenge</button></div></div>`).join('');
-  h+=done.map(d=>{const r=d.result||{},M=DUEL_M[d.metric];return`<div class="duel ${r.r}"><div class="dtop"><b>${r.r==='win'?'Won':r.r==='loss'?'Lost':'Draw'} · ${esc(M.n)}</b><span class="small muted">vs ${esc(nm(d.opp))}</span></div><p class="small" style="margin:6px 0 0">${M.f(r.me||0)} to ${M.f(r.them||0)}${d.stake&&r.r!=='tie'?` · ${r.r==='win'?'+':'-'}${d.stake} gold`:''}</p></div>`}).join('');
+  h+=done.map(d=>{const r=d.result||{},M=DUEL_M[d.metric];return`<div class="duel ${r.r}"><div class="dtop"><b>${r.r==='win'?'Won':r.r==='loss'?'Lost':'Draw'} · ${esc(M.n)}</b><span class="small muted">vs ${esc(nm(d.opp))}</span></div><p class="small" style="margin:6px 0 0">${M.f(r.me||0)} to ${M.f(r.them||0)}${d.stake&&r.r!=='tie'?` · ${r.r==='win'?'+':'-'}${d.stake} gold`:''}</p><div class="row" style="margin-top:8px"><button type="button" data-dres="${esc(d.id)}">See result</button><button type="button" class="primary" data-drem="${esc(d.id)}">Rematch</button></div></div>`}).join('');
   el.innerHTML=h}
 function duelPicker(host,oppId,oppName,close){let metric='steps',stake=0;const st=compute();
   const draw=()=>{host.innerHTML=`<div class="dpick"><label>What's the duel?</label><div class="seg" data-g="m">${Object.entries(DUEL_M).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${k===metric}">${{steps:'Steps',sessions:'Workouts',xp:'XP',eat:'Eat-well'}[k]}</button>`).join('')}</div>
@@ -6298,7 +6312,9 @@ function duelClick(e){const b=e.target.closest('button');if(!b||!S.ready)return;
     explain({title:`${nm} wants to duel you`,lead:'Here is what accepting means.',points:duelPoints(e2.metric,e2.stake||0,nm,true),ok:'Accept duel',no:'Not now',color:'#7fe07f'}).then(ok=>{if(!ok)return;if((S.profile.duels||[]).some(x=>x.id===e2.id))return;
     S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:e2.stake||0,role:'in',status:'active',start:today(),at:Date.now()}];saveProfile();jingle('boss');toast('Duel on! 7 days, starting today.')});return}
   if(b.dataset.ddec){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.ddec);if(!e2)return;S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:0,role:'in',status:'declined',at:Date.now()}];saveProfile()}
-  if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}}
+  if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}
+  if(b.dataset.drem){const d=(S.profile.duels||[]).find(x=>x.id===b.dataset.drem);if(d)rematch(d)}
+  if(b.dataset.dres){const d=(S.profile.duels||[]).find(x=>x.id===b.dataset.dres);if(d){const c=[...(frList||[]),...gdOthers()].find(x=>x.user_id===d.opp);duelResult({...d,name:c?.card?.name||'Your friend',res:d.result||{}})}}}
 $('frDuels').addEventListener('click',duelClick);$('gdDuels').addEventListener('click',e=>{if(e.target.closest('.gdqd'))return;duelClick(e)});
 
 /* ---------- share card ---------- */
@@ -6414,13 +6430,13 @@ async function gdLoad(force){if(!FR.on()||gdBusy)return;if(!force&&gdData!==unde
   try{gdData=await GD.get();gdInv=gdData?[]:await GD.invites().catch(()=>[]);gdErrMsg='';gdAt=Date.now()}catch(e){console.warn('guild',e);gdErrMsg=e.message||String(e);if(gdData===undefined)gdData=null;gdAt=Date.now()}
   gdBusy=false;const st=compute();if(tab==='guild')render();else{gdClaim(st);paintDuelBadge(st)}}
 function gdOthers(){const u=FR.uid?FR.uid():null;return(gdData?.members||[]).filter(m=>m.user_id!==u).map(m=>({user_id:m.user_id,card:m.card||{}}))}
-function gdState(st){const ws=weekStart(today()),uid=FR.uid(),mem=(gdData?.members||[]).map(m=>m.user_id===uid?{id:'me',me:true,uid,role:m.role,card:myCard(st)}:{id:m.user_id,uid:m.user_id,role:m.role,card:m.card||{}}),n=Math.max(1,mem.length);
+function gdState(st,ws0){const ws=ws0||weekStart(today()),uid=FR.uid(),mem=(gdData?.members||[]).map(m=>m.user_id===uid?{id:'me',me:true,uid,role:m.role,card:myCard(st)}:{id:m.user_id,uid:m.user_id,role:m.role,card:m.card||{}}),n=Math.max(1,mem.length);
   const sum=f=>mem.reduce((t,m)=>t+f(frWeek(m.card,ws)),0);
   const T=[{k:'sessions',v:sum(w=>(w.gym||0)+(w.ten||0)),goal:3*n,f:String,u:'gym and sport sessions'},{k:'steps',v:sum(w=>w.steps||0),goal:45000*n,f:fmtK,u:'steps'},{k:'quests',v:sum(w=>w.q||0),goal:2*n,f:String,u:'weekly quests finished'}];
   T.forEach(t=>t.done=t.v>=t.goal);const all={k:'all',done:T.every(t=>t.done),v:T.filter(t=>t.done).length,goal:3,f:String,u:'targets hit'};
   const wins=gdData?.wins||[],lvl=1+Math.floor(wins.length/4);return{ws,mem,T,all,wins,lvl,into:wins.length%4}}
 function gdClaim(st){if(!gdData||!S.ready)return;const g=gdState(st),have=new Set(S.profile.guildWins||[]),T0=today(),add=[];
-  for(const t of [...g.T,g.all])if(t.done&&!g.wins.some(w=>w.week===g.ws&&w.target===t.k)){GD.win(g.ws,t.k).then(()=>{gdAt=0}).catch(e=>console.warn(e));g.wins.push({week:g.ws,target:t.k})}
+  for(const g2 of [gdState(st,addDays(g.ws,-7)),g])for(const t of [...g2.T,g2.all])if(t.done&&!g.wins.some(w=>w.week===g2.ws&&w.target===t.k)){GD.win(g2.ws,t.k).then(()=>{gdAt=0}).catch(e=>console.warn(e));g.wins.push({week:g2.ws,target:t.k})}
   const me=(gdData.members||[]).find(m=>m.user_id===FR.uid()),joined=me?.joined_at?weekStart(String(me.joined_at).slice(0,10)):g.ws;
   for(const w of g.wins){const key=w.week+'|'+w.target;if(have.has(key)||add.includes(key)||w.week<joined||addDays(w.week,14)<T0)continue;add.push(key)}
   if(!add.length)return;S.profile.guildWins=[...(S.profile.guildWins||[]),...add];setTimeout(()=>{saveProfile();const r=add.map(k=>GD_REW[k.split('|')[1]]),xp=r.reduce((a,x)=>a+x.xp,0),gold=r.reduce((a,x)=>a+x.gold,0);
@@ -6440,7 +6456,7 @@ function renderGuild(st){const on=FR.on();
   $('gdOff').hidden=true;$('gdOn').hidden=false;const g=gdState(st),uid=FR.uid(),lead=gdData.owner===uid,col=gdData.color||'#ffd23a';$('gdOn').style.setProperty('--gc',col);
   const left=Math.round((parseYmd(addDays(g.ws,7))-parseYmd(today()))/864e5);
   $('gdHead').innerHTML=gdEditing?`<div style="grid-column:1/-1">${gdFormHtml('Save changes')} <button type="button" id="gdCancel">Cancel</button></div>`:
-    `${gdCrest(gdData.crest,col)}<div><h2>${esc(gdData.name)}</h2><p class="small muted" style="margin:4px 0 8px">Guild level ${g.lvl} · ${g.mem.length} member${g.mem.length===1?'':'s'} · ${g.wins.length} target${g.wins.length===1?'':'s'} hit all time</p><div class="bar"><i style="width:${g.into/4*100}%"></i></div><p class="small muted" style="margin:4px 0 0">${4-g.into} more target${4-g.into===1?'':'s'} to guild level ${g.lvl+1}</p></div>${lead?'<button type="button" id="gdEdit">Edit</button>':'<span></span>'}`;
+    `${gdCrest(gdData.crest,col)}<div><h2>${esc(gdData.name)}</h2><p class="small muted" style="margin:4px 0 8px">Guild level ${g.lvl} · ${g.mem.length} member${g.mem.length===1?'':'s'} · ${g.wins.length} target${g.wins.length===1?'':'s'} hit all time</p><div class="bar"><i style="width:${g.into/4*100}%"></i></div><p class="small muted" style="margin:4px 0 0">${4-g.into} more target${4-g.into===1?'':'s'} to guild level ${g.lvl+1}</p></div><div class="row" style="flex-direction:column;align-items:stretch;gap:6px">${lead?'<button type="button" id="gdEdit">Edit</button>':''}<button type="button" id="gdRecap">Last week</button></div>`;
   const won=k=>g.wins.some(w=>w.week===g.ws&&w.target===k);
   $('gdTargets').innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">This week's targets</h3><span class="small muted">${left<=1?'Last day!':left+' days left'}</span></div>
     <p class="small" style="margin:6px 0 0">Targets grow with your guild. Everyone's progress counts, and every member gets the reward.</p>
@@ -6457,7 +6473,7 @@ function renderGuild(st){const on=FR.on();
   const can=(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id));
   $('gdAdd').innerHTML=!lead?`<p class="small muted" style="margin:0">Only the guild leader can invite new members.</p>`:`<h3 style="margin:0 0 8px">Invite friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts">${(gdData.invites||[]).some(i=>i.user_id===f.user_id)?`<span class="small muted">Invite sent</span><button type="button" data-gunv="${esc(f.user_id)}">Cancel</button>`:`<button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Invite</button>`}</span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in the Friends tab, then add them here.</p>'}`;
   $('gdLeave').textContent=gdLeaveSure?'Tap again to leave':'Leave guild';
-  gdClaim(st)}
+  gdClaim(st);gdRecapAuto()}
 let gdLeaveSure=false;
 document.querySelector('[data-tab=guild]').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!S.ready)return;const msg=t=>{$('gdMsg').textContent=t};
   const og=b.closest('.gdopts');if(og){gdForm[og.dataset.g]=b.dataset.v;const n=$('gdName');if(n)gdForm.name=n.value;render();return}
@@ -6465,6 +6481,7 @@ document.querySelector('[data-tab=guild]').addEventListener('click',async e=>{co
     try{if(gdEditing){await GD.edit(n,gdForm.crest,gdForm.color);gdEditing=false;toast('Guild updated')}else{await GD.create(n,gdForm.crest,gdForm.color);jingle('quest');toast(`${n} is founded!`)}await gdLoad(true)}catch(err){toast(err.message||String(err));b.disabled=false;gdErrMsg=err.message||'';render()}return}
   if(b.id==='gdEdit'){gdForm={name:gdData.name,crest:gdData.crest,color:gdData.color};gdEditing=true;render();return}
   if(b.id==='gdCancel'){gdEditing=false;render();return}
+  if(b.id==='gdRecap'){gdRecap();return}
   if(b.dataset.gduel){gdPick=gdPick===b.dataset.gduel?null:b.dataset.gduel;render();return}
   if(b.dataset.gview){openFriend(b.dataset.gview);return}
   if(b.dataset.gkick){if(b.dataset.sure){try{await GD.kick(b.dataset.gkick);toast('Removed from the guild');await gdLoad(true)}catch(err){msg(err.message)}}else{b.dataset.sure=1;b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},3000)}return}
@@ -6483,6 +6500,67 @@ document.querySelector('[data-tab=guild]').addEventListener('click',async e=>{co
     S.profile.duels=[...(S.profile.duels||[]),...free.map(m=>({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),opp:m.id,metric:b.dataset.qall,stake:0,role:'out',status:'pending',at:Date.now()}))];saveProfile();jingle('quest');toast(`Duel request sent to ${free.length} member${free.length===1?'':'s'}!`);return}
   if(b.id==='gdLeave'){if(!gdLeaveSure){gdLeaveSure=true;render();setTimeout(()=>{gdLeaveSure=false;if(tab==='guild')render()},3000);return}gdLeaveSure=false;try{await GD.leave();toast('You left the guild');gdData=null;await gdLoad(true)}catch(err){msg(err.message)}}});
 document.querySelector('[data-tab=guild]').addEventListener('input',e=>{if(e.target.id==='gdName')gdForm.name=e.target.value});
+
+/* ---------- safety net: backups and sync messages ---------- */
+let syncWarned=false,syncBad=false;
+function syncNote(was,st){if(!S.user)return;if(st==='offline'&&!syncBad){syncBad=true;if(!syncWarned){syncWarned=true;toast("Couldn't reach the server. Your progress is saved on this device and will sync by itself when you're back online.")}}
+  else if(st==='synced'&&syncBad){syncBad=false;toast('Back online. Everything is synced.')}}
+const BK_KEEP=4;let bkCache=null;
+async function cloudBackup(force){if(!S.sb||!S.user||!S.ready)return false;const k='bk'+weekStart(today()),mark=S.user.id+'|'+k;if(!force&&lsGet('lu-bk')===mark)return false;
+  const data={at:Date.now(),days:S.days,profile:S.profile};const{error}=await S.sb.from('levelup_docs').upsert({user_id:S.user.id,key:k,data,updated_at:new Date().toISOString()});if(error){console.warn('backup',error);return false}
+  lsSet('lu-bk',mark);const{data:ks}=await S.sb.from('levelup_docs').select('key').like('key','bk2%');const old=(ks||[]).map(r=>r.key).sort().reverse().slice(BK_KEEP);
+  if(old.length)await S.sb.from('levelup_docs').delete().in('key',old);bkCache=null;return true}
+async function bkListGet(){if(!S.sb||!S.user)return[];const{data,error}=await S.sb.from('levelup_docs').select('key,updated_at').like('key','bk%');if(error)throw error;return(data||[]).sort((a,b)=>a.key<b.key?1:-1)}
+async function bkPaint(){const el=$('bkList');if(!el)return;$('bkNow').hidden=!S.user;if(!S.user){el.textContent='Sign in to keep backups in your account. You can still download a copy.';return}
+  if(!bkCache){el.textContent='Loading backups…';try{bkCache=await bkListGet()}catch(e){el.textContent='Could not load backups right now.';return}}
+  el.innerHTML=bkCache.length?bkCache.map(r=>`<div class="bkrow"><span>${r.key==='bkundo'?'Before your last restore':'Week of '+parseYmd(r.key.slice(2)).toLocaleDateString(undefined,{day:'numeric',month:'short'})} <span class="muted">· saved ${new Date(r.updated_at).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></span><button type="button" data-bk="${esc(r.key)}">Restore</button></div>`).join(''):'No backups yet. The first one is made automatically.'}
+$('bkNow').addEventListener('click',async()=>{$('bkMsg').textContent='Backing up…';const ok=await cloudBackup(true);$('bkMsg').textContent=ok?'Backed up.':'Could not back up right now.';bkPaint()});
+$('bkDl').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'levelup',at:Date.now(),days:S.days,profile:{...S.profile,hevyKey:undefined}})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`level-up-backup-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+$('bkList').addEventListener('click',async e=>{const b=e.target.closest('[data-bk]');if(!b)return;const key=b.dataset.bk;
+  if(!await explain({title:'Restore this backup?',color:'#ff5a4e',ok:'Restore',no:'Cancel',points:['Your progress on every device goes back to how it was in this backup.','Anything you logged after it was saved is replaced.','Your current progress is saved first as "Before your last restore", so you can undo this.']}))return;
+  $('bkMsg').textContent='Restoring…';try{const{data,error}=await S.sb.from('levelup_docs').select('data').eq('key',key).single();if(error)throw error;const bk=data.data;
+    if(key!=='bkundo')await S.sb.from('levelup_docs').upsert({user_id:S.user.id,key:'bkundo',data:{at:Date.now(),days:S.days,profile:S.profile},updated_at:new Date().toISOString()});
+    const gone=Object.keys(S.days).filter(k=>!(k in (bk.days||{}))).map(dayKey);if(gone.length)await S.sb.from('levelup_docs').delete().in('key',gone);
+    S.days=bk.days||{};S.profile=bk.profile||{};for(const k of Object.keys(S.days))S.pending.add(dayKey(k));S.pending.add('profile');S.savePend();S.cache();await S.flush();bkCache=null;render();$('bkMsg').textContent='Restored.';toast('Backup restored')}
+  catch(err){$('bkMsg').textContent='Could not restore: '+(err.message||err)}});
+setInterval(()=>{if(S.sync==='synced')cloudBackup(false)},5*60e3);setTimeout(()=>{if(S.sync==='synced')cloudBackup(false)},8000);
+
+/* ---------- duel results and rematch ---------- */
+function duelResult(d){const r=d.res||{},M=DUEL_M[d.metric]||DUEL_M.steps,o=document.createElement('div');o.className='overlay dres';const win=r.r==='win',loss=r.r==='loss';
+  o.innerHTML=`<div class="xplbox" style="--xc:${win?'#ffd23a':loss?'#ff5a4e':'#5fe0d0'}"><h2>${win?'You won the duel!':loss?`${esc(d.name)} won this one`:"It's a draw!"}</h2><p class="xlead">${esc(M.n)} · 7 days</p>
+    <div class="dvs"><div class="${win?'win':''}"><b>${M.f(r.me||0)}</b><small>You</small></div><span class="x">VS</span><div class="${loss?'win':''}"><b>${M.f(r.them||0)}</b><small>${esc(d.name)}</small></div></div>
+    <p>${win?`+50 XP${d.stake?` and +${d.stake} gold`:''}. Nice work.`:loss?(d.stake?`You paid ${d.stake} gold. Get it back with a rematch?`:'Get them back with a rematch?'):'Nobody pays. Settle it with a rematch?'}</p>
+    <div class="row"><button type="button" class="primary x-re">Rematch</button><button type="button" class="x-no">Close</button></div></div>`;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.x-no'))o.remove();else if(e.target.closest('.x-re')){o.remove();rematch(d)}});document.body.append(o);jingle(win?'quest':'chest')}
+async function rematch(d){if((S.profile.duels||[]).some(x=>x.opp===d.opp&&(x.status==='pending'||x.status==='active'))){toast('You already have a duel going with them');return}
+  const c=[...(frList||[]),...gdOthers()].find(x=>x.user_id===d.opp),nm=c?.card?.name||d.name||'your friend';if(!c){toast('They are no longer in your friends or guild');return}
+  const stake=d.stake&&d.stake<=compute().gold?d.stake:0;
+  if(!await explain({title:`Rematch ${nm}?`,lead:`Same duel again. ${esc(nm)} will get a request and can accept or decline it.`,points:duelPoints(d.metric,stake,nm,false),ok:'Send request',no:'Back'}))return;
+  S.profile.duels=[...(S.profile.duels||[]),{id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),opp:d.opp,metric:d.metric,stake,role:'out',status:'pending',at:Date.now()}];saveProfile();jingle('quest');toast('Rematch request sent!')}
+
+/* ---------- guild weekly recap ---------- */
+function gdRecapData(){if(!gdData)return null;const pw=addDays(weekStart(today()),-7),uid=FR.uid();
+  const mem=(gdData.members||[]).map(m=>{const c=m.user_id===uid?myCard(compute()):(m.card||{}),w=c.lw&&c.lw.ws===pw?c.lw:c.wk&&c.wk.ws===pw?c.wk:null;return{name:m.user_id===uid?'You':c.name||'Member',w}});
+  const hit=(gdData.wins||[]).filter(w=>w.week===pw).map(w=>w.target),mine=(S.profile.guildWins||[]).filter(k=>k.startsWith(pw+'|')).map(k=>GD_REW[k.split('|')[1]]).filter(Boolean);
+  return{pw,mem,hit,xp:mine.reduce((a,r)=>a+r.xp,0),gold:mine.reduce((a,r)=>a+r.gold,0)}}
+function gdRecap(){const R=gdRecapData();if(!R)return;const T=['sessions','steps','quests','all'],known=R.mem.filter(m=>m.w).sort((a,b)=>b.w.xp-a.w.xp);
+  const o=document.createElement('div');o.className='overlay grc';
+  o.innerHTML=`<div class="xplbox" style="--xc:${esc(gdData.color||'#ffd23a')}"><h2>${esc(gdData.name)}: last week</h2><p class="xlead">Week of ${parseYmd(R.pw).toLocaleDateString(undefined,{day:'numeric',month:'short'})} · ${R.hit.length} of 4 targets hit</p>
+    <ul>${T.map(t=>`<li class="${R.hit.includes(t)?'':'miss'}">${R.hit.includes(t)?'✓':'✗'} ${GD_REW[t].n}${R.hit.includes(t)?` · +${GD_REW[t].xp} XP, ${GD_REW[t].gold} gold`:''}</li>`).join('')}</ul>
+    ${known.length?`<div class="mvp">${known.slice(0,5).map((m,i)=>`<div><span>${i===0?'👑 ':''}<b>${esc(m.name)}</b></span><span class="small">${m.w.xp.toLocaleString()} XP · ${(m.w.gym||0)+(m.w.ten||0)} sessions · ${fmtK(m.w.steps||0)} steps</span></div>`).join('')}</div>`:''}
+    <p>${R.xp?`You earned <b>${R.xp} XP and ${R.gold} gold</b> from the guild.`:'No guild rewards last week. This week is a fresh start!'}</p>
+    <div class="row"><button type="button" class="primary x-no">Let's go</button></div></div>`;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.x-no'))o.remove()});document.body.append(o)}
+function gdRecapAuto(){if(!gdData||!S.ready)return;const R=gdRecapData(),key='lu-grecap';if(!R||lsGet(key)===R.pw)return;
+  if(gdData.created_at&&String(gdData.created_at).slice(0,10)>=addDays(R.pw,7)){lsSet(key,R.pw);return}lsSet(key,R.pw);setTimeout(gdRecap,600)}
+
+/* ---------- cached 3D item pictures ---------- */
+(()=>{if(!window.Hero3D?.ok||!window.indexedDB)return;const TV='t'+(document.getElementById('h3d')?.textContent.length||0)+'|',mem=new Map();let db=null;
+  try{const rq=indexedDB.open('levelup-cache',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('thumbs');rq.onsuccess=()=>{db=rq.result;
+    const tx=db.transaction('thumbs','readwrite'),os=tx.objectStore('thumbs'),c=os.openCursor();c.onsuccess=()=>{const cur=c.result;if(!cur)return;if(String(cur.key).startsWith(TV))mem.set(cur.key,cur.value);else cur.delete();cur.continue()}}}catch(e){}
+  const orig=Hero3D.thumb.bind(Hero3D);
+  Hero3D.thumb=(k,id,t,cb)=>{const key=TV+k+'|'+id+'|'+(t||''),hit=mem.get(key);if(hit){cb(hit);return}
+    orig(k,id,t,u=>{if(u&&k!=='hero'){mem.set(key,u);try{db&&db.transaction('thumbs','readwrite').objectStore('thumbs').put(u,key)}catch(e){}}cb(u)})}})();
 /* ---------- 3D status ---------- */
 function gpuInfo(){try{const c=document.createElement('canvas'),gl=c.getContext('webgl2')||c.getContext('webgl');if(!gl)return'WebGL is not available in this browser';const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'unknown graphics';gl.getExtension('WEBGL_lose_context')?.loseContext();return r}catch(err){return'error: '+err.message}}
 function paint3D(){const el=$('g3dMsg');if(!el)return;const f=localStorage.getItem('h3d'),g=gpuInfo(),on=!!window.Hero3D?.ok&&!H3fail,sw=/swiftshader|llvmpipe|software|basic render/i.test(g);
@@ -6937,7 +7015,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 /* ---------- boot storage ---------- */
 function ingest(id,data){if(id==='profile')S.profile=data||{};else if(isDayKey(id))S.days[id.slice(1)]=data}
 function afterLoad(){render();if(!dirty)fillForm(S.days[curDate])}
-function setSync(st){S.sync=st;$('chipSync').textContent={synced:'Synced',offline:'Offline, saved here',local:'This device only',busy:'Syncing…'}[st]||st;renderAccount()}
+function setSync(st){const was=S.sync;S.sync=st;syncNote(was,st);$('chipSync').textContent={synced:'Synced',offline:'Offline, saved here',local:'This device only',busy:'Syncing…'}[st]||st;renderAccount()}
 function renderAccount(){const u=S.user;$('acctMsg').textContent=!S.sb?'Sync is not set up yet (config.js is empty), so progress stays on this device.':u?`Signed in as ${u.email}. ${S.pending.size?S.pending.size+' change(s) waiting to sync.':'Everything is synced.'}`:'Not signed in. Progress stays on this device until you sign in.';
   $('acctIn').hidden=!S.sb||!!u;$('acctOut').hidden=!u;$('syncNow').hidden=!u}
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.days=j.days||{};S.profile=j.profile||{}}}catch(e){}
@@ -6966,13 +7044,31 @@ function iosGuide(){const o=document.createElement('div');o.className='overlay i
 paintInst();
 let nameAsked=false;
 function askName(){if(nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.name))return;if(!$('login').hidden)return;if(S.sb&&!['synced','local'].includes(S.sync))return;if(S.sb&&S.user&&S.sync!=='synced')return;
-  nameAsked=true;const o=document.createElement('div');o.className='overlay iosg';
-  o.innerHTML=`<form class="card" style="max-width:400px;margin:auto;display:grid;gap:12px"><h2 style="margin:0">Name your hero</h2><p class="small muted" style="margin:0">This is the name your friends see on the leaderboard. You can change it later in Goals.</p>
-    <label>Hero name<input id="nmIn" maxlength="24" required autocomplete="nickname" placeholder="Your name"></label>
+  nameAsked=true;welcome()}
+function welcome(){const o=document.createElement('div');o.className='overlay iosg wlc';let step=0,nm='',sport='sports';
+  const dots=()=>`<div class="dots">${[0,1,2].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>`;
+  const draw=()=>{if(step===0)o.innerHTML=`<form class="card" style="max-width:420px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">Welcome to Level Up!</h2><p class="small muted" style="margin:0">Your real training levels up a game hero. First, name your hero. This is the name friends see on the leaderboard, and you can change it later in Goals.</p>
+    <label>Hero name<input id="nmIn" maxlength="24" required autocomplete="nickname" placeholder="Your name" value="${esc(nm)}"></label>
     <label>Your sport<select id="nmSport"><option value="tennis">Tennis</option><option value="running">Running</option><option value="swimming">Swimming</option><option value="cycling">Cycling</option><option value="sports">Sports (any)</option></select></label>
-    <button class="primary" type="submit">Let's go</button></form>`;
-  o.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;S.profile.goals={...(S.profile.goals||{}),name:nm,sport:$('nmSport').value};saveProfile();o.remove();toast(`Welcome, ${nm}! Customise your hero in the Armoury.`)});
-  document.body.append(o);setTimeout(()=>{const i=$('nmIn');if(i)i.focus()},50)}
+    <button class="primary" type="submit">Next</button></form>`;
+   else if(step===1)o.innerHTML=`<div class="card" style="max-width:460px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">How it works</h2>${howtoList()}<button class="primary" type="button" data-w="next">Next</button></div>`;
+   else o.innerHTML=`<div class="card" style="max-width:460px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">Use Hevy for workouts?</h2><p class="small" style="margin:0">If you log workouts in Hevy, Level Up can bring them in automatically: every exercise, set and PR, with XP for each session. You need Hevy Pro. In Hevy, go to Settings, then Developer, and copy your API key.</p>
+    <label>Hevy API key <span class="muted">(optional)</span><input id="wHevy" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
+    <div class="row"><button class="primary" type="button" data-w="hevy">Connect Hevy</button><button type="button" data-w="skip">Skip for now</button></div><p class="small muted" style="margin:0">You can add it later in the Health sync tab.</p></div>`;
+   if(step===0){const sel=o.querySelector('#nmSport');sel.value=sport;setTimeout(()=>{const i=$('nmIn');if(i)i.focus()},50)}};
+  const finish=()=>{o.remove();toast(`Welcome, ${nm}! Log your first day on the Today tab, then customise your hero in the Armoury.`)};
+  o.addEventListener('submit',e=>{e.preventDefault();nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;sport=$('nmSport').value;S.profile.goals={...(S.profile.goals||{}),name:nm,sport};saveProfile();step=1;draw()});
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='next'){step=2;draw();return}if(w==='skip'){finish();return}
+    if(w==='hevy'){const k=($('wHevy').value||'').trim();if(!k){toast('Paste your Hevy key first, or tap Skip');return}lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=k;saveProfile();finish();setTimeout(()=>hevyImport(true),300);toast('Hevy connected. Importing your recent workouts…')}});
+  draw();document.body.append(o)}
+function howtoList(){return`<ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px">
+  <li><b>Log your day</b> on the Today tab: gym, ${'sport'}, steps, meals and sleep. Each one earns XP and gold.</li>
+  <li><b>Keep your streak</b> by hitting 2 of 3 each day: move, eat well, sleep well. All 3 is a perfect day and can drop a chest.</li>
+  <li><b>Weekly quests</b> run Monday to Sunday. Finish them all for a big chest and a streak shield.</li>
+  <li><b>Level up</b> to unlock new ranks and grow your world. Spend gold on armour, enchantments and pets in the Armoury.</li>
+  <li><b>Your pet</b> grows as you log good days, all the way to an Elder form.</li>
+  <li><b>Play with friends</b>: add them in Friends, challenge them to duels, and team up in a Guild for weekly targets.</li></ul>`}
+$('howtoBody')&&($('howtoBody').innerHTML=howtoList());
 function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
 async function boot(){
   if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){setSync('local');return}
@@ -7005,8 +7101,10 @@ $('importBtn').addEventListener('click',async()=>{let j;try{j=JSON.parse($('impo
   S.cache();afterLoad();$('importMsg').textContent=`Imported ${n} days.`;$('importBox').value='';
   if(S.user){for(const k of Object.keys(j.days))S.pending.add(dayKey(k));S.pending.add('profile');S.savePend();setSync('busy');await S.flush();setSync(S.pending.size?'offline':'synced')}});
 $('clipBtn').addEventListener('click',async()=>{try{$('pasteBox').value=await navigator.clipboard.readText();$('pasteBtn').click()}catch(e){$('pasteMsg').textContent='Your browser blocked the clipboard. Paste into the box and tap Import text.'}});
-if('serviceWorker' in navigator&&location.protocol==='https:'){let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}catch(e){}
 boot();
+{let lastT=today();const roll=()=>{const T=today();if(T===lastT)return;const was=lastT;lastT=T;if(curDate===was&&!dirty)loadDate(T);render()};
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')roll()});addEventListener('focus',roll);setInterval(roll,30000)}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function themeIcon(){const d=isDark(),b=$('themeBtn');document.documentElement.classList.toggle('lu-day',!d);if(!b)return;
