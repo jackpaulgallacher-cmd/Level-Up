@@ -712,6 +712,30 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
 .wrhr{display:flex;align-items:center;gap:12px;padding:12px;background:#ffffff0c;border:2px solid #3b3670}.wrhr .bic{width:28px;height:28px;flex:none}.wrhr span{flex:1;font-weight:600}.wrhr b{font-family:'Pixelify Sans',sans-serif;color:#ffd23a;white-space:nowrap}
 .wrbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
 .wrbtn{width:100%;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:8px}
+/* story overworld */
+.owov{display:block;padding:0;background:#2a6fd6;z-index:38;animation:wrfade .35s ease}
+.owcv{display:block;touch-action:none;cursor:grab}.owcv:active{cursor:grabbing}
+.owtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;pointer-events:none;background:linear-gradient(#0d0c22cc,#0d0c2200)}
+.owtop>*{pointer-events:auto}.owttl{display:flex;flex-direction:column;color:#fff;text-shadow:0 2px 0 #1b2a52}.owttl b{font-family:Silkscreen,monospace;font-size:20px;color:#ffd23a}.owttl span{font-family:'Pixelify Sans',sans-serif;font-size:15px}
+.owbtns{display:flex;gap:6px;align-items:center}.owbtns button:not(.mapx){min-height:34px;padding:4px 10px;font-size:13px;background:#141235e6;border:2px solid #ffd23a;color:#fff}
+.owbanner{position:absolute;left:50%;top:18%;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:#141235f0;border:3px solid #ffd23a;box-shadow:0 0 0 3px #1b2a52,0 20px 60px #000a;padding:16px 18px;color:#fff;display:flex;flex-direction:column;gap:6px;text-align:center;cursor:pointer}
+.owbanner.in{animation:owban .7s cubic-bezier(.2,.9,.3,1.3)}@keyframes owban{from{opacity:0;transform:translate(-50%,-30px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
+.owbanner small{font-family:'Pixelify Sans',sans-serif;color:#5fe0d0;text-transform:uppercase;letter-spacing:.1em}.owbanner b{font-family:Silkscreen,monospace;font-size:26px;color:#ffd23a}.owbanner span{font-size:14px;color:#e6e2ff;line-height:1.45}
+.owsheet{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));background:#141235f4;border:3px solid #3b3670;box-shadow:0 0 0 3px #0b0a1c,0 20px 60px #000a;padding:14px;color:#fff;display:flex;flex-direction:column;gap:10px;animation:owsh .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes owsh{from{opacity:0;transform:translate(-50%,40px)}to{opacity:1;transform:translateX(-50%)}}
+.owhead{display:flex;gap:12px;align-items:center}.owhead>div{flex:1;min-width:0}.owhead small{color:#5fe0d0;font-size:12px}.owhead h3{margin:2px 0;font-family:'Pixelify Sans',sans-serif;font-size:22px}.owwho{color:#ffd23a;font-family:'Pixelify Sans',sans-serif;font-weight:400;font-size:14px}
+.owpic,.owboss{width:64px;height:64px;flex:none;background:#2a2850;border:2px solid #4b4690;display:grid;place-items:center;overflow:hidden;image-rendering:pixelated}.owpic{position:relative}.owpic img,.overlay .owpic .i3d{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;border-radius:0}.owpic:has(img) .fini{display:none}.owpic .fini{font-family:Silkscreen;font-size:26px;color:#ffd23a}
+.owboss{background:#3a1424;border-color:#ff4a3a;animation:owbob 1.2s ease-in-out infinite}@keyframes owbob{50%{transform:translateY(-3px)}}
+.owline{margin:0;min-height:3.2em;font-size:15px;line-height:1.45;color:#e6e2ff}
+.owobj{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px;background:#ffffff0c;border:2px solid #3b3670}.owobj span{font-weight:600;font-size:14px}.owobj em{font-style:normal;color:#ffd23a;font-family:'Pixelify Sans',sans-serif}
+.owrew{display:flex;align-items:center;gap:6px;font-size:14px;color:#cfc8ff}.owrew .bic{width:20px;height:20px}.owrew span{width:10px}
+.owclaim{min-height:48px;font-size:17px;animation:owglow 1.4s ease-in-out infinite}@keyframes owglow{50%{box-shadow:0 0 22px #ffd23a}}
+.storycard{display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:12px 14px;background:linear-gradient(90deg,#2a1b5ccc,#141235cc);border:2px solid #4b4690;color:#fff;cursor:pointer}
+.storycard[data-st=ready]{border-color:#ffd23a;box-shadow:0 0 16px #ffd23a55}
+.stc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.stc-t small{color:#5fe0d0;font-size:12px}.stc-t b{font-family:'Pixelify Sans',sans-serif;font-size:18px}.stc-t span{font-size:13px;color:#cfc8ff}.stc-t .wrbar{height:6px;margin-top:4px}
+.stc-go{flex:none;min-height:40px;padding:6px 16px}
+@media(max-width:760px){.storycard{margin:10px 12px 0}}
+.s3btn.owready{box-shadow:0 0 0 2px #ffd23a,0 0 18px #ffd23a}.s3btn.owready::after{content:'!';position:absolute;top:-8px;right:-8px;width:18px;height:18px;border-radius:50%;background:#ff4a3a;color:#fff;font:700 12px/18px Inter;text-align:center}
 </style>
 </head>
 <body>
@@ -733,8 +757,8 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
 <nav class="tabs"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <section class="hero"><div class="wrap">
   <svg class="scene" id="scene" viewBox="0 0 320 200" role="img" aria-label="Your hero"></svg>
-  <div class="scene s3d" id="scene3d" role="img" aria-label="Your hero in 3D" hidden><div class="s3tag" id="s3name"></div><div class="s3streak" id="s3streak"></div><div class="s3hint">Drag to look around · tap your pet or a friend</div><button type="button" class="s3btn s3map" id="s3map" aria-label="Open world map">Map</button><button type="button" class="s3btn s3lobby" id="s3lobby" aria-label="Choose friends in your lobby" hidden>Lobby</button><button type="button" class="s3btn s3share" id="s3share" aria-label="Share a picture of your hero">Share</button><div class="petsay" id="petSay" aria-live="polite"></div><button type="button" class="s3btn s3home" id="s3home" hidden>Back to camp</button></div>
-<div class="homebar" id="homeBar"><div class="hrings" id="hRings"></div><button type="button" class="primary hlog" id="hLog">Log today</button></div>
+  <div class="scene s3d" id="scene3d" role="img" aria-label="Your hero in 3D" hidden><div class="s3tag" id="s3name"></div><div class="s3streak" id="s3streak"></div><div class="s3hint">Drag to look around · tap your pet or a friend</div><button type="button" class="s3btn s3map" id="s3map" aria-label="Open the story map">Map</button><button type="button" class="s3btn s3lobby" id="s3lobby" aria-label="Choose friends in your lobby" hidden>Lobby</button><button type="button" class="s3btn s3share" id="s3share" aria-label="Share a picture of your hero">Share</button><div class="petsay" id="petSay" aria-live="polite"></div><button type="button" class="s3btn s3home" id="s3home" hidden>Back to camp</button></div>
+<div class="homebar" id="homeBar"><div class="hrings" id="hRings"></div><button type="button" class="primary hlog" id="hLog">Log today</button></div><div class="storycard" id="storyCard" role="button" tabindex="0" aria-label="Open the story map"></div>
   <div class="card stats">
     <div class="lvl"><span class="n" id="lvlNum">1</span><div><h1 id="title">Novice</h1><div class="muted small" id="xpText">0 / 100 XP to next level</div></div></div>
     <div class="bar" style="margin-top:10px"><i id="xpBar" style="width:0"></i></div>
@@ -986,7 +1010,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 69</p>
+      <p class="small muted" style="margin-top:16px">App version 70</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5848,6 +5872,7 @@ function compute(){
   {const gw=S.profile.guildWins||[];st.guildWins=gw.length;for(const w of gw){const r=GD_REW[w.split('|')[1]]||GD_REW.sessions;st.xp+=r.xp;st.gold+=r.gold}}
   {st.duelWins=0;for(const d of S.profile.duels||[]){if(d.status!=='done'||!d.result)continue;if(d.result.r==='win'){st.duelWins++;st.xp+=50;st.gold+=d.stake||0}else if(d.result.r==='loss')st.gold-=d.stake||0}}
   {const F=S.profile.fish,A=S.profile.adv;if(F){st.gold+=F.gold||0;st.xp+=F.xp||0}if(A){st.gold+=A.gold||0;st.xp+=A.xp||0}}
+  {const r=storyRewards();st.xp+=r.xp;st.gold+=r.gold;st.storyDone=Object.keys(S.profile.story?.claimed||{}).length}
   const spent=(S.profile.spent||[]).reduce((a,s)=>a+(s.cost||0),0);
   st.spent=spent;st.gold-=spent;st.purchases=(S.profile.spent||[]).length;
   st.level=levelOf(st.xp,lvlNeed);st.owned=owned;
@@ -6393,7 +6418,7 @@ function render(){
   const L=st.level,lo=lvlNeed(L),hi=lvlNeed(L+1);
   $('lvlNum').textContent=L;$('title').textContent=titleOf(L);
   countUp($('xpText'),st.xp-lo,v=>`${v.toLocaleString()} / ${(hi-lo).toLocaleString()} XP to level ${L+1}`,L);
-  $('xpBar').style.width=((st.xp-lo)/(hi-lo)*100)+'%';try{renderHome(st)}catch(e){console.warn('home',e)}$('chipRing').style.setProperty('--p',Math.round((st.xp-lo)/(hi-lo)*100));$('chipRing').title=`Level ${L}: ${(st.xp-lo).toLocaleString()} / ${(hi-lo).toLocaleString()} XP to level ${L+1}`;
+  $('xpBar').style.width=((st.xp-lo)/(hi-lo)*100)+'%';try{renderHome(st)}catch(e){console.warn('home',e)}try{renderStoryCard(st)}catch(e){console.warn('story',e)}$('chipRing').style.setProperty('--p',Math.round((st.xp-lo)/(hi-lo)*100));$('chipRing').title=`Level ${L}: ${(st.xp-lo).toLocaleString()} / ${(hi-lo).toLocaleString()} XP to level ${L+1}`;
   $('chipLvl').textContent=L;countUp($('chipGold'),st.gold,v=>v.toLocaleString());$('chipStreak').textContent=st.streak;$('chipStreakW').title=st.streak+' day streak'+(st.weekStreak?', '+st.weekStreak+' week quest streak':'');$('chipShield').textContent=st.shields;$('chipShieldW').title='Streak shields save your streak on a missed day. Earn one for each week you finish every quest (max 3).';
   $('pillars').innerHTML=PILLARS.map(p=>{const x=st.px[p.k],l=levelOf(x,pNeed),a=pNeed(l),b=pNeed(l+1);return`<div class="pill"><span class="px" style="color:${p.c}">${bicon({str:'gym',ten:SP().ic,fuel:'fuel',rest:'rest'}[p.k]||'star','pic')}${p.name}</span><div class="bar"><i style="width:${(x-a)/(b-a)*100}%;background:${p.c}"></i></div><small>Lv ${l}</small></div>`}).join('');
   drawScene(st);renderPetLine(st);
@@ -6534,6 +6559,216 @@ function grabScene(cb){const c=document.querySelector('#scene3d canvas');if(!c||
   requestAnimationFrame(()=>requestAnimationFrame(()=>{try{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);
     const px=t.getContext('2d').getImageData(t.width>>1,t.height>>1,1,1).data;cb(px[3]?t:null)}catch(e){cb(null)}}))}
 function petTitle(pv){return pv?(pv.elder&&(S.profile.evolved||[]).includes(pv.id)?(ELDER_NAME[pv.id]||pv.name):pv.name):''}
+/* ---------- story questline + overworld (v70) ---------- */
+const NPC={
+ bram:{n:'Elder Bram',look:{outfit:'gi',look:{body:'m',skin:1,hair:'buzz',hairC:4},headItem:'headband'}},
+ wren:{n:'Wren the Scout',look:{outfit:'base_forest',look:{body:'f',skin:2,hair:'pony',hairC:2},headItem:'cap'}},
+ mara:{n:'Mara the Fisher',look:{outfit:'base_sport',look:{body:'f',skin:3,hair:'curly',hairC:1},headItem:'beanie'}},
+ kael:{n:'Forgemaster Kael',look:{outfit:'chain',look:{body:'m',skin:4,hair:'short',hairC:0},hand:'hammer'}},
+ yuki:{n:'Yuki the Guide',look:{outfit:'hoodie',look:{body:'f',skin:0,hair:'long',hairC:3},headItem:'beanie'}},
+ warden:{n:'The Sky Warden',look:{outfit:'base_shadow',headTier:'celestial',bodyTier:'celestial',legsTier:'celestial',hand:'sapsword',back:'wings'}}};
+// objective types: log good perfect gym sport train steps eat sleep pr fish adv fullweek streak
+const OBJ={log:['Log %n day%s','days logged'],good:['Have %n good day%s (2+ habits hit)','good days'],perfect:['Have %n perfect day%s (all 3 habits)','perfect days'],
+ gym:['Log %n gym session%s','gym sessions'],sport:['Log %n %sport session%s','sessions'],train:['Log %n gym or %sport session%s','sessions'],steps:['Walk %k steps','steps'],
+ eat:['Eat well on %n day%s','eat-well days'],sleep:['Hit your sleep goal %n night%s','good nights'],pr:['Set %n new lifting PR%s','PRs'],fish:['Catch %n fish at the pond','fish'],
+ adv:['Send your pet on %n adventure%s','adventures'],fullweek:['Finish all 4 weekly quests in a week','full weeks'],streak:['Reach a %n-day streak','day streak']};
+const CHAPTERS=[
+ {id:'meadow',n:'Camp Meadow',lv:1,npc:'bram',col:'#6fd05a',boss:'The Slump Sprout',bc:'#8d93a6',
+  intro:'The Grey Slump has rolled across the land, a fog that makes heroes skip leg day and snack at midnight. Every habit you keep pushes it back. Let\'s start small.',
+  q:[{n:'A Spark at Camp',o:['log',1],a:'Every legend starts with one logged day. Log today and the campfire will burn a little brighter.',d:'There it is. The fire\'s brighter already. I knew you had it in you.'},
+     {n:'Stretch Your Legs',o:['steps',15000],a:'The Slump hates moving feet. Walk 15,000 steps and scout the meadow for me.',d:'The fog peeled right off the path behind you. Good work.'},
+     {n:'Fuel the Fire',o:['eat',2],a:'A hero runs on good food. Eat well on two days and you\'ll feel the difference.',d:'Strong body, clear head. Now you\'re ready for what\'s coming.'},
+     {n:'The Slump Sprout',o:['good',3],boss:1,a:'A Slump Sprout has taken root by the old well. Three good days in a row-ish and it\'ll wither. Show it who\'s boss!',d:'It\'s gone! The meadow is free. Head north, my friend Wren is waiting in the woods.'}]},
+ {id:'woods',n:'Whispering Woods',lv:3,npc:'wren',col:'#2f8a3a',boss:'The Hollow Stag',bc:'#6b5a8f',
+  intro:'Shh. The trees whisper when the Slump is near, and lately they won\'t stop. I could use someone with real stamina.',
+  q:[{n:'Into the Trees',o:['gym',1],a:'Branches block the trail. Get one gym session in and you\'ll be strong enough to clear them.',d:'Ha! You snapped that branch like a twig.'},
+     {n:'Wren\'s Trail',o:['steps',40000],a:'I mark the safe trails, but they\'re long. Cover 40,000 steps with me.',d:'You kept pace with a scout. Not many can say that.'},
+     {n:'Night Watch',o:['sleep',3],a:'Tired heroes get lost in these woods. Hit your sleep goal three nights so you stay sharp.',d:'Rested eyes see the Slump coming. Perfect.'},
+     {n:'The Hollow Stag',o:['good',5],boss:1,a:'The Hollow Stag guards the heart of the woods. It feeds on skipped days. Five good days will break its antlers.',d:'The stag fades into mist and the woods are singing again. Mara at the lake has been asking for you.'}]},
+ {id:'lake',n:'Crystal Lake',lv:8,npc:'mara',col:'#3aa0e8',boss:'The Murk Serpent',bc:'#3b6b74',
+  intro:'Welcome to Crystal Lake! It used to be clear enough to see the bottom. Now something murky lives down there.',
+  q:[{n:'Ripples',o:['fish',1],a:'First things first: catch me a fish at your camp pond. I need to know you\'ve got patience.',d:'Nice catch! Patience is a hero\'s secret weapon.'},
+     {n:'Lake Laps',o:['sport',2],a:'Out here we train every day. Get two %sport sessions in.',d:'Look at you go. The lake noticed, the water\'s clearer already.'},
+     {n:'Clear Waters',o:['eat',4],a:'Clean food, clean water. Eat well on four days and the lake will start to sparkle.',d:'See that shimmer? That\'s you.'},
+     {n:'The Murk Serpent',o:['perfect',2],boss:1,a:'The Murk Serpent rises when heroes slack off. Two perfect days, with everything hit, will send it back to the deep.',d:'Gone! The lake is crystal again. Kael at the Ember Hills could use your strength.'}]},
+ {id:'ember',n:'Ember Hills',lv:14,npc:'kael',col:'#e0603a',boss:'The Ash Golem',bc:'#5a4a44',
+  intro:'Hah! Another hero. The forges have gone cold since the Slump crept in. Only real strength gets them roaring again.',
+  q:[{n:'Heat of the Forge',o:['gym',3],a:'Three gym sessions. No excuses. The forge needs heat!',d:'Feel that? The furnace is roaring again.'},
+     {n:'A New Best',o:['pr',1],a:'Steel only gets stronger under pressure. Set a new personal best on any lift.',d:'A new record! I\'ll carve it into the anvil.'},
+     {n:'Send a Scout',o:['adv',1],a:'Send your pet on an adventure to scout the hills for ore.',d:'Your companion found a good vein of ore. Smart.'},
+     {n:'The Ash Golem',o:['good',7],boss:1,a:'The Ash Golem is made of every excuse ever made. Seven good days will crack it to rubble.',d:'Rubble! Fine work, hero. Yuki will guide you up the Frost Peaks.'}]},
+ {id:'frost',n:'Frost Peaks',lv:20,npc:'yuki',col:'#bfe0ff',boss:'The Frost Wyrm',bc:'#7aa6d8',
+  intro:'The air is thin up here, and the Slump makes it heavier. Only steady habits will get us to the top.',
+  q:[{n:'The Long Climb',o:['steps',70000],a:'The path to the summit is long. 70,000 steps should get us there.',d:'We made the ridge! Look how far you\'ve come.'},
+     {n:'Steady Breath',o:['sleep',5],a:'Mountains punish tired climbers. Hit your sleep goal five nights.',d:'Rested and ready. Altitude doesn\'t scare you.'},
+     {n:'Unbroken',o:['streak',7],a:'Up here, a broken rope means a fall. Keep your streak alive for 7 days.',d:'An unbroken rope. I trust you with my life now.'},
+     {n:'The Frost Wyrm',o:['perfect',3],boss:1,a:'The Frost Wyrm freezes heroes mid-habit. Three perfect days will melt it.',d:'It shattered like an icicle! Look up. The Sky Citadel is calling you.'}]},
+ {id:'sky',n:'Sky Citadel',lv:28,npc:'warden',col:'#f2d36b',boss:'The Grey Slump',bc:'#4a4a5a',
+  intro:'You climbed above the clouds. Few heroes make it here. The source of the Slump waits beyond these gates.',
+  q:[{n:'Stairway of Clouds',o:['train',5],a:'Each cloud step needs a training session. Five, gym or %sport.',d:'You walk on clouds now.'},
+     {n:'Weekly Mastery',o:['fullweek',1],a:'Prove your mastery: finish all four weekly quests in a single week.',d:'Mastery. The gates are opening.'},
+     {n:'The Warden\'s Trial',o:['perfect',4],a:'My final trial. Four perfect days.',d:'You are worthy. Go and face it.'},
+     {n:'The Grey Slump',o:['good',10],boss:1,a:'The Grey Slump itself. It has every lazy morning and skipped workout inside it. Ten good days. End this.',d:'The fog lifts from every corner of the land. You did it, hero. Your legend is written... for now.'}]}];
+const SQ=[];CHAPTERS.forEach((c,ci)=>c.q.forEach((q,qi)=>SQ.push({...q,id:c.id+qi,ci,qi,ch:c,xp:q.boss?400*(ci+1):120*(ci+1),gold:q.boss?150*(ci+1):50*(ci+1)})));
+const sqTxt=t=>t.replace(/%sport/g,SPL());
+function objText(o){const [t,n]=o,f=sqTxt(OBJ[t][0]);return f.replace('%n',n).replace('%k',n.toLocaleString()).replace('%s',n===1?'':'s')}
+function storyState(){return S.profile.story||null}
+function storyBase(){const F=S.profile.fish||{},A=S.profile.adv||{};return{fish:F.total||0,adv:A.trips||0}}
+function storyBegin(){if(S.profile.story)return;S.profile.story={start:today(),act:{[SQ[0].id]:today()},base:{[SQ[0].id]:storyBase()},claimed:{}};saveProfile()}
+function storyCur(){const s=storyState();if(!s)return null;return SQ.find(q=>!s.claimed[q.id])||null}
+function storyProg(q,st){const s=storyState();if(!s)return 0;const from=s.act[q.id];if(!from)return 0;const [t]=q.o,T=today();let v=0;
+  const days=Object.keys(st.byDay).filter(k=>k>=from&&k<=T);
+  if(t==='log')v=days.length;else if(t==='good')v=days.filter(k=>st.byDay[k].hits>=2).length;else if(t==='perfect')v=days.filter(k=>st.byDay[k].hits===3).length;
+  else if(t==='sleep')v=days.filter(k=>st.byDay[k].hit?.rest).length;
+  else if(['gym','sport','train','steps','eat'].includes(t))for(const k of days){const d=S.days[k];if(!d)continue;if(t==='gym'&&d.gym?.done)v++;if(t==='sport'&&d.tennis?.done)v++;if(t==='train')v+=(d.gym?.done?1:0)+(d.tennis?.done?1:0);if(t==='steps')v+=steps(d);if(t==='eat'&&eatWell(d))v++}
+  else if(t==='pr')v=st.prs.filter(p=>p.date>=from).length;else if(t==='streak')v=st.streak;
+  else if(t==='fish'||t==='adv'){const b=(s.base[q.id]||{})[t]||0,n=t==='fish'?(S.profile.fish?.total||0):(S.profile.adv?.trips||0);v=Math.max(0,n-b)}
+  else if(t==='fullweek')v=Object.entries(st.weeks).filter(([ws,w])=>w.full&&w.full>=from).length;
+  return v}
+function storyReady(st){const q=storyCur();if(!q)return null;const lvOk=st.level>=q.ch.lv;return lvOk&&storyProg(q,st)>=q.o[1]?q:null}
+function storyClaim(q){const s=storyState();if(!s||s.claimed[q.id])return;s.claimed[q.id]={d:today(),xp:q.xp,gold:q.gold};const nx=SQ[SQ.indexOf(q)+1];if(nx){s.act[nx.id]=today();s.base[nx.id]=storyBase()}saveProfile()}
+function storyRewards(){const s=S.profile.story;let xp=0,gold=0;if(s)for(const c of Object.values(s.claimed||{})){xp+=c.xp||0;gold+=c.gold||0}return{xp,gold}}
+/* --- overworld art --- */
+const OW={W:1600,H:1000};
+const OW_NODES=(()=>{const P=[ // node positions in map pixels, 4 per chapter, in order
+  [190,820],[300,760],[250,650],[380,600],   // meadow
+  [470,500],[400,400],[520,330],[640,390],   // woods
+  [760,520],[860,600],[960,540],[900,440],   // lake
+  [1020,420],[1080,330],[1170,310],[1265,300],// ember
+  [1300,420],[1380,500],[1470,560],[1460,440],// frost
+  [1440,330],[1380,240],[1290,160],[1420,90]];// sky
+  return P.map(([x,y],i)=>({x,y,q:SQ[i]}))})();
+const OW_CAMP={x:120,y:880};
+const OW_REG=[{id:'meadow',x:260,y:740,r:230},{id:'woods',x:520,y:420,r:220},{id:'lake',x:880,y:540,r:200},{id:'ember',x:1130,y:340,r:200},{id:'frost',x:1400,y:510,r:170},{id:'sky',x:1370,y:180,r:170}];
+function owHash(x,y){let h=(x*374761393+y*668265263)^0x5bd1e995;h=(h^(h>>>13))*1274126177;return((h^(h>>>16))>>>0)/4294967296}
+function owNoise(x,y,s){const X=Math.floor(x/s),Y=Math.floor(y/s),fx=x/s-X,fy=y/s-Y,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+  const a=owHash(X,Y),b=owHash(X+1,Y),c=owHash(X,Y+1),d=owHash(X+1,Y+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function owBiome(x,y){let best=null,bd=1e9;for(const r of OW_REG){const d=Math.hypot(x-r.x,y-r.y)/r.r+(owNoise(x,y,90)-.5)*.5;if(d<bd){bd=d;best=r}}return[best.id,bd]}
+function owLand(x,y){const cx=OW.W/2,cy=OW.H/2;let e=1-Math.pow(Math.abs(x-cx)/(OW.W*.5),3)-Math.pow(Math.abs(y-cy)/(OW.H*.52),3);e+=(owNoise(x,y,120)-.5)*.5+(owNoise(x,y,40)-.5)*.18;
+  for(const n of OW_NODES)e+=Math.max(0,1-Math.hypot(x-n.x,y-n.y)/90)*.6;return e}
+function owPathPts(){const pts=[OW_CAMP,...OW_NODES];const out=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,k=((i*37)%5-2)*.18;
+  const c={x:mx-dy*k,y:my+dx*k};const seg=[];for(let t=0;t<=1.0001;t+=.02)seg.push({x:(1-t)*(1-t)*a.x+2*(1-t)*t*c.x+t*t*b.x,y:(1-t)*(1-t)*a.y+2*(1-t)*t*c.y+t*t*b.y});out.push(seg)}return out}
+let OW_ART=null;
+function owArt(){if(OW_ART)return OW_ART;const T=8,GW=OW.W/T,GH=OW.H/T,cv=document.createElement('canvas');cv.width=OW.W;cv.height=OW.H;const x=cv.getContext('2d');
+  const land=[],bio=[];for(let j=0;j<GH;j++){land[j]=[];bio[j]=[];for(let i=0;i<GW;i++){const px=i*T+4,py=j*T+4;land[j][i]=owLand(px,py)>.02;bio[j][i]=owBiome(px,py)[0]}}
+  // the lake region gets an inland lake, the sky region floats on clouds over the sea
+  const lakeIn=(px,py)=>Math.hypot((px-880)/1.5,py-560)<64+owNoise(px,py,30)*30&&Math.hypot(px-860,py-600)>34&&!OW_NODES.some(n=>Math.hypot(n.x-px,n.y-py)<40);
+  const PAL={meadow:['#5cbc48','#68c853'],woods:['#2f7a36','#368640'],lake:['#62c45a','#6fce66'],ember:['#9a5a3c','#a8664a'],frost:['#e9f1ff','#f6f9ff'],sky:['#ffffff','#f1f4ff']};
+  x.fillStyle='#2a6fd6';x.fillRect(0,0,OW.W,OW.H);
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const px=i*T,py=j*T;if(((i*7+j*3)%11===0)){x.fillStyle='#3c84e8';x.fillRect(px+1,py+3,5,2)}}
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){if(!land[j][i])continue;const b=bio[j][i],px=i*T,py=j*T;
+    const shore=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,c])=>!(land[j+c]?.[i+a]));
+    if(b==='lake'&&lakeIn(px+4,py+4)){x.fillStyle=(i+j)%5?'#3aa0e8':'#5ab8f2';x.fillRect(px,py,T,T);continue}
+    if(b==='sky'){x.fillStyle=(i+j)%2?PAL.sky[0]:PAL.sky[1];x.fillRect(px,py,T,T);if(shore){x.fillStyle='#c9d4f2';x.fillRect(px,py+T-3,T,3)}continue}
+    x.fillStyle=shore?(b==='frost'?'#dfe9fb':'#e8d28a'):PAL[b][(i+j)%2];x.fillRect(px,py,T,T);
+    if(!shore){const r=owHash(i,j);if(b==='meadow'&&r<.08){x.fillStyle='#4aa63a';x.fillRect(px+2,py+4,1,3);x.fillRect(px+4,py+3,1,4)}
+      if(b==='meadow'&&r>.97){x.fillStyle=r>.985?'#ff6f8c':'#ffd23a';x.fillRect(px+3,py+3,2,2)}
+      if(b==='ember'&&r<.05){x.fillStyle='#ff7a2a';x.fillRect(px+1,py+2,5,3);x.fillStyle='#ffd23a';x.fillRect(px+2,py+3,2,1)}
+      if(b==='frost'&&r<.06){x.fillStyle='#b8cdef';x.fillRect(px+2,py+5,4,1)}}}
+  // coastline outline
+  x.fillStyle='#1b2a52';for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){if(!land[j][i])continue;const px=i*T,py=j*T;if(!land[j][i-1])x.fillRect(px-2,py,2,T);if(!land[j][i+1])x.fillRect(px+T,py,2,T);if(!land[j-1]?.[i])x.fillRect(px,py-2,T,2);if(!land[j+1]?.[i])x.fillRect(px,py+T,T,3)}
+  // paths
+  const paths=owPathPts();x.lineCap='round';for(const seg of paths){x.strokeStyle='#7a5a2c';x.lineWidth=11;x.beginPath();seg.forEach((p,k)=>k?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();x.strokeStyle='#e9cf8f';x.lineWidth=7;x.stroke()}
+  // decorations: trees, pines, hills, volcano, mountains
+  const near=(px,py,r)=>OW_NODES.some(n=>Math.hypot(n.x-px,n.y-py)<r)||paths.some(s=>s.some(p=>Math.hypot(p.x-px,p.y-py)<r*.7))||Math.hypot(OW_CAMP.x-px,OW_CAMP.y-py)<r;
+  const deco=[];for(let k=0;k<2600;k++){const px=owHash(k,7)*OW.W,py=owHash(k,13)*OW.H,i=Math.floor(px/T),j=Math.floor(py/T);if(!land[j]?.[i])continue;const b=bio[j][i];if(near(px,py,34))continue;
+    const r=owHash(k,99);if(b==='woods'&&r<.9)deco.push(['tree',px,py]);else if(b==='meadow'&&r<.12)deco.push(['tree',px,py]);else if(b==='meadow'&&r<.16)deco.push(['hill',px,py]);
+    else if(b==='frost'&&r<.35)deco.push(['pine',px,py]);else if(b==='frost'&&r<.42)deco.push(['mtn',px,py]);else if(b==='ember'&&r<.12)deco.push(['rock',px,py]);else if(b==='ember'&&r<.16)deco.push(['mtnr',px,py]);
+    else if(b==='lake'&&r<.1&&!lakeIn(px,py))deco.push(['tree',px,py]);else if(b==='sky'&&r<.25)deco.push(['puff',px,py])}
+  deco.push(['volcano',1215,235]);deco.push(['bigmtn',1545,420]);deco.push(['bigmtn',1330,600]);
+  deco.sort((a,b)=>a[2]-b[2]);
+  const px8=(ox,oy,rows,pal,s=2)=>rows.forEach((r,yy)=>[...r].forEach((c,xx)=>{if(c==='.')return;x.fillStyle=pal[c];x.fillRect(ox+xx*s,oy+yy*s,s,s)}));
+  const TREE=['..aaaa..','.abbbba.','abbbccba','abbbbcba','abbbbbba','.abbbba.','..addd..','...dd...'],PINE=['...aa...','..abba..','..abba..','.abbbba.','.abbbba.','abbbbbba','...dd...','...dd...'];
+  for(const [k,px,py] of deco){if(k==='tree')px8(px-8,py-14,TREE,{a:'#123a1a',b:'#2e8a3a',c:'#4fb050',d:'#6a4422'});
+    else if(k==='pine')px8(px-8,py-14,PINE,{a:'#0f3424',b:'#2c6e4e',d:'#5a3a1c'}),x.fillStyle='#ffffff',x.fillRect(px-2,py-14,4,2),x.fillRect(px-6,py-6,4,2);
+    else if(k==='hill'){x.fillStyle='#1b3a1e';x.beginPath();x.ellipse(px,py,22,16,0,Math.PI,0);x.fill();x.fillStyle='#4fae3e';x.beginPath();x.ellipse(px,py,19,13,0,Math.PI,0);x.fill();x.fillStyle='#1b3a1e';x.fillRect(px-6,py-8,2,4);x.fillRect(px+4,py-8,2,4)}
+    else if(k==='rock'){x.fillStyle='#2a1a16';x.fillRect(px-8,py-8,16,10);x.fillStyle='#6a4a3e';x.fillRect(px-6,py-6,12,6)}
+    else if(k==='puff'){x.fillStyle='#dfe6fb';x.beginPath();x.arc(px,py,12,0,7);x.arc(px+12,py+3,9,0,7);x.arc(px-11,py+4,8,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(px,py-2,10,0,7);x.arc(px+11,py+1,7,0,7);x.fill()}
+    else if(k==='mtn'||k==='mtnr'||k==='bigmtn'){const s=k==='bigmtn'?2.6:1,c=k==='mtnr'?['#3a2420','#7a4a3a','#9a6a50']:['#22304a','#7f93b8','#ffffff'];x.fillStyle=c[0];x.beginPath();x.moveTo(px-26*s,py);x.lineTo(px,py-34*s);x.lineTo(px+26*s,py);x.fill();x.fillStyle=c[1];x.beginPath();x.moveTo(px-22*s,py-2);x.lineTo(px,py-30*s);x.lineTo(px+22*s,py-2);x.fill();x.fillStyle=c[2];x.beginPath();x.moveTo(px-8*s,py-20*s);x.lineTo(px,py-30*s);x.lineTo(px+8*s,py-20*s);x.lineTo(px+3*s,py-17*s);x.lineTo(px-2*s,py-21*s);x.fill()}
+    else if(k==='volcano'){x.fillStyle='#2a1a16';x.beginPath();x.moveTo(px-70,py+10);x.lineTo(px-18,py-70);x.lineTo(px+18,py-70);x.lineTo(px+70,py+10);x.fill();x.fillStyle='#7a3f2e';x.beginPath();x.moveTo(px-62,py+6);x.lineTo(px-16,py-64);x.lineTo(px+16,py-64);x.lineTo(px+62,py+6);x.fill();x.fillStyle='#ff6a2a';x.fillRect(px-16,py-68,32,6);x.fillRect(px-6,py-62,8,30);x.fillStyle='#ffd23a';x.fillRect(px-10,py-68,20,3)}}
+  // camp + region signs
+  x.fillStyle='#1b2a52';x.fillRect(OW_CAMP.x-20,OW_CAMP.y-22,40,30);x.fillStyle='#b7793f';x.fillRect(OW_CAMP.x-17,OW_CAMP.y-12,34,17);x.fillStyle='#8a3a2a';x.beginPath();x.moveTo(OW_CAMP.x-22,OW_CAMP.y-10);x.lineTo(OW_CAMP.x,OW_CAMP.y-28);x.lineTo(OW_CAMP.x+22,OW_CAMP.y-10);x.fill();x.fillStyle='#ffd27a';x.fillRect(OW_CAMP.x-4,OW_CAMP.y-4,8,9);
+  OW_ART={cv,paths};return OW_ART}
+function bossPic(c,eye){const cv=document.createElement('canvas');cv.width=cv.height=24;const x=cv.getContext('2d');const R=['....aaaaaaaaa...','..aabbbbbbbbbaa.','.abbbbbbbbbbbbba','abbbbbbbbbbbbbba','abbccbbbbbccbbba','abbcdbbbbbcdbbba','abbbbbbbbbbbbbba','abbbbeeeeebbbbba','.abbbeffffebbba.','.aabbbbbbbbbbaa.','..aa.abbbba.aa..','.....aa..aa.....'];
+  R.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;x.fillStyle={a:'#141428',b:c,c:'#ffffff',d:eye||'#ff3a4a',e:'#141428',f:'#ff9aa8'}[ch];x.fillRect(xx+4,yy+6,1,1)}));return cv.toDataURL()}
+/* --- overworld screen --- */
+function openStory(){if(document.querySelector('.owov'))return;storyBegin();const st=compute(),art=owArt();const ov=document.createElement('div');ov.className='overlay owov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Story map');
+  ov.innerHTML=`<canvas class="owcv"></canvas><div class="owtop"><div class="owttl"><b>Story</b><span class="owch"></span></div><div class="owbtns"><button type="button" class="owcamp">Camp map</button><button type="button" class="owme">Find me</button><button type="button" class="mapx owx" aria-label="Close"></button></div></div><div class="owbanner" hidden></div><div class="owsheet" hidden></div>`;
+  document.body.append(ov);const cv=ov.querySelector('.owcv'),x=cv.getContext('2d'),sheet=ov.querySelector('.owsheet'),banner=ov.querySelector('.owbanner');
+  let W=0,H=0,dpr=1,z=1,cam={x:0,y:0},raf=0,t0=performance.now(),walk=null,heroImgEl=null,tw=null;
+  const s=storyState(),cur=storyCur(),idx=cur?SQ.indexOf(cur):SQ.length;let heroAt=idx>0?OW_NODES[Math.min(idx,SQ.length)-1]:OW_CAMP;if(!cur)heroAt=OW_NODES[SQ.length-1];
+  ov.querySelector('.owch').textContent=cur?`Chapter ${cur.ci+1}: ${cur.ch.n}`:'Story complete';
+  if(window.Hero3D?.ok)Hero3D.thumb('hero',JSON.stringify(myCard(st).look||{}),undefined,u=>{if(!u)return;const im=new Image();im.onload=()=>heroImgEl=im;im.src=u});
+  const size=()=>{W=ov.clientWidth;H=ov.clientHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';z=Math.max(W/OW.W,H/OW.H)*(W<700?1.3:1.08);clamp()};
+  const clamp=()=>{const vw=W/z,vh=H/z;cam.x=Math.max(vw/2,Math.min(OW.W-vw/2,cam.x));cam.y=Math.max(vh/2,Math.min(OW.H-vh/2,cam.y));if(vw>=OW.W)cam.x=OW.W/2;if(vh>=OW.H)cam.y=OW.H/2};
+  const toS=(p)=>({x:(p.x-cam.x)*z+W/2,y:(p.y-cam.y)*z+H/2}),toW=(sx,sy)=>({x:(sx-W/2)/z+cam.x,y:(sy-H/2)/z+cam.y});
+  const center=(p,anim)=>{if(!anim){cam.x=p.x;cam.y=p.y;clamp();return}const a={...cam},b0=(()=>{const c={...cam};cam.x=p.x;cam.y=p.y;clamp();const r={...cam};Object.assign(cam,c);return r})();tw={a,b:b0,t:0}};
+  const state=q=>{if(!q)return'locked';if(s.claimed[q.id])return'done';if(q===storyCur())return st.level<q.ch.lv?'gated':storyProg(q,st)>=q.o[1]?'ready':'active';return'locked'};
+  const clouds=[...Array(9)].map((_,i)=>({x:owHash(i,3)*OW.W,y:owHash(i,5)*OW.H,s:.4+owHash(i,8)*.8,v:4+owHash(i,9)*8}));
+  function draw(now){const t=(now-t0)/1000;raf=requestAnimationFrame(draw);
+    if(tw){tw.t=Math.min(1,tw.t+.035);const e=1-Math.pow(1-tw.t,3);cam.x=tw.a.x+(tw.b.x-tw.a.x)*e;cam.y=tw.a.y+(tw.b.y-tw.a.y)*e;if(tw.t>=1)tw=null}
+    let hp=heroAt;if(walk){walk.t=Math.min(1,walk.t+.012);const pts=walk.pts,f=walk.t*(pts.length-1),i=Math.floor(f),k=f-i,a=pts[i],b=pts[Math.min(pts.length-1,i+1)];hp={x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k};cam.x+=(hp.x-cam.x)*.08;cam.y+=(hp.y-cam.y)*.08;clamp();if(walk.t>=1){heroAt=walk.to;const cb=walk.done;walk=null;cb&&cb()}}
+    x.setTransform(dpr,0,0,dpr,0,0);x.imageSmoothingEnabled=false;x.fillStyle='#2a6fd6';x.fillRect(0,0,W,H);
+    const o=toS({x:0,y:0});x.drawImage(art.cv,o.x,o.y,OW.W*z,OW.H*z);
+    // water sparkle
+    x.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<40;i++){const wx=owHash(i,21)*OW.W,wy=owHash(i,22)*OW.H;if(owLand(wx,wy)>0)continue;const ph=(t*.8+owHash(i,23)*6)%3;if(ph>1)continue;const p=toS({x:wx,y:wy});x.fillRect(p.x-3*z,p.y,6*z*ph,1.5*z)}
+    // nodes
+    OW_NODES.forEach((n,i)=>{const q=n.q,sTe=state(q),p=toS(n),r=(q.boss?13:9)*z,pulse=sTe==='active'||sTe==='ready'?1+Math.sin(t*4)*.12:1;
+      x.fillStyle='#1b2a52';x.beginPath();x.arc(p.x,p.y+2*z,r*pulse+3*z,0,7);x.fill();
+      x.fillStyle=sTe==='done'?'#3a7bff':sTe==='ready'?'#ffd23a':sTe==='active'||sTe==='gated'?'#ff4a3a':'#8a8fa8';x.beginPath();x.arc(p.x,p.y,r*pulse,0,7);x.fill();
+      x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.arc(p.x-r*.3,p.y-r*.35,r*.35,0,7);x.fill();
+      if(q.boss){x.fillStyle='#1b2a52';const s2=z*2;x.fillRect(p.x-5*s2,p.y-14*s2,10*s2,7*s2);x.fillStyle=sTe==='done'?'#9fb8ff':'#d8d8e8';x.fillRect(p.x-4*s2,p.y-13*s2,8*s2,6*s2);x.fillStyle='#1b2a52';for(let k=-4;k<4;k+=2)x.fillRect(p.x+k*s2,p.y-15*s2,s2,2*s2);x.fillRect(p.x-s2,p.y-10*s2,2*s2,3*s2)}
+      if(sTe==='done'){x.fillStyle='#fff';x.font=`700 ${10*z}px Inter`;x.textAlign='center';x.fillText('✓',p.x,p.y+3.5*z)}
+      if(sTe==='ready'){x.fillStyle='#1b2a52';x.font=`700 ${11*z}px Inter`;x.textAlign='center';x.fillText('!',p.x,p.y+4*z)}});
+    // region names
+    x.textAlign='center';x.font=`700 ${Math.max(11,13*z)}px "Pixelify Sans"`;CHAPTERS.forEach((c,ci)=>{const n=OW_NODES[ci*4],m=OW_NODES[ci*4+3],p=toS({x:(n.x+m.x)/2,y:Math.min(n.y,m.y)-38});const w=x.measureText(c.n).width+16;
+      const open=st.level>=c.lv&&(ci===0||s.claimed[SQ[ci*4-1].id]);x.fillStyle=open?'rgba(20,18,53,.82)':'rgba(20,18,53,.55)';x.fillRect(p.x-w/2,p.y-13*z*.9,w,18*z*.9+4);x.fillStyle=open?c.col:'#8f89b8';x.fillText((open?'':'🔒 ')+c.n,p.x,p.y+1)});
+    {const p=toS({x:OW_CAMP.x,y:OW_CAMP.y-38});x.font=`700 ${Math.max(10,12*z)}px "Pixelify Sans"`;const w=x.measureText('Your camp').width+14;x.fillStyle='rgba(20,18,53,.82)';x.fillRect(p.x-w/2,p.y-11*z,w,16*z);x.fillStyle='#ffd23a';x.fillText('Your camp',p.x,p.y+1)}
+    // hero
+    {const p=toS(hp),bob=walk?Math.abs(Math.sin(t*12))*4*z:Math.sin(t*2.5)*1.5*z,sz=Math.max(40,48*z);x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.ellipse(p.x,p.y+3*z,10*z,3.5*z,0,0,7);x.fill();
+      if(heroImgEl){x.imageSmoothingEnabled=true;x.drawImage(heroImgEl,p.x-sz/2,p.y-sz+2*z-bob,sz,sz);x.imageSmoothingEnabled=false}else{x.fillStyle='#1b2a52';x.fillRect(p.x-6*z,p.y-22*z-bob,12*z,22*z);x.fillStyle='#ffcf9e';x.fillRect(p.x-5*z,p.y-21*z-bob,10*z,8*z);x.fillStyle='#d8433a';x.fillRect(p.x-5*z,p.y-13*z-bob,10*z,8*z);x.fillStyle='#3a5bb0';x.fillRect(p.x-5*z,p.y-5*z-bob,10*z,5*z)}}
+    // drifting clouds over the map
+    for(const c of clouds){c.x+=c.v*.016;if(c.x>OW.W+120)c.x=-120;const p=toS(c),r=26*z*c.s;x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(p.x,p.y,r,0,7);x.arc(p.x+r*.9,p.y+r*.2,r*.7,0,7);x.arc(p.x-r*.9,p.y+r*.25,r*.6,0,7);x.fill()}
+  }
+  // input: drag to pan, tap a node
+  let drag=null;cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,m:0};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.hypot(dx,dy));if(drag.m>6){tw=null;cam.x=drag.cx-dx/z;cam.y=drag.cy-dy/z;clamp()}});
+  cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.m>6||walk)return;const r=cv.getBoundingClientRect(),w=toW(e.clientX-r.left,e.clientY-r.top);
+    const hit=OW_NODES.find(n=>Math.hypot(n.x-w.x,n.y-w.y)<(n.q.boss?20:16)/Math.min(1,z)*1.2);if(hit){openNode(hit);return}
+    if(Math.hypot(OW_CAMP.x-w.x,OW_CAMP.y-w.y)<26){close();openMap()}else closeSheet()});
+  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),w0=toW(e.clientX-r.left,e.clientY-r.top);const mn=Math.max(W/OW.W,H/OW.H);z=Math.max(mn,Math.min(mn*3,z*(e.deltaY<0?1.12:.89)));const w1=toW(e.clientX-r.left,e.clientY-r.top);cam.x+=w0.x-w1.x;cam.y+=w0.y-w1.y;clamp()},{passive:false});
+  const closeSheet=()=>{sheet.hidden=true;sheet.innerHTML=''};
+  function openNode(n){const q=n.q,sT=state(q),npc=NPC[q.ch.npc],v=Math.min(q.o[1],storyProg(q,st)),pct=Math.round(v/q.o[1]*100);center(n,true);
+    const pic=q.boss&&sT!=='done'?`<img class="owboss" alt="" src="${bossPic(q.ch.bc)}">`:`<span class="owpic" ${window.Hero3D?.ok?`data-i3d="hero|${esc(JSON.stringify(npc.look))}|"`:''}><span class="fini">${npc.n[0]}</span></span>`;
+    const who=q.boss&&sT!=='done'?q.ch.boss:npc.n,line=sT==='done'?q.d:sT==='locked'?'Finish the quests before this one to unlock it.':sT==='gated'?`The way to ${q.ch.n} opens at level ${q.ch.lv}. Keep logging to get there.`:sqTxt(q.a);
+    const obj=OBJ[q.o[0]],valTxt=q.o[0]==='steps'?`${fmtK(v)} / ${fmtK(q.o[1])}`:`${v} / ${q.o[1]}`;
+    sheet.innerHTML=`<div class="owhead">${pic}<div><small>Chapter ${q.ci+1} · ${esc(q.ch.n)}${q.boss?' · Boss':''}</small><h3>${esc(q.n)}</h3><b class="owwho">${esc(who)}</b></div><button type="button" class="mapx owsx" aria-label="Close"></button></div>
+      <p class="owline"></p>
+      ${sT==='locked'?'':`<div class="owobj"><span>${esc(objText(q.o))}</span>${sT==='done'?'<em>Done</em>':`<em>${valTxt}</em>`}<div class="wrbar"><i style="--p:${sT==='done'?100:pct}%"></i></div></div>`}
+      <div class="owrew">${bicon('star')} ${q.xp} XP <span></span>${bicon('coins')} ${q.gold} gold</div>
+      ${sT==='ready'?'<button type="button" class="primary owclaim">Complete quest</button>':sT==='active'&&q.qi===0&&q.ci>0&&!s.seenCh?.[q.ch.id]?'':''}`;
+    sheet.hidden=false;hydrate3D&&hydrate3D(sheet);sheet.querySelector('.owsx').addEventListener('click',closeSheet);
+    const lineEl=sheet.querySelector('.owline');let k=0;clearInterval(sheet._ty);sheet._ty=setInterval(()=>{k+=2;lineEl.textContent=line.slice(0,k);if(k>=line.length)clearInterval(sheet._ty)},16);
+    sheet.querySelector('.owclaim')?.addEventListener('click',()=>{storyClaim(q);closeSheet();const idx2=SQ.indexOf(q),nx=SQ[idx2+1];
+      celebrate(q.boss?`${q.ch.boss} defeated!`:'Quest complete!',`+${q.xp} XP and ${q.gold} gold. ${q.d}`,null,q.boss?'boss':'quest');
+      if(nx){const segs=art.paths;walk={pts:segs[idx2+1],t:0,to:OW_NODES[idx2+1],done:()=>{if(nx.ci!==q.ci)chBanner(nx.ch,nx.ci)}}}
+      setTimeout(()=>{st2=compute();Object.assign(st,st2)},50)})}
+  let st2;
+  function chBanner(c,ci){banner.innerHTML=`<small>Chapter ${ci+1}</small><b>${esc(c.n)}</b><span>${esc(NPC[c.npc].n)}: “${esc(sqTxt(c.intro))}”</span>`;banner.hidden=false;banner.classList.remove('in');void banner.offsetWidth;banner.classList.add('in');ov.querySelector('.owch').textContent=`Chapter ${ci+1}: ${c.n}`;clearTimeout(banner._t);banner._t=setTimeout(()=>banner.hidden=true,9000)}
+  banner.addEventListener('click',()=>banner.hidden=true);
+  const close=()=>{cancelAnimationFrame(raf);removeEventListener('resize',size);document.removeEventListener('keydown',key);ov.remove();render()};
+  const key=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',key);
+  ov.querySelector('.owx').addEventListener('click',close);ov.querySelector('.owcamp').addEventListener('click',()=>{close();openMap()});
+  ov.querySelector('.owme').addEventListener('click',()=>center(heroAt,true));
+  addEventListener('resize',size);size();center(heroAt);raf=requestAnimationFrame(draw);
+  if(!s.seen){s.seen=1;saveProfile();chBanner(CHAPTERS[0],0)}else if(cur&&s.claimed&&!Object.keys(s.claimed).length){}
+  const rdy=storyReady(st);if(rdy)setTimeout(()=>openNode(OW_NODES[SQ.indexOf(rdy)]),700)}
+function renderStoryCard(st){const el=$('storyCard');if(!el)return;const s=storyState(),q=storyCur();
+  if(!s){el.innerHTML=`<div class="stc-t"><small>Story</small><b>The Grey Slump is coming</b><span>Begin a 6-chapter adventure powered by your habits.</span></div><button type="button" class="primary stc-go">Begin</button>`;el.dataset.st='new';return}
+  if(!q){el.innerHTML=`<div class="stc-t"><small>Story</small><b>Legend complete</b><span>You beat the Grey Slump. More chapters coming soon.</span></div><button type="button" class="stc-go">Map</button>`;el.dataset.st='done';return}
+  const v=Math.min(q.o[1],storyProg(q,st)),gated=st.level<q.ch.lv,rd=!gated&&v>=q.o[1];el.dataset.st=rd?'ready':'active';
+  el.innerHTML=`<div class="stc-t"><small>Chapter ${q.ci+1} · ${esc(q.ch.n)}</small><b>${esc(q.n)}</b><span>${gated?`Opens at level ${q.ch.lv}`:esc(objText(q.o))}</span>${gated?'':`<div class="wrbar"><i style="--p:${Math.round(v/q.o[1]*100)}%"></i></div>`}</div><button type="button" class="${rd?'primary ':''}stc-go">${rd?'Claim!':'Map'}</button>`;
+  $('s3map')?.classList.toggle('owready',rd)}
 /* ---------- week in review (v69) ---------- */
 function weekRecap(ws){const st=compute(),g=S.goals(),wg=weekGoals(g,ws),we=addDays(ws,6),T=today();
   const keys=[...Array(7)].map((_,i)=>addDays(ws,i));let xp=0,gold=0,active=0,perfect=0,best=null;
@@ -7411,7 +7646,7 @@ function themeIcon(){const d=isDark(),b=$('themeBtn');document.documentElement.c
   b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
 $('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('lu-theme',t)}catch(e){}themeIcon()});
 document.querySelector('[data-tab=armoury]').addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.item[data-id]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openItem(c.dataset.id,c)}});
-$('s3map').addEventListener('click',e=>{e.stopPropagation();openMap(e.currentTarget)});$('achMap').addEventListener('click',e=>openMap(e.currentTarget));$('s3home').addEventListener('click',e=>{e.stopPropagation();if(H3&&H3.focus)H3.focus(null);e.currentTarget.hidden=true});
+$('s3map').addEventListener('click',e=>{e.stopPropagation();openStory()});$('storyCard').addEventListener('click',()=>openStory());$('storyCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStory()}});$('achMap').addEventListener('click',e=>openMap(e.currentTarget));$('s3home').addEventListener('click',e=>{e.stopPropagation();if(H3&&H3.focus)H3.focus(null);e.currentTarget.hidden=true});
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{themeIcon();render()});
 new MutationObserver(themeIcon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});themeIcon();
 }
