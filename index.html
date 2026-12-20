@@ -852,7 +852,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 61</p>
+      <p class="small muted" style="margin-top:16px">App version 62</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6449,7 +6449,7 @@ function renderGuild(st){const on=FR.on();
   const others=g.mem.filter(m=>!m.me),all=[...g.mem.map(m=>({id:m.id,me:m.me,card:m.card})),...(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id)).map(f=>({id:f.user_id,card:f.card||{}}))];
   duelSync(st,all);renderDuels(st,all,$('gdDuels'));
   const busy=new Set((S.profile.duels||[]).filter(d=>d.status==='pending'||d.status==='active').map(d=>d.opp)),free=others.filter(m=>!busy.has(m.id));
-  $('gdDuels').insertAdjacentHTML('beforeend',others.length?`<div class="gdqd">${free.length?`<button type="button" class="primary" data-qall="steps">Steps duel with everyone free (${free.length})</button><button type="button" data-qall="sessions">Workout duel with everyone free</button>`:'<span class="small muted">You have a duel going with every member.</span>'}</div>`:'<p class="small muted">Add members to start duelling.</p>');
+  if(!others.length)$('gdDuels').insertAdjacentHTML('beforeend','<p class="small muted">Invite members to start duelling.</p>');
   const rows=g.mem.slice().sort((a,b)=>frWeek(b.card,g.ws).xp-frWeek(a.card,g.ws).xp);$('gdCount').textContent=`· ranked by XP this week`;
   $('gdMembers').innerHTML=rows.map((m,i)=>{const w=frWeek(m.card,g.ws);return`<div class="card gdmem r${i+1} ${m.me?'me':''}" data-f="${esc(m.id)}"><span class="rk">${i+1}</span>${heroImg(m.card)}<span><b>${esc(m.me?(m.card.name||'You')+' (you)':m.card.name||'Member')}</b>${m.role==='leader'?'<span class="role">LEADER</span>':''}<br><small class="muted">Lv ${m.card.level||1} · ${(w.xp||0).toLocaleString()} XP · ${(w.gym||0)+(w.ten||0)} sessions · ${fmtK(w.steps||0)} steps · ${w.q||0}/4 quests</small></span>
     <span class="acts">${m.me?'':`<button type="button" class="${busy.has(m.id)?'':'primary'}" data-gduel="${esc(m.id)}" ${busy.has(m.id)?'disabled title="You already have a duel with them"':''}>Duel</button><button type="button" data-gview="${esc(m.id)}">View</button>${lead?`<button type="button" data-gkick="${esc(m.id)}">Remove</button>`:''}`}</span>${gdPick===m.id?'<div class="gdpick dpickw"></div>':''}</div>`}).join('');
