@@ -812,7 +812,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 57</p>
+      <p class="small muted" style="margin-top:16px">App version 58</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6263,9 +6263,9 @@ function petTitle(pv){return pv?(pv.elder&&(S.profile.evolved||[]).includes(pv.i
 async function makeShareCard(){const st=compute(),pv=petView(st),c=myCard(st),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{await Promise.all(['700 40px "Pixelify Sans"','400 40px Silkscreen','700 40px Inter','500 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1640');g.addColorStop(1,'#0c0b1d');x.fillStyle=g;x.fillRect(0,0,W,H);
-  const scene=await new Promise(r=>grabScene(r)),SH=760;
+  const scene=await new Promise(r=>grabScene(r)),SH=900;
   if(scene){const k=Math.max(W/scene.width,SH/scene.height),sw=W/k,sh=SH/k;x.drawImage(scene,(scene.width-sw)/2,(scene.height-sh)/2,sw,sh,0,0,W,SH)}
-  else{const u=await new Promise(r=>{if(!window.Hero3D?.ok)return r(null);Hero3D.thumb('hero',JSON.stringify(c.look||{}),undefined,r)});if(u){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=u});x.imageSmoothingEnabled=false;x.drawImage(im,W/2-300,40,600,600)}}
+  else{const u=await new Promise(r=>{if(!window.Hero3D?.ok)return r(null);Hero3D.thumb('hero',JSON.stringify(c.look||{}),undefined,r)});if(u){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=u});x.imageSmoothingEnabled=false;x.drawImage(im,W/2-350,80,700,700)}}
   const fade=x.createLinearGradient(0,SH-220,0,SH);fade.addColorStop(0,'rgba(12,11,29,0)');fade.addColorStop(1,'#120f2a');x.fillStyle=fade;x.fillRect(0,SH-220,W,220);
   x.font='400 44px Silkscreen';x.textBaseline='top';{const lw=x.measureText('LEVEL UP').width;x.fillStyle='rgba(10,10,24,.72)';x.fillRect(36,32,lw+40,80);x.strokeStyle='rgba(255,210,58,.8)';x.lineWidth=4;x.strokeRect(38,34,lw+36,76)}x.fillStyle='#ffd23a';x.fillText('LEVEL UP',56,52);
   x.fillStyle='#ff5a4e';x.font='400 150px Silkscreen';x.textBaseline='alphabetic';const lv=String(st.level);x.fillText(lv,56,SH+70);const lw=x.measureText(lv).width;
@@ -6275,8 +6275,6 @@ async function makeShareCard(){const st=compute(),pv=petView(st),c=myCard(st),W=
   const w=c.wk||{},tiles=[[st.streak,'day streak'],[(w.xp||0).toLocaleString(),'XP this week'],[`${w.q||0}/4`,'weekly quests'],[st.workouts,'workouts']];
   const tw=(W-112-3*20)/4;tiles.forEach(([v,l],i)=>{const tx=56+i*(tw+20),ty=SH+180;x.fillStyle='#ffffff10';x.fillRect(tx,ty,tw,150);x.strokeStyle='#5fe0d0';x.lineWidth=4;x.strokeRect(tx+2,ty+2,tw-4,146);
     x.fillStyle='#fff';x.font='700 56px "Pixelify Sans"';x.fillText(String(v),tx+22,ty+76);x.fillStyle='#b9b4d8';x.font='500 26px Inter';x.fillText(l,tx+22,ty+122)});
-  const lifts=st.liftE.map((e,i)=>({i,l:liftLvOf(i,e)})).filter(o=>o.l>0);
-  if(lifts.length){x.fillStyle='#ffd23a';x.font='700 34px "Pixelify Sans"';x.fillText('Strength levels',56,SH+400);x.fillStyle='#e9e6ff';x.font='600 30px Inter';const parts=lifts.map(o=>`${KEY_LIFTS[o.i].short} Lv ${o.l}`);x.fillText(parts.slice(0,2).join('   ·   '),56,SH+448);if(parts.length>2)x.fillText(parts.slice(2).join('   ·   '),56,SH+492)}
   x.fillStyle='#8f89b8';x.font='500 26px Inter';x.fillText('Train, eat, sleep, level up. Join me on Level Up',56,H-34);
   return cv}
 async function shareCard(){const b=$('s3share');b.disabled=true;let cv;try{cv=await makeShareCard()}catch(e){console.warn(e);toast('Could not make the picture');b.disabled=false;return}b.disabled=false;
@@ -6320,6 +6318,14 @@ function petHello(){const st=compute(),pv=petView(st);if(!pv)return;const k='lu-
   const t=pv.mood==='happy'?`<b>${nm}</b> is happy to see you. Let's keep the streak going!`:pv.mood==='okay'?`<b>${nm}</b> wonders what we're doing today.`:`<b>${nm}</b> is sleepy. Log a good day to wake them up.`;
   setTimeout(()=>petSay(t,pv.mood==='happy'),2500)}
 setTimeout(petHello,1500);
+
+/* ---------- Hevy wins ---------- */
+function hevyWins(before,after,full){const ks=new Set(before.prs.map(p=>p.date+p.n+p.kg+p.reps)),prs=after.prs.filter(p=>!ks.has(p.date+p.n+p.kg+p.reps));
+  const ls=new Set(before.liftUps.map(u=>u.date+u.i+u.lv)),ups=after.liftUps.filter(u=>!ls.has(u.date+u.i+u.lv));if(!prs.length&&!ups.length)return;
+  if(full){toast(`Hevy import found ${prs.length} PR${prs.length===1?'':'s'}.`);return}
+  const top=prs.slice(-3).map(p=>`${p.n} ${p.kg}kg × ${p.reps}`),lv=ups.slice(-2).map(u=>`${KEY_LIFTS[u.i].short} Lv ${u.lv}`),xp=prs.length*30+ups.reduce((a,u)=>a+40,0);
+  celebrate(prs.length?(prs.length>1?`${prs.length} new PRs!`:'New PR!'):'Strength level up!',[top.join(', '),lv.length?'Level up: '+lv.join(', '):''].filter(Boolean).join('. ')+`. +${xp} XP from your workout.`,null,'quest');
+  const k=(prs[prs.length-1]||ups[ups.length-1]).date;setTimeout(()=>petReact(before,after,k),900)}
 
 /* ---------- weekly volume ---------- */
 function renderWkVol(sess,volOf,ws){const el=$('gymVol');if(!el)return;if(!sess.length){el.hidden=true;return}el.hidden=false;
@@ -6686,7 +6692,7 @@ async function hevyImport(manual,full){
   const stale=Object.values(S.days).some(d=>d?.gym?.hevy?.length&&!d.gym.sessions);
   if(stale&&!manual){manual=true;full=true}
   if(!manual&&Date.now()-last<30*60e3)return;
-  hevyBusy=true;const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
+  hevyBusy=true;const hvBefore=compute();const msg=t=>{$('hevyMsg').textContent=t};if(manual)msg('Importing from Hevy…');
   try{
     const since=full?'2000-01-01':last&&!manual?addDays(ymd(new Date(last)),-3):addDays(today(),-60);const byDay={};
     for(let page=1;page<=(full?400:12);page++){if(full)msg(`Reading your Hevy history… page ${page}`);
@@ -6707,7 +6713,7 @@ async function hevyImport(manual,full){
       const gym={...g0,done:true,type:g0.type||'Strength',min:g0.hevy?h.min:Math.max(g0.min||0,h.min),lifts:keepManual?g0.lifts:h.lifts,hevy:h.ids,sessions:h.sessions.sort((a,b)=>a.start<b.start?-1:1)};
       if(JSON.stringify(gym)===JSON.stringify(g0))continue;
       const obj={...old,gym,at:Date.now()};S.days[k]=obj;n++;if(full&&n%10===0)msg(`Saving workouts… ${n} days`);await S.save(dayKey(k),{...obj,date:k});if(k===curDate&&!dirty)fillForm(S.days[k])}
-    if(n)render();
+    if(n){render();hevyWins(hvBefore,compute(),full)}
     lsSet(HEVY_LAST,String(Date.now()));
     const t=n?`Imported ${n} day${n>1?'s':''} of Hevy workouts.`:'Hevy is up to date.';msg(t+' Last checked '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'.');if(n&&!manual)toast(t);
   }catch(e){msg(e instanceof TypeError?'Could not reach Hevy from here. Hevy import works in your installed Level Up app, not inside Claude.':e.message)}
