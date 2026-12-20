@@ -668,6 +668,50 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
   .hleft{min-width:0;padding:0 2px}.hleft b{font-size:14px}
   .hlog{width:100%}
 }
+/* week in review */
+.wrov{position:fixed;inset:0;z-index:90;background:radial-gradient(120% 80% at 50% 0%,#3a2380 0%,#16133a 55%,#09081a 100%);display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);animation:wrfade .35s ease}
+@keyframes wrfade{from{opacity:0}to{opacity:1}}
+.wrst{position:relative;width:min(460px,100vw);height:min(100dvh,860px);display:flex;flex-direction:column;padding:26px 22px 22px;box-sizing:border-box;overflow:hidden;touch-action:manipulation;user-select:none}
+@media(min-width:520px){.wrst{border:2px solid #3b3670;background:#0d0c22b0;box-shadow:0 20px 80px #000a}}
+.wrprog{display:flex;gap:5px;position:absolute;left:18px;right:60px;top:16px;z-index:3}
+.wrprog i{flex:1;height:4px;background:#ffffff2a;overflow:hidden}.wrprog b{display:block;height:100%;width:0;background:#ffd23a}
+.wrx{position:absolute;top:6px;right:12px;z-index:4}
+.wrnav{position:absolute;inset:40px 0 0 0;display:flex;z-index:1}.wrnav button{flex:1;background:none;border:0;min-height:0;box-shadow:none;cursor:pointer}.wrnav .wrp{flex:.45}
+.wrslide{position:relative;z-index:2;pointer-events:none;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#fff}
+.wrslide button,.wrslide .wrbtns{pointer-events:auto}
+.wrslide>*{opacity:0;transform:translateY(16px)}
+.wrslide.in>*{animation:wrup .5s cubic-bezier(.2,.8,.2,1) forwards}
+.wrslide.in>*:nth-child(2){animation-delay:.08s}.wrslide.in>*:nth-child(3){animation-delay:.16s}.wrslide.in>*:nth-child(4){animation-delay:.26s}.wrslide.in>*:nth-child(5){animation-delay:.36s}.wrslide.in>*:nth-child(6){animation-delay:.46s}.wrslide.in>*:nth-child(7){animation-delay:.56s}
+@keyframes wrup{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.wrslide>*{opacity:1;transform:none}.wrslide.in>*{animation:none}}
+.wrk{font-family:'Pixelify Sans',sans-serif;color:#5fe0d0;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.wrd{color:#cfc8ff;font-size:16px}
+.wrh{font-family:'Pixelify Sans',sans-serif;font-size:28px;line-height:1.15;margin:0 0 6px}
+.wrbig{font-family:Silkscreen,monospace;font-size:clamp(54px,17vw,84px);color:#ffd23a;line-height:1;margin-top:18px;text-shadow:0 0 30px #ffd23a66}
+.wrsub{font-family:'Pixelify Sans',sans-serif;font-size:22px;margin-top:-4px}
+.wrlv{display:flex;gap:12px;align-items:center;font-family:'Pixelify Sans',sans-serif;font-size:24px;margin-top:14px}.wrlv span{padding:6px 12px;border:2px solid #4b4690;background:#ffffff10}.wrlv .up{border-color:#ffd23a;color:#ffd23a}.wrlv b{color:#8f89b8}
+.wrcmp{font-weight:600;font-size:16px}.wrcmp.up{color:#6fe39a}.wrcmp.dn{color:#ff8c8c}
+.wrhint{margin-top:auto;color:#8f89b8;font-size:13px;text-align:center}
+.wrdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 10px}
+.wrdd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px;background:#2a2850;border:2px solid #3b3670}
+.wrdd i{font-style:normal;font-size:12px;color:#cfc8ff}.wrdd b{font-family:'Pixelify Sans',sans-serif;font-size:22px}.wrdd small{font-size:10px;color:#b9b4d8;white-space:nowrap}
+.wrdd[data-h="1"]{background:#4a4486}.wrdd[data-h="2"]{background:#1f6b67;border-color:#5fe0d0}.wrdd[data-h="3"]{background:#6b5410;border-color:#ffd23a}.wrdd[data-h="3"] b{color:#ffd23a}
+.wrstats,.wrsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.wrsum{grid-template-columns:repeat(2,1fr);margin:6px 0 14px}
+.wrstats div,.wrsum div{background:#ffffff10;border:2px solid #3b3670;padding:12px 10px;display:flex;flex-direction:column}
+.wrstats b,.wrsum b{font-family:'Pixelify Sans',sans-serif;font-size:28px;color:#ffd23a}.wrstats span,.wrsum span{font-size:12px;color:#b9b4d8}
+.wrtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wrt{background:#ffffff10;border:2px solid #3b3670;padding:14px 12px;display:flex;flex-direction:column;gap:2px}.wrt.ok{border-color:#5fe0d0;background:#5fe0d014}
+.wrt .bic{width:28px;height:28px}.wrt b{font-family:'Pixelify Sans',sans-serif;font-size:32px}.wrt span{font-size:13px;color:#cfc8ff}.wrt small{font-size:12px;color:#8f89b8}.wrt.ok small{color:#5fe0d0}
+.wrnote{color:#cfc8ff;font-size:14px;margin:6px 0 0}
+.wrq{display:flex;flex-direction:column;gap:10px}
+.wrqr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px;background:#ffffff0c;border:2px solid #3b3670}.wrqr.ok{border-color:#ffd23a}
+.wrqr span{font-weight:600}.wrqr em{font-style:normal;color:#cfc8ff;font-size:13px}.wrqr.ok span::before{content:'✓ ';color:#ffd23a}
+.wrbar{grid-column:1/-1;height:8px;background:#ffffff18;overflow:hidden}.wrbar i{display:block;height:100%;width:var(--p);background:#5fe0d0;transform-origin:left;transform:scaleX(0);animation:wrbar 1s .3s ease forwards}.wrqr.ok .wrbar i{background:#ffd23a}
+@keyframes wrbar{to{transform:none}}
+.wrhl{display:flex;flex-direction:column;gap:8px}
+.wrhr{display:flex;align-items:center;gap:12px;padding:12px;background:#ffffff0c;border:2px solid #3b3670}.wrhr .bic{width:28px;height:28px;flex:none}.wrhr span{flex:1;font-weight:600}.wrhr b{font-family:'Pixelify Sans',sans-serif;color:#ffd23a;white-space:nowrap}
+.wrbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.wrbtn{width:100%;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:8px}
 </style>
 </head>
 <body>
@@ -795,6 +839,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
 
   <!-- HISTORY -->
   <section data-tab="history" hidden>
+    <button type="button" class="wrbtn" id="wrOpen">▶ Last week in review</button>
     <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Quest map</h2><div class="row"><span class="small muted" id="calRange"></span><button id="calPrev" type="button" aria-label="Earlier weeks">‹</button><button id="calNext" type="button" aria-label="Later weeks">›</button></div></div>
     <div class="calleg" id="calLeg"></div>
     <div class="cal" id="cal"></div>
@@ -941,7 +986,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 68</p>
+      <p class="small muted" style="margin-top:16px">App version 69</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6489,6 +6534,90 @@ function grabScene(cb){const c=document.querySelector('#scene3d canvas');if(!c||
   requestAnimationFrame(()=>requestAnimationFrame(()=>{try{const t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);
     const px=t.getContext('2d').getImageData(t.width>>1,t.height>>1,1,1).data;cb(px[3]?t:null)}catch(e){cb(null)}}))}
 function petTitle(pv){return pv?(pv.elder&&(S.profile.evolved||[]).includes(pv.id)?(ELDER_NAME[pv.id]||pv.name):pv.name):''}
+/* ---------- week in review (v69) ---------- */
+function weekRecap(ws){const st=compute(),g=S.goals(),wg=weekGoals(g,ws),we=addDays(ws,6),T=today();
+  const keys=[...Array(7)].map((_,i)=>addDays(ws,i));let xp=0,gold=0,active=0,perfect=0,best=null;
+  const days=keys.map(k=>{const b=st.byDay[k];if(b){xp+=b.xp;gold+=b.gold;active++;if(b.hits===3)perfect++;if(!best||b.xp>best.xp)best={k,xp:b.xp}}return{k,b}});
+  let cumBefore=0,cumAll=0,prevXp=0;const pws=addDays(ws,-7);for(const [k,b] of Object.entries(st.byDay)){cumAll+=b.xp;if(k<ws)cumBefore+=b.xp;if(k>=pws&&k<ws)prevXp+=b.xp}
+  const extra=Math.max(0,st.xp-cumAll),cumEnd=cumBefore+xp,lv0=levelOf(cumBefore+extra,lvlNeed),lv1=levelOf(cumEnd+extra,lvlNeed);
+  const a=weekAgg(ws,S.days),acc=st.weeks[ws]||{done:{}};
+  const quests=WQ.map(q=>({id:q.id,name:q.id==='ten'?SPN()+' sessions':q.name,v:q.val(a),goal:q.goal(wg),done:!!acc.done[q.id],fmt:q.fmt||String}));
+  const inW=d=>d>=ws&&d<=we;
+  const prs=st.prs.filter(p=>inW(p.date)),petUps=st.petUps.filter(p=>inW(p.date)),drops=st.drops.filter(p=>inW(p.date)).map(p=>IT[p.item]?.name).filter(Boolean);
+  let dW=0,dL=0;for(const d of S.profile.duels||[]){if(d.status!=='done'||!d.result||!d.start)continue;const end=duelEnd(d);if(!inW(end))continue;if(d.result.r==='win')dW++;else if(d.result.r==='loss')dL++}
+  return{ws,we,xp,gold,active,perfect,best,days,lv0,lv1,prevXp,a,wg,quests,qDone:quests.filter(q=>q.done).length,full:!!acc.full,boss:!!acc.boss,prs,petUps,drops,dW,dL,streak:st.streak,done:T>we}}
+const wrMon=d=>parseYmd(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const wrDay=d=>parseYmd(d).toLocaleDateString('en-GB',{weekday:'long'});
+function wrLine(R){if(R.full)return R.boss?'Boss week beaten. Legendary stuff.':'Every quest done. That is how heroes are made.';
+  if(R.qDone>=2||R.active>=5)return'Solid week. Keep the momentum going.';if(R.active>=1)return'Every logged day counts. This week is a fresh start.';return'New week, new quests. Let\'s go.'}
+function wrSlides(R){const sl=[],pct=R.prevXp?Math.round((R.xp-R.prevXp)/R.prevXp*100):null;
+  sl.push(`<div class="wrk">Week in review</div><div class="wrd">${wrMon(R.ws)} to ${wrMon(R.we)}</div>
+    <div class="wrbig" data-cu="${R.xp}">+${R.xp.toLocaleString()}</div><div class="wrsub">XP earned</div>
+    ${R.lv1>R.lv0?`<div class="wrlv"><span>Lv ${R.lv0}</span><b>→</b><span class="up">Lv ${R.lv1}</span></div>`:`<div class="wrlv"><span class="up">Level ${R.lv1}</span></div>`}
+    ${pct!=null?`<div class="wrcmp ${pct>=0?'up':'dn'}">${pct>=0?'▲':'▼'} ${Math.abs(pct)}% on the week before</div>`:''}
+    <div class="wrhint">Tap to continue</div>`);
+  sl.push(`<div class="wrk">You showed up</div><h3 class="wrh">${R.active} of 7 days logged</h3>
+    <div class="wrdays">${R.days.map(({k,b})=>`<div class="wrdd" data-h="${b?b.hits:-1}"><i>${wrDay(k).slice(0,3)}</i><b>${b?b.hits===3?'★':b.hits:'·'}</b><small>${b?b.xp+' XP':'none'}</small></div>`).join('')}</div>
+    <div class="wrstats"><div><b data-cu="${R.perfect}">${R.perfect}</b><span>perfect days</span></div><div><b data-cu="${R.streak}">${R.streak}</b><span>day streak now</span></div><div><b data-cu="${R.gold}">${R.gold.toLocaleString()}</b><span>gold earned</span></div></div>`);
+  const tile=(ic,v,l,goal,ok)=>`<div class="wrt${ok?' ok':''}">${bicon(ic)}<b>${v}</b><span>${l}</span>${goal!=null?`<small>${ok?'✓ ':''}goal ${goal}</small>`:''}</div>`;
+  sl.push(`<div class="wrk">The numbers</div><h3 class="wrh">Your habits this week</h3><div class="wrtiles">
+    ${tile('boot',fmtK(R.a.steps),'steps',fmtK(R.wg.wSteps),R.a.steps>=R.wg.wSteps)}${tile('gym',R.a.gym,'gym sessions',R.wg.wGym,R.a.gym>=R.wg.wGym)}
+    ${tile(SP().ic||'ten',R.a.ten,SPL()+' sessions',R.wg.wTen,R.a.ten>=R.wg.wTen)}${tile('fuel',R.a.eat,'eat-well days',R.wg.wEat,R.a.eat>=R.wg.wEat)}</div>
+    <p class="wrnote">That's about ${fmtK(Math.round(R.a.steps/7))} steps a day.</p>`);
+  sl.push(`<div class="wrk">Weekly quests</div><h3 class="wrh">${R.qDone} of 4 complete</h3><div class="wrq">${R.quests.map(q=>`<div class="wrqr${q.done?' ok':''}"><span>${esc(q.name)}</span><em>${q.fmt(q.v)} / ${q.fmt(q.goal)}</em><div class="wrbar"><i style="--p:${Math.min(100,Math.round(q.v/Math.max(1,q.goal)*100))}%"></i></div></div>`).join('')}</div>
+    <p class="wrnote">${R.full?(R.boss?'Boss week beaten! Boss loot and a streak shield earned.':'All quests done! Bonus chest and a streak shield earned.'):R.qDone?'Finish all 4 next week for a bonus chest and a streak shield.':'Quests reset every Monday. Fresh start!'}</p>`);
+  const hl=[];if(R.best)hl.push(['star',`${wrDay(R.best.k)} was your best day`,`${R.best.xp} XP`]);
+  for(const p of R.prs.slice(0,3))hl.push(['medal',`New PR: ${esc(p.n)}`,`${p.kg} kg × ${p.reps}`]);
+  for(const p of R.petUps.slice(-2))hl.push(['crown',`${esc(IT[p.id]?.name||'Your pet')} grew`,`Lv ${p.lv}`]);
+  if(R.dW||R.dL)hl.push(['trophy',`Duels: ${R.dW} won${R.dL?`, ${R.dL} lost`:''}`,R.dW?'+'+R.dW*50+' XP':'']);
+  for(const n of R.drops.slice(0,2))hl.push(['chest',`Found: ${esc(n)}`,'loot']);
+  if(hl.length>1)sl.push(`<div class="wrk">Highlights</div><h3 class="wrh">The best bits</h3><div class="wrhl">${hl.map(([ic,t,v])=>`<div class="wrhr">${bicon(ic)}<span>${t}</span><b>${v}</b></div>`).join('')}</div>`);
+  sl.push(`<div class="wrk">That's a wrap</div><h3 class="wrh">${esc(wrLine(R))}</h3>
+    <div class="wrsum"><div><b>+${R.xp.toLocaleString()}</b><span>XP</span></div><div><b>${R.active}/7</b><span>days</span></div><div><b>${R.qDone}/4</b><span>quests</span></div><div><b>${R.streak}</b><span>streak</span></div></div>
+    <div class="row wrbtns"><button type="button" class="primary wr-share">Share my week</button><button type="button" class="wr-done">Done</button></div>`);
+  return sl}
+function openWeekReview(ws){if(document.querySelector('.wrov'))return;ws=ws||addDays(weekStart(today()),-7);const R=weekRecap(ws),sl=wrSlides(R);let i=0,t0=0,raf=0,paused=false,el=0;const DUR=6500;
+  const ov=document.createElement('div');ov.className='overlay wrov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Week in review');
+  ov.innerHTML=`<div class="wrst"><div class="wrprog">${sl.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="mapx wrx" aria-label="Close"></button><div class="wrslide"></div><div class="wrnav"><button type="button" class="wrp" aria-label="Previous"></button><button type="button" class="wrn" aria-label="Next"></button></div></div>`;
+  const box=ov.querySelector('.wrslide'),bars=[...ov.querySelectorAll('.wrprog b')];
+  const close=()=>{cancelAnimationFrame(raf);ov.remove();document.removeEventListener('keydown',key)};
+  const cu=()=>box.querySelectorAll('[data-cu]').forEach(e=>{const to=+e.dataset.cu,pre=e.textContent.startsWith('+')?'+':'',s=performance.now();if(!(to>0))return;const f=n=>{const k=Math.min(1,(n-s)/900),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=pre+v.toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  const show=n=>{i=Math.max(0,Math.min(sl.length-1,n));box.className='wrslide s'+i;box.innerHTML=sl[i];void box.offsetWidth;box.classList.add('in');el=0;t0=performance.now();bars.forEach((b,j)=>b.style.width=j<i?'100%':'0%');hydrate3D&&hydrate3D(box);cu();
+    ov.querySelector('.wrn').hidden=i===sl.length-1};
+  const tick=n=>{if(!ov.isConnected)return;if(!paused&&i<sl.length-1){el+=n-t0;if(el>=DUR)show(i+1)}t0=n;bars[i].style.width=(i===sl.length-1?100:Math.min(100,el/DUR*100))+'%';raf=requestAnimationFrame(tick)};
+  const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1)};
+  ov.addEventListener('click',async e=>{if(e.target.closest('.wrx')||e.target===ov)return close();if(e.target.closest('.wr-done'))return close();
+    if(e.target.closest('.wr-share')){const b=e.target.closest('.wr-share');b.disabled=true;try{showShareImage(await makeWeekCard(R),'level-up-week.png',`My week on Level Up: +${R.xp.toLocaleString()} XP, ${R.qDone}/4 quests.`)}catch(err){console.warn(err);toast('Could not make the picture')}b.disabled=false;return}
+    if(e.target.closest('.wrp'))return show(i-1);if(e.target.closest('.wrn'))return show(i+1)});
+  const hold=v=>e=>{if(e.target.closest('button'))return;paused=v};ov.addEventListener('pointerdown',hold(true));ov.addEventListener('pointerup',hold(false));ov.addEventListener('pointercancel',hold(false));
+  document.addEventListener('keydown',key);document.body.append(ov);show(0);t0=performance.now();raf=requestAnimationFrame(tick)}
+async function makeWeekCard(R){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await Promise.all(['700 40px "Pixelify Sans"','400 40px Silkscreen','700 40px Inter','500 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2a1b5c');g.addColorStop(.55,'#141235');g.addColorStop(1,'#0b0a1c');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.035)';for(let yy=0;yy<H;yy+=48)for(let xx=(yy/48)%2?48:0;xx<W;xx+=96)x.fillRect(xx,yy,48,48);
+  const scene=await new Promise(r=>grabScene(r)).catch(()=>null);if(scene){const SH=760,k=Math.max(W/scene.width,SH/scene.height),sw=W/k,sh=SH/k;x.drawImage(scene,(scene.width-sw)/2,(scene.height-sh)/2,sw,sh,0,0,W,SH);
+    const f=x.createLinearGradient(0,SH-260,0,SH);f.addColorStop(0,'rgba(20,18,53,0)');f.addColorStop(1,'#141235');x.fillStyle=f;x.fillRect(0,SH-260,W,260)}
+  let pic=!!scene;if(!scene){const u=await new Promise(r=>{if(!window.Hero3D?.ok)return r(null);Hero3D.thumb('hero',JSON.stringify(myCard(compute()).look||{}),undefined,r)});if(u){const im=new Image();await new Promise(r=>{im.onload=im.onerror=r;im.src=u});x.imageSmoothingEnabled=false;x.drawImage(im,W/2-320,140,640,640);x.imageSmoothingEnabled=true;pic=true}}
+  x.textBaseline='alphabetic';x.font='400 44px Silkscreen';{const lw=x.measureText('LEVEL UP').width;x.fillStyle='rgba(10,10,24,.72)';x.fillRect(56,56,lw+40,80);x.strokeStyle='rgba(255,210,58,.8)';x.lineWidth=4;x.strokeRect(58,58,lw+36,76)}x.fillStyle='#ffd23a';x.fillText('LEVEL UP',76,112);
+  let y=pic?840:560;x.fillStyle='#5fe0d0';x.font='700 44px "Pixelify Sans"';x.fillText('WEEK IN REVIEW',72,y);y+=56;x.fillStyle='#cfc8ff';x.font='600 38px Inter';x.fillText(`${wrMon(R.ws)} to ${wrMon(R.we)} · ${S.goals().name||'Hero'}`,72,y);
+  y+=170;x.fillStyle='#ffd23a';x.font='400 150px Silkscreen';x.fillText('+'+R.xp.toLocaleString(),64,y);y+=60;x.fillStyle='#fff';x.font='700 48px "Pixelify Sans"';x.fillText(R.lv1>R.lv0?`XP  ·  Level ${R.lv0} → ${R.lv1}`:`XP  ·  Level ${R.lv1}`,72,y);
+  y+=70;const dw=(W-144-6*14)/7;R.days.forEach(({k,b},j)=>{const tx=72+j*(dw+14),h=b?b.hits:-1;x.fillStyle=h===3?'#ffd23a':h===2?'#5fe0d0':h>=0?'#6a63a8':'#2a2850';x.fillRect(tx,y,dw,110);x.fillStyle=h>=2?'#141235':'#e6e2ff';x.font='700 30px Inter';x.textAlign='center';x.fillText(wrDay(k).slice(0,1),tx+dw/2,y+46);x.font='700 34px "Pixelify Sans"';x.fillText(b?(h===3?'★':String(h)):'·',tx+dw/2,y+92);x.textAlign='left'});
+  y+=170;const tiles=[[fmtK(R.a.steps),'steps'],[R.a.gym,'gym'],[R.a.ten,SPL()],[R.a.eat,'eat-well days'],[`${R.qDone}/4`,'quests'],[R.streak,'day streak']];const tw=(W-144-2*24)/3;
+  tiles.forEach(([v,l],j)=>{const tx=72+(j%3)*(tw+24),ty=y+Math.floor(j/3)*190;x.fillStyle='#ffffff12';x.fillRect(tx,ty,tw,166);x.strokeStyle=j===4&&R.full?'#ffd23a':'#5fe0d0';x.lineWidth=4;x.strokeRect(tx+2,ty+2,tw-4,162);x.fillStyle='#fff';x.font='700 64px "Pixelify Sans"';x.fillText(String(v),tx+26,ty+86);x.fillStyle='#b9b4d8';x.font='500 30px Inter';x.fillText(l,tx+26,ty+134)});
+  y+=420;x.fillStyle='#fff';x.font='600 40px Inter';const line=wrLine(R);x.fillText(line,72,y);
+  x.fillStyle='#8f89b8';x.font='500 30px Inter';x.fillText('Train, eat, sleep, level up. Join me on Level Up',72,H-72);return cv}
+function showShareImage(cv,fname,text){return new Promise(res=>cv.toBlob(res,'image/png')).then(blob=>{const url=URL.createObjectURL(blob),file=new File([blob],fname,{type:'image/png'});
+  const o=document.createElement('div');o.className='overlay shareov';o.innerHTML=`<div class="sharebox"><img alt="Your Level Up picture" src="${url}"><div class="row"><button type="button" class="primary sh-go">Share</button><button type="button" class="sh-save">Save picture</button><button type="button" class="sh-x">Close</button></div></div>`;
+  const close=()=>{o.remove();URL.revokeObjectURL(url)};const save=()=>{const a=document.createElement('a');a.href=url;a.download=fname;document.body.append(a);a.click();a.remove()};
+  o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.sh-x'))return close();if(e.target.closest('.sh-save')){save();toast('Picture saved')}
+    if(e.target.closest('.sh-go')){const inv=frCodeV?`${location.origin}${location.pathname}?invite=${frCodeV}`:location.origin+location.pathname;
+      try{if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'Level Up',text:`${text} Join me: ${inv}`});else{save();toast('Sharing isn\'t available here, so the picture was saved instead')}}catch(err){}}});
+  document.body.append(o)})}
+let wrChecked=false;
+function wrMaybe(tries=0){if(wrChecked||!S.ready)return;const cur=weekStart(today()),last=addDays(cur,-7);if((S.profile.wrSeen||'')>=cur){wrChecked=true;return}
+  const had=[...Array(7)].some((_,i)=>S.days[addDays(last,i)]);if(!had){wrChecked=true;return}
+  if(document.querySelector('.overlay')||document.hidden){if(tries<20)setTimeout(()=>wrMaybe(tries+1),3000);return}
+  wrChecked=true;S.profile.wrSeen=cur;saveProfile();openWeekReview(last)}
 async function makeShareCard(){const st=compute(),pv=petView(st),c=myCard(st),W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{await Promise.all(['700 40px "Pixelify Sans"','400 40px Silkscreen','700 40px Inter','500 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1640');g.addColorStop(1,'#0c0b1d');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -6517,6 +6646,7 @@ async function shareCard(){const b=$('s3share');b.disabled=true;let cv;try{cv=aw
         else{const a=document.createElement('a');a.href=url;a.download='level-up.png';document.body.append(a);a.click();a.remove();toast('Sharing isn\'t available here, so the picture was saved instead')}}catch(err){}}});
   document.body.append(o)}
 $('s3share').addEventListener('click',e=>{e.stopPropagation();shareCard()});
+$('wrOpen').addEventListener('click',()=>openWeekReview());
 $('s3lobby').addEventListener('click',e=>{e.stopPropagation();openLobby()});$('s3lobby').addEventListener('pointerdown',e=>e.stopPropagation());
 $('s3share').addEventListener('pointerdown',e=>e.stopPropagation());
 
@@ -7182,7 +7312,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 
 /* ---------- boot storage ---------- */
 function ingest(id,data){if(id==='profile')S.profile=data||{};else if(isDayKey(id))S.days[id.slice(1)]=data}
-function afterLoad(){render();if(!dirty)fillForm(S.days[curDate])}
+function afterLoad(){render();if(!dirty)fillForm(S.days[curDate]);setTimeout(()=>wrMaybe(),1800)}
 function setSync(st){const was=S.sync;S.sync=st;syncNote(was,st);$('chipSync').textContent={synced:'Synced',offline:'Offline, saved here',local:'This device only',busy:'Syncing…'}[st]||st;$('syncDot').dataset.st=st;$('syncDot').title=$('syncDot').ariaLabel=$('chipSync').textContent;renderAccount()}
 function renderAccount(){const u=S.user;$('acctMsg').textContent=!S.sb?'Sync is not set up yet (config.js is empty), so progress stays on this device.':u?`Signed in as ${u.email}. ${S.pending.size?S.pending.size+' change(s) waiting to sync.':'Everything is synced.'}`:'Not signed in. Progress stays on this device until you sign in.';
   $('acctIn').hidden=!S.sb||!!u;$('acctOut').hidden=!u;$('syncNow').hidden=!u}
