@@ -565,6 +565,23 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .wkvol{margin-top:16px}
 .wkvol .exbars i{background:repeating-linear-gradient(0deg,#5fe0d0 0 8px,#3aa89a 8px 10px)}
 .wkvol .exbars>div.cur i{background:repeating-linear-gradient(0deg,#ffd23a 0 8px,#d9a514 8px 10px)}
+.gdhead{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;border-color:var(--gc,#ffd23a);box-shadow:0 0 0 3px color-mix(in srgb,var(--gc,#ffd23a) 22%,transparent),0 0 34px color-mix(in srgb,var(--gc,#ffd23a) 20%,transparent)}
+.gdcrest{width:96px;height:96px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--gc,#ffd23a) 55%,transparent),color-mix(in srgb,var(--gc,#ffd23a) 12%,transparent) 70%);border:3px solid var(--gc,#ffd23a);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.gdcrest .bic{width:52px;height:52px}.gdcrest .bic img,.gdcrest .bic svg{width:100%;height:100%}
+.gdhead h2{margin:0}.gdhead .bar i{background:linear-gradient(90deg,var(--gc,#ffd23a),#fff6)}
+.gdgrid{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:16px}
+.gdt{display:grid;gap:4px;margin-top:12px}.gdt .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}.gdt.done .top b::after{content:' ✓';color:#7fe07f}
+.gdt .bar i{background:linear-gradient(90deg,#8ff0e4,#2fa8a0)}.gdt.gdchest .bar i{background:linear-gradient(90deg,#ffe27a,#d9a514)}
+.gdmem{display:grid;grid-template-columns:34px 64px 1fr auto;align-items:center;gap:10px;padding:8px 12px;min-height:76px}
+.gdmem .rk{font-family:Silkscreen,monospace;font-size:20px;color:var(--muted);text-align:center}.gdmem.r1 .rk{color:#ffd967}
+.gdmem .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.gdmem .acts button{padding:6px 10px;font-size:12px}
+.gdmem .role{font-family:var(--fpx);font-size:10px;color:#1b1d3a;background:var(--gc,#ffd23a);padding:1px 6px;margin-left:6px;vertical-align:2px}
+.gdmem.me{border-color:#ffd23a}.gdpick{grid-column:1/-1}
+.gdopts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.gdopts button{padding:4px;width:48px;height:48px;min-width:0;flex:none;display:grid;place-items:center}.gdopts button .bic{width:30px;height:30px;display:block}.gdopts button .bic img,.gdopts button .bic svg{width:100%;height:100%}.gdopts .gdsw{width:32px!important;height:32px!important}.gdopts button[aria-pressed=true]{outline:3px solid #fff}
+.gdsw{width:26px;height:26px;padding:0!important;min-width:26px!important}
+.gdqd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.gdmem .acts:empty{display:none}
+@media (max-width:640px){.gdmem{grid-template-columns:26px 56px 1fr;padding:8px 10px}.gdmem .fhero{width:56px;height:56px}.gdmem .acts{grid-column:1/-1;justify-content:flex-start}.gdmem .acts button{flex:1}.gdhead{grid-template-columns:64px 1fr}.gdhead>button,.gdhead>span:last-child{grid-column:1/-1}.gdcrest{width:64px;height:64px}.gdcrest .bic{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -765,6 +782,23 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
     </div>
   </section>
 
+  <section data-tab="guild" hidden>
+    <h2>Guild</h2>
+    <div id="gdOff" class="card" hidden></div>
+    <div id="gdOn" hidden>
+      <div class="card gdhead" id="gdHead"></div>
+      <div class="gdgrid">
+        <div class="card" id="gdTargets"></div>
+        <div class="card duels" id="gdDuels"></div>
+      </div>
+      <h3 style="margin-top:20px">Members <span class="small muted" id="gdCount"></span></h3>
+      <div class="lb" id="gdMembers"></div>
+      <div class="card" id="gdAdd" style="margin-top:16px"></div>
+      <p class="small" id="gdMsg" style="margin:10px 0 0"></p>
+      <div class="row" style="margin-top:16px"><button type="button" id="gdLeave">Leave guild</button></div>
+    </div>
+  </section>
+
   <section data-tab="settings" hidden>
     <h2>Goals</h2>
     <form id="goalForm" class="card f2" style="max-width:640px">
@@ -812,7 +846,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 58</p>
+      <p class="small muted" style="margin-top:16px">App version 59</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5616,6 +5650,7 @@ function compute(){
   let w=weekStart(today());if(!st.weeks[w]?.full)w=addDays(w,-7);let wr=0;while(st.weeks[w]?.full){wr++;w=addDays(w,-7)}st.weekStreak=wr;
   let bw=0,cw=0;for(const ws of Object.keys(st.weeks).sort()){cw=st.weeks[ws].full?(st.weeks[addDays(ws,-7)]?.full?cw+1:1):0;bw=Math.max(bw,cw)}st.bestWeeks=bw;
   {const sq=S.profile.squad||[];st.squadWins=sq.length;st.xp+=150*sq.length;st.gold+=60*sq.length}
+  {const gw=S.profile.guildWins||[];st.guildWins=gw.length;for(const w of gw){const r=GD_REW[w.split('|')[1]]||GD_REW.sessions;st.xp+=r.xp;st.gold+=r.gold}}
   {st.duelWins=0;for(const d of S.profile.duels||[]){if(d.status!=='done'||!d.result)continue;if(d.result.r==='win'){st.duelWins++;st.xp+=50;st.gold+=d.stake||0}else if(d.result.r==='loss')st.gold-=d.stake||0}}
   {const F=S.profile.fish,A=S.profile.adv;if(F){st.gold+=F.gold||0;st.xp+=F.xp||0}if(A){st.gold+=A.gold||0;st.xp+=A.xp||0}}
   const spent=(S.profile.spent||[]).reduce((a,s)=>a+(s.cost||0),0);
@@ -5999,9 +6034,9 @@ $('exPick').addEventListener('change',e=>{exSel=e.target.value;renderGym(compute
 $('gymMore').addEventListener('click',()=>{gymShow+=10;renderGym(compute())});
 
 /* ---------- UI: tabs ---------- */
-const TAB_IC={today:'today',gym:'gym',armoury:'armoury',rewards:'trophy',friends:'pals',history:'history',health:'health',settings:'settings',feel:'feel'};
+const TAB_IC={today:'today',gym:'gym',armoury:'armoury',rewards:'trophy',friends:'pals',guild:'shield',history:'history',health:'health',settings:'settings',feel:'feel'};
 const BADGE_IC={get t25(){return SP().ic},first:'boot',s7:'flame',s30:'flame',p1:'star',wk1:'flag',wk4:'flag',l5:'crown',l10:'crown',l25:'crown',g25:'gym',m1:'boot',e30:'fuel',r30:'rest',shield:'shield',boss:'skull',pr1:'medal',pr10:'medal',buy:'coins'};
-const TABS=[['today','Today'],['gym','Gym'],['armoury','Armoury'],['rewards','Achievements'],['friends','Friends'],['history','History'],['health','Health sync'],['settings','Goals'],['feel','Feeling']];
+const TABS=[['today','Today'],['gym','Gym'],['armoury','Armoury'],['rewards','Achievements'],['friends','Friends'],['guild','Guild'],['history','History'],['health','Health sync'],['settings','Goals'],['feel','Feeling']];
 let tab='today';
 $('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${bicon(TAB_IC[k],'tabic')}${n}</button>`).join('');
 $('tabs').insertAdjacentHTML('beforeend','<i id="tabInd" aria-hidden="true"></i>');
@@ -6140,6 +6175,7 @@ function render(){
   applySport();
   if(tab==='feel')renderFeel();
   if(tab==='friends')renderFriends(st);
+  if(tab==='guild')renderGuild(st);else if(FR.on())gdLoad(false);
   frPublish(st);if(FR.on()&&tab!=='friends')frLoad(false);paintDuelBadge(st);
   if(tab==='today'){renderTodayReview(st);preview();renderQuick(st);renderActs(st)}
   animBars($('pillars'));const sec=document.querySelector(`[data-tab="${tab}"]`);if(sec)animBars(sec,tabFresh);tabFresh=false;
@@ -6167,7 +6203,7 @@ function myLook(st){const h=heroState(st);return{look:h.look,outfit:h.outfit,hea
 function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),wxp=[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(ws,i)]?.xp||0),0),pv=petView(st);
   return{v:1,name:S.goals().name||'Hero',level:st.level,title:titleOf(st.level),xp:st.xp,streak:st.streak,best:st.best,wkStreak:st.weekStreak||0,
     wk:{ws,xp:wxp,gym:a.gym,ten:a.ten,steps:a.steps,eat:a.eat,q:WQ.filter(q=>q.val(a)>=q.goal(g)).length,g:{gym:g.wGym,ten:g.wTen,steps:g.wSteps,eat:g.wEat}},
-    look:myLook(st),pet:pv?{name:pv.name,stage:pv.stg.n,lv:pv.lv}:null,squad:(S.profile.squad||[]).length,duels:cardDuels(st),sport:S.goals().sport||'tennis'}}
+    look:myLook(st),pet:pv?{name:pv.name,stage:pv.stg.n,lv:pv.lv}:null,squad:(S.profile.squad||[]).length,guild:gdData?{name:gdData.name,crest:gdData.crest,color:gdData.color}:null,duels:cardDuels(st),sport:S.goals().sport||'tennis'}}
 function frPublish(st){if(!FR||!FR.on()||!S.ready)return;const c=myCard(st),j=JSON.stringify(c);if(j===frLast)return;clearTimeout(frT);frT=setTimeout(()=>{frLast=j;FR.publish(c).catch(e=>console.warn('friend card',e))},1500)}
 async function frLoad(force){if(!FR.on()||frBusy)return;if(!force&&frList&&Date.now()-frAt<60000)return;frBusy=true;
   try{if(!frCodeV)frCodeV=await FR.code();frList=await FR.list();frAt=Date.now()}catch(e){console.warn('friends',e);$('frMsg').textContent='Could not load friends: '+(e.message||e)}
@@ -6198,14 +6234,14 @@ $('frShare').addEventListener('click',async()=>{const t=`Join me on Level Up! Ta
 $('frAddForm').addEventListener('submit',async e=>{e.preventDefault();const c=$('frAddCode').value.trim().toUpperCase();if(!c)return;$('frMsg').textContent='Adding…';
   try{await FR.add(c);$('frMsg').textContent='Friend added!';$('frAddCode').value='';await frLoad(true);jingle('quest')}catch(err){$('frMsg').textContent=err.message||String(err)}});
 $('frBoard').addEventListener('click',e=>{const b=e.target.closest('.lbrow');if(b)openFriend(b.dataset.f)});
-function openFriend(id){const st=compute(),ws=weekStart(today()),me=id==='me',r=me?null:(frList||[]).find(x=>x.user_id===id),c=me?myCard(st):r&&r.card;if(!c)return;const w=frWeek(c,ws),g=(c.wk&&c.wk.g)||{};
+function openFriend(id){const st=compute(),ws=weekStart(today()),me=id==='me',r=me?null:[...(frList||[]),...gdOthers()].find(x=>x.user_id===id),c=me?myCard(st):r&&r.card,isFr=(frList||[]).some(x=>x.user_id===id);if(!c)return;const w=frWeek(c,ws),g=(c.wk&&c.wk.g)||{};
   const bar=(lab,v,gl,f=String)=>`<div><div class="top"><span>${lab}</span><span>${f(v)} / ${f(gl||0)}</span></div><div class="bar"><i style="width:${gl?Math.min(100,v/gl*100):0}%"></i></div></div>`;
   const o=document.createElement('div');o.className='overlay idet';
   o.innerHTML=`<div class="fcard" role="dialog" aria-label="${esc(c.name)}"><button class="mapx ix" type="button" aria-label="Close">✕</button><div class="fstage"><div class="fhero2">${window.Hero3D?.ok?'':heroImg(c)}</div></div><div class="fbody">
     <h2>${esc(c.name)}${me?' (you)':''}</h2><p class="small muted" style="margin:4px 0 0">Lv ${c.level} ${esc(c.title||'')}${c.pet?` · ${esc(c.pet.name)}, ${esc(c.pet.stage)} Lv ${c.pet.lv}`:''}</p>
     <div class="fstats"><div><b>${c.level}</b><small>level</small></div><div><b>${c.streak||0}</b><small>day streak</small></div><div><b>${w.q}/4</b><small>quests this week</small></div></div>
     <div class="fq">${bar('Gym',w.gym,g.gym)}${bar(esc((SPORTS[c.sport]||SPORTS.tennis).n),w.ten,g.ten)}${bar('Steps',w.steps,g.steps,fmtK)}${bar('Eat-well days',w.eat,g.eat)}</div>
-    ${me?'':`<button type="button" class="dbtn" data-duel="${esc(id)}">Challenge to a duel</button><div class="dpickw"></div><button type="button" class="frrm" style="width:100%">Remove friend</button>`}</div></div>`;
+    ${me?'':`<button type="button" class="dbtn" data-duel="${esc(id)}">Challenge to a duel</button><div class="dpickw"></div>${isFr?'<button type="button" class="frrm" style="width:100%">Remove friend</button>':''}`}</div></div>`;
   let v=null;const close=()=>{v&&v.destroy();o.classList.add('out');setTimeout(()=>o.remove(),250)};
   o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.ix'))close();if(e.target.closest('.dbtn')){duelPicker(o.querySelector('.dpickw'),id,c.name,close);e.target.closest('.dbtn').hidden=true;return}if(e.target.closest('.frrm')){if(!confirmRm(e.target.closest('.frrm')))return;try{await FR.remove(id);frList=(frList||[]).filter(x=>x.user_id!==id);close();render();toast('Friend removed')}catch(err){toast(err.message||'Could not remove')}}});
   document.body.append(o);if(window.Hero3D?.ok){try{v=Hero3D.viewer(o.querySelector('.fhero2'),'hero',JSON.stringify(c.look||{}))}catch(e){}}}
@@ -6227,7 +6263,7 @@ function duelSync(st,all){if(!S.ready||!FR.uid)return;const uid=FR.uid(),T=today
     const cur=(S.profile.duels||[]).find(x=>x.id===e.id);
     if(cur.status==='active'&&cur.start&&T>duelEnd(cur)&&e.final&&e.score!=null){const me=duelScore(cur,st),them=e.score,r=me>them?'win':me<them?'loss':'tie';duelSet(e.id,{status:'done',result:{me,them,r}});ch=true;if(r==='win')won={...cur,them:m.card.name};else if(r==='loss')lost={...cur,them:m.card.name}}}}
   if(ch)setTimeout(()=>{saveProfile();if(won)celebrate('Duel won!',`You beat ${won.them} at ${DUEL_M[won.metric].n.toLowerCase()}.${won.stake?` +${won.stake} gold`:''} +50 XP.`,null,'quest');else if(lost)toast(`${lost.them} won the duel this time.${lost.stake?` -${lost.stake} gold`:''} Rematch?`)},0)}
-function renderDuels(st,all){const el=$('frDuels'),uid=FR.uid?FR.uid():'',T=today(),nm=id=>{const m=all.find(x=>x.id===id);return m?(m.card.name||'Friend'):'Old friend'},cardOf=id=>all.find(x=>x.id===id)?.card;
+function renderDuels(st,all,el0){const el=el0||$('frDuels'),uid=FR.uid?FR.uid():'',T=today(),nm=id=>{const m=all.find(x=>x.id===id);return m?(m.card.name||'Friend'):'Old friend'},cardOf=id=>all.find(x=>x.id===id)?.card;
   const mine=S.profile.duels||[],incoming=[];
   for(const m of all){if(m.me)continue;for(const e of m.card.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))incoming.push({...e,from:m.id,name:m.card.name||'Friend'})}
   const live=mine.filter(d=>d.status==='active'),pend=mine.filter(d=>d.status==='pending'&&d.role==='out'),done=mine.filter(d=>d.status==='done').slice(-3).reverse();
@@ -6249,11 +6285,12 @@ function duelPicker(host,oppId,oppName,close){let metric='steps',stake=0;const s
   host.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const g=b.closest('.seg')?.dataset.g;if(g==='m'){metric=b.dataset.v;draw();return}if(g==='s'){stake=+b.dataset.v;draw();return}
     if(b.classList.contains('dsend')){if((S.profile.duels||[]).some(d=>d.opp===oppId&&(d.status==='pending'||d.status==='active'))){toast('You already have a duel going with them');return}
       S.profile.duels=[...(S.profile.duels||[]),{id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),opp:oppId,metric,stake,role:'out',status:'pending',at:Date.now()}];saveProfile();jingle('quest');toast('Challenge sent!');close()}}}
-$('frDuels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S.ready)return;const all=frList||[];
+function duelClick(e){const b=e.target.closest('button');if(!b||!S.ready)return;const all=[...(frList||[]),...gdOthers()];
   if(b.dataset.dacc){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.dacc);if(!e2)return;if(e2.stake>compute().gold){toast(`You need ${e2.stake} gold to accept`);return}
     S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:e2.stake||0,role:'in',status:'active',start:today(),at:Date.now()}];saveProfile();jingle('boss');toast('Duel on! 7 days, starting today.')}
   if(b.dataset.ddec){const fr=all.find(r=>r.user_id===b.dataset.from),e2=(fr?.card?.duels||[]).find(x=>x.id===b.dataset.ddec);if(!e2)return;S.profile.duels=[...(S.profile.duels||[]),{id:e2.id,opp:b.dataset.from,metric:e2.metric,stake:0,role:'in',status:'declined',at:Date.now()}];saveProfile()}
-  if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}});
+  if(b.dataset.dcan){duelSet(b.dataset.dcan,{status:'cancelled'});saveProfile()}}
+$('frDuels').addEventListener('click',duelClick);$('gdDuels').addEventListener('click',e=>{if(e.target.closest('.gdqd'))return;duelClick(e)});
 
 /* ---------- share card ---------- */
 function grabScene(cb){const c=document.querySelector('#scene3d canvas');if(!c||$('scene3d').hidden){cb(null);return}
@@ -6292,7 +6329,7 @@ $('s3share').addEventListener('pointerdown',e=>e.stopPropagation());
 
 /* ---------- duel alerts ---------- */
 function duelAlerts(st){if(!FR.on()||!frList)return{n:0,inc:[],last:[]};const uid=FR.uid(),mine=S.profile.duels||[],T=today(),inc=[],last=[];
-  for(const r of frList)for(const e of r.card?.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))inc.push({id:e.id,name:r.card.name||'A friend',metric:e.metric});
+  for(const r of [...frList,...gdOthers().filter(g=>!frList.some(f=>f.user_id===g.user_id))])for(const e of r.card?.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))inc.push({id:e.id,name:r.card.name||'A friend',metric:e.metric});
   for(const d of mine)if(d.status==='active'&&d.start&&duelEnd(d)===T)last.push(d);
   return{n:inc.length+last.length,inc,last}}
 function paintDuelBadge(st){const b=document.querySelector('#tabs [data-k="friends"]');if(!b)return;const a=duelAlerts(st);let el=b.querySelector('.tbadge');
@@ -6334,6 +6371,82 @@ function renderWkVol(sess,volOf,ws){const el=$('gymVol');if(!el)return;if(!sess.
   el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">Weekly volume</h3><span class="small muted">${cur.toLocaleString()}kg this week${dif!=null?` · ${dif>=0?'+':''}${dif}% vs your average`:''}</span></div>
     <div class="exbars" style="margin-top:12px">${wks.map((w,i)=>`<div class="${i===11?'cur':''}" title="Week of ${parseYmd(w).toLocaleDateString(undefined,{day:'numeric',month:'short'})}: ${v[i].toLocaleString()}kg"><i style="height:${v[i]?Math.max(4,v[i]/mx*100):1}%"></i><span>${parseYmd(w).getDate()}</span></div>`).join('')}</div>
     <p class="small muted" style="margin:4px 0 0">Total kg lifted per week (weight × reps on working sets), last 12 weeks. This week is gold.</p>`}
+
+/* ---------- guild ---------- */
+var GD_REW={sessions:{xp:120,gold:50,n:'Workouts'},steps:{xp:120,gold:50,n:'Steps'},quests:{xp:120,gold:50,n:'Weekly quests'},all:{xp:200,gold:100,n:'Guild chest'}};
+const GD_CRESTS=['shield','crown','flame','skull','star','medal','flag'],GD_COLS=['#ffd23a','#ff5a4e','#5fe0d0','#b18cff','#3d7bff','#7fe07f','#ff9a3d'];
+var gdData,gdAt=0,gdBusy=false,gdErrMsg='';
+function gdErr(e){const m=e&&e.message||String(e);return new Error(/does not exist|schema cache|Could not find/i.test(m)?'Guilds need a one-time setup in Supabase first (supabase-guilds.sql).':m)}
+var GD={async get(){const{data,error}=await S.sb.rpc('levelup_my_guild');if(error)throw gdErr(error);return data||null},
+ async create(n,c,col){const{error}=await S.sb.rpc('levelup_create_guild',{gname:n,gcrest:c,gcolor:col});if(error)throw gdErr(error)},
+ async add(id){const{error}=await S.sb.rpc('levelup_guild_add',{fid:id});if(error)throw gdErr(error)},
+ async leave(){const{error}=await S.sb.rpc('levelup_guild_leave');if(error)throw gdErr(error)},
+ async kick(id){const{error}=await S.sb.rpc('levelup_guild_kick',{fid:id});if(error)throw gdErr(error)},
+ async edit(n,c,col){const{error}=await S.sb.rpc('levelup_guild_edit',{gname:n,gcrest:c,gcolor:col});if(error)throw gdErr(error)},
+ async win(ws,t){const{error}=await S.sb.rpc('levelup_guild_win',{wk:ws,tgt:t});if(error)throw gdErr(error)}};
+async function gdLoad(force){if(!FR.on()||gdBusy)return;if(!force&&gdData!==undefined&&Date.now()-gdAt<60000)return;gdBusy=true;
+  try{gdData=await GD.get();gdErrMsg='';gdAt=Date.now()}catch(e){console.warn('guild',e);gdErrMsg=e.message||String(e);if(gdData===undefined)gdData=null;gdAt=Date.now()}
+  gdBusy=false;const st=compute();if(tab==='guild')render();else{gdClaim(st);paintDuelBadge(st)}}
+function gdOthers(){const u=FR.uid?FR.uid():null;return(gdData?.members||[]).filter(m=>m.user_id!==u).map(m=>({user_id:m.user_id,card:m.card||{}}))}
+function gdState(st){const ws=weekStart(today()),uid=FR.uid(),mem=(gdData?.members||[]).map(m=>m.user_id===uid?{id:'me',me:true,uid,role:m.role,card:myCard(st)}:{id:m.user_id,uid:m.user_id,role:m.role,card:m.card||{}}),n=Math.max(1,mem.length);
+  const sum=f=>mem.reduce((t,m)=>t+f(frWeek(m.card,ws)),0);
+  const T=[{k:'sessions',v:sum(w=>(w.gym||0)+(w.ten||0)),goal:3*n,f:String,u:'gym and sport sessions'},{k:'steps',v:sum(w=>w.steps||0),goal:45000*n,f:fmtK,u:'steps'},{k:'quests',v:sum(w=>w.q||0),goal:2*n,f:String,u:'weekly quests finished'}];
+  T.forEach(t=>t.done=t.v>=t.goal);const all={k:'all',done:T.every(t=>t.done),v:T.filter(t=>t.done).length,goal:3,f:String,u:'targets hit'};
+  const wins=gdData?.wins||[],lvl=1+Math.floor(wins.length/4);return{ws,mem,T,all,wins,lvl,into:wins.length%4}}
+function gdClaim(st){if(!gdData||!S.ready)return;const g=gdState(st),have=new Set(S.profile.guildWins||[]),T0=today(),add=[];
+  for(const t of [...g.T,g.all])if(t.done&&!g.wins.some(w=>w.week===g.ws&&w.target===t.k)){GD.win(g.ws,t.k).then(()=>{gdAt=0}).catch(e=>console.warn(e));g.wins.push({week:g.ws,target:t.k})}
+  const me=(gdData.members||[]).find(m=>m.user_id===FR.uid()),joined=me?.joined_at?weekStart(String(me.joined_at).slice(0,10)):g.ws;
+  for(const w of g.wins){const key=w.week+'|'+w.target;if(have.has(key)||add.includes(key)||w.week<joined||addDays(w.week,14)<T0)continue;add.push(key)}
+  if(!add.length)return;S.profile.guildWins=[...(S.profile.guildWins||[]),...add];setTimeout(()=>{saveProfile();const r=add.map(k=>GD_REW[k.split('|')[1]]),xp=r.reduce((a,x)=>a+x.xp,0),gold=r.reduce((a,x)=>a+x.gold,0);
+    celebrate(add.some(k=>k.endsWith('|all'))?'Guild chest!':'Guild target hit!',`${esc(gdData.name)}: ${r.map(x=>x.n.toLowerCase()).join(', ')} done for the week. +${xp} XP and ${gold} gold.`,null,'quest')},0)}
+function gdCrest(c,col,size){return`<span class="gdcrest" style="--gc:${esc(col||'#ffd23a')};${size?`width:${size}px;height:${size}px`:''}">${bicon(GD_CRESTS.includes(c)?c:'shield')}</span>`}
+let gdForm={name:'',crest:'shield',color:'#ffd23a'},gdEditing=false,gdPick=null;
+function gdFormHtml(btn){return`<label>Guild name<input id="gdName" maxlength="28" value="${esc(gdForm.name)}" placeholder="e.g. Iron Wolves"></label>
+  <label style="margin-top:8px">Crest</label><div class="gdopts" data-g="crest">${GD_CRESTS.map(c=>`<button type="button" data-v="${c}" aria-pressed="${c===gdForm.crest}">${bicon(c)}</button>`).join('')}</div>
+  <label>Colour</label><div class="gdopts" data-g="color">${GD_COLS.map(c=>`<button type="button" class="gdsw" data-v="${c}" aria-pressed="${c===gdForm.color}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div>
+  <button type="button" class="primary" id="gdSave">${btn}</button>`}
+function renderGuild(st){const on=FR.on();
+  if(!on){$('gdOff').hidden=false;$('gdOn').hidden=true;$('gdOff').innerHTML=`<h3>Guilds</h3><p>${esc(typeof FR.why==='function'?FR.why():FR.why)}</p>`;return}
+  gdLoad(false);if(FR.on()&&!frList)frLoad(false);
+  if(gdData===undefined){$('gdOff').hidden=false;$('gdOn').hidden=true;$('gdOff').innerHTML='<p class="muted">Loading your guild…</p>';return}
+  if(!gdData){$('gdOn').hidden=true;$('gdOff').hidden=false;
+    $('gdOff').innerHTML=`<h3>Start a guild</h3><p class="small">Team up with your friends. Every week your guild gets shared targets for workouts, steps and quests. Hit them together and everyone gets XP and gold, plus a guild chest if you hit all three. Duel each other right from the guild.</p>${gdErrMsg?`<p class="small" style="color:#ff8a80">${esc(gdErrMsg)}</p>`:''}${gdFormHtml('Create guild')}<p class="small muted" style="margin:10px 0 0">If a friend adds you to their guild, it shows up here.</p>`;hydrate3D($('gdOff'));return}
+  $('gdOff').hidden=true;$('gdOn').hidden=false;const g=gdState(st),uid=FR.uid(),lead=gdData.owner===uid,col=gdData.color||'#ffd23a';$('gdOn').style.setProperty('--gc',col);
+  const left=Math.round((parseYmd(addDays(g.ws,7))-parseYmd(today()))/864e5);
+  $('gdHead').innerHTML=gdEditing?`<div style="grid-column:1/-1">${gdFormHtml('Save changes')} <button type="button" id="gdCancel">Cancel</button></div>`:
+    `${gdCrest(gdData.crest,col)}<div><h2>${esc(gdData.name)}</h2><p class="small muted" style="margin:4px 0 8px">Guild level ${g.lvl} · ${g.mem.length} member${g.mem.length===1?'':'s'} · ${g.wins.length} target${g.wins.length===1?'':'s'} hit all time</p><div class="bar"><i style="width:${g.into/4*100}%"></i></div><p class="small muted" style="margin:4px 0 0">${4-g.into} more target${4-g.into===1?'':'s'} to guild level ${g.lvl+1}</p></div>${lead?'<button type="button" id="gdEdit">Edit</button>':'<span></span>'}`;
+  const won=k=>g.wins.some(w=>w.week===g.ws&&w.target===k);
+  $('gdTargets').innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">This week's targets</h3><span class="small muted">${left<=1?'Last day!':left+' days left'}</span></div>
+    <p class="small" style="margin:6px 0 0">Targets grow with your guild. Everyone's progress counts, and every member gets the reward.</p>
+    ${g.T.map(t=>`<div class="gdt ${t.done?'done':''}"><div class="top"><b>${GD_REW[t.k].n}</b><span>${t.f(t.v)} / ${t.f(t.goal)}</span></div><div class="bar"><i style="width:${Math.min(100,t.v/t.goal*100)}%"></i></div><span class="small muted">${t.u} · +${GD_REW[t.k].xp} XP, ${GD_REW[t.k].gold} gold${won(t.k)?' · claimed':''}</span></div>`).join('')}
+    <div class="gdt gdchest ${g.all.done?'done':''}"><div class="top"><b>Guild chest</b><span>${g.all.v} / 3</span></div><div class="bar"><i style="width:${g.all.v/3*100}%"></i></div><span class="small muted">Hit all three · +${GD_REW.all.xp} XP, ${GD_REW.all.gold} gold${won('all')?' · claimed':''}</span></div>`;
+  const others=g.mem.filter(m=>!m.me),all=[...g.mem.map(m=>({id:m.id,me:m.me,card:m.card})),...(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id)).map(f=>({id:f.user_id,card:f.card||{}}))];
+  duelSync(st,all);renderDuels(st,all,$('gdDuels'));
+  const busy=new Set((S.profile.duels||[]).filter(d=>d.status==='pending'||d.status==='active').map(d=>d.opp)),free=others.filter(m=>!busy.has(m.id));
+  $('gdDuels').insertAdjacentHTML('beforeend',others.length?`<div class="gdqd">${free.length?`<button type="button" class="primary" data-qall="steps">Steps duel with everyone free (${free.length})</button><button type="button" data-qall="sessions">Workout duel with everyone free</button>`:'<span class="small muted">You have a duel going with every member.</span>'}</div>`:'<p class="small muted">Add members to start duelling.</p>');
+  const rows=g.mem.slice().sort((a,b)=>frWeek(b.card,g.ws).xp-frWeek(a.card,g.ws).xp);$('gdCount').textContent=`· ranked by XP this week`;
+  $('gdMembers').innerHTML=rows.map((m,i)=>{const w=frWeek(m.card,g.ws);return`<div class="card gdmem r${i+1} ${m.me?'me':''}" data-f="${esc(m.id)}"><span class="rk">${i+1}</span>${heroImg(m.card)}<span><b>${esc(m.me?(m.card.name||'You')+' (you)':m.card.name||'Member')}</b>${m.role==='leader'?'<span class="role">LEADER</span>':''}<br><small class="muted">Lv ${m.card.level||1} · ${(w.xp||0).toLocaleString()} XP · ${(w.gym||0)+(w.ten||0)} sessions · ${fmtK(w.steps||0)} steps · ${w.q||0}/4 quests</small></span>
+    <span class="acts">${m.me?'':`<button type="button" class="${busy.has(m.id)?'':'primary'}" data-gduel="${esc(m.id)}" ${busy.has(m.id)?'disabled title="You already have a duel with them"':''}>Duel</button><button type="button" data-gview="${esc(m.id)}">View</button>${lead?`<button type="button" data-gkick="${esc(m.id)}">Remove</button>`:''}`}</span>${gdPick===m.id?'<div class="gdpick dpickw"></div>':''}</div>`}).join('');
+  if(gdPick){const h=$('gdMembers').querySelector('.gdpick'),m=g.mem.find(x=>x.id===gdPick);if(h&&m)duelPicker(h,m.id,m.card.name,()=>{gdPick=null;render()})}
+  const can=(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id));
+  $('gdAdd').innerHTML=`<h3 style="margin:0 0 8px">Add friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts"><button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Add</button></span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in the Friends tab, then add them here.</p>'}`;
+  $('gdLeave').textContent=gdLeaveSure?'Tap again to leave':'Leave guild';
+  gdClaim(st)}
+let gdLeaveSure=false;
+document.querySelector('[data-tab=guild]').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!S.ready)return;const msg=t=>{$('gdMsg').textContent=t};
+  const og=b.closest('.gdopts');if(og){gdForm[og.dataset.g]=b.dataset.v;const n=$('gdName');if(n)gdForm.name=n.value;render();return}
+  if(b.id==='gdSave'){const n=($('gdName')?.value||'').trim();if(n.length<2){toast('Give your guild a name');return}gdForm.name=n;b.disabled=true;
+    try{if(gdEditing){await GD.edit(n,gdForm.crest,gdForm.color);gdEditing=false;toast('Guild updated')}else{await GD.create(n,gdForm.crest,gdForm.color);jingle('quest');toast(`${n} is founded!`)}await gdLoad(true)}catch(err){toast(err.message||String(err));b.disabled=false;gdErrMsg=err.message||'';render()}return}
+  if(b.id==='gdEdit'){gdForm={name:gdData.name,crest:gdData.crest,color:gdData.color};gdEditing=true;render();return}
+  if(b.id==='gdCancel'){gdEditing=false;render();return}
+  if(b.dataset.gduel){gdPick=gdPick===b.dataset.gduel?null:b.dataset.gduel;render();return}
+  if(b.dataset.gview){openFriend(b.dataset.gview);return}
+  if(b.dataset.gkick){if(b.dataset.sure){try{await GD.kick(b.dataset.gkick);toast('Removed from the guild');await gdLoad(true)}catch(err){msg(err.message)}}else{b.dataset.sure=1;b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},3000)}return}
+  if(b.dataset.gadd){b.disabled=true;try{await GD.add(b.dataset.gadd);jingle('quest');toast('Added to the guild!');await gdLoad(true)}catch(err){msg(err.message);b.disabled=false}return}
+  if(b.dataset.qall){const st=compute(),g=gdState(st),busy=new Set((S.profile.duels||[]).filter(d=>d.status==='pending'||d.status==='active').map(d=>d.opp)),free=g.mem.filter(m=>!m.me&&!busy.has(m.id));if(!free.length)return;
+    S.profile.duels=[...(S.profile.duels||[]),...free.map(m=>({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),opp:m.id,metric:b.dataset.qall,stake:0,role:'out',status:'pending',at:Date.now()}))];saveProfile();jingle('quest');toast(`Challenge sent to ${free.length} member${free.length===1?'':'s'}!`);return}
+  if(b.id==='gdLeave'){if(!gdLeaveSure){gdLeaveSure=true;render();setTimeout(()=>{gdLeaveSure=false;if(tab==='guild')render()},3000);return}gdLeaveSure=false;try{await GD.leave();toast('You left the guild');gdData=null;await gdLoad(true)}catch(err){msg(err.message)}}});
+document.querySelector('[data-tab=guild]').addEventListener('input',e=>{if(e.target.id==='gdName')gdForm.name=e.target.value});
 /* ---------- 3D status ---------- */
 function gpuInfo(){try{const c=document.createElement('canvas'),gl=c.getContext('webgl2')||c.getContext('webgl');if(!gl)return'WebGL is not available in this browser';const e=gl.getExtension('WEBGL_debug_renderer_info');const r=e?String(gl.getParameter(e.UNMASKED_RENDERER_WEBGL)):'unknown graphics';gl.getExtension('WEBGL_lose_context')?.loseContext();return r}catch(err){return'error: '+err.message}}
 function paint3D(){const el=$('g3dMsg');if(!el)return;const f=localStorage.getItem('h3d'),g=gpuInfo(),on=!!window.Hero3D?.ok&&!H3fail,sw=/swiftshader|llvmpipe|software|basic render/i.test(g);
