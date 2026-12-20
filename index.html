@@ -607,6 +607,67 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .howto summary{cursor:pointer;font-family:var(--fpx);font-size:16px}.howto ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}.howto{margin-top:18px}
 .wlc .dots{display:flex;gap:6px;justify-content:center}.wlc .dots i{width:8px;height:8px;background:#ffffff30}.wlc .dots i.on{background:#ffd23a}
 .bkrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff14}
+
+/* ---------- v67 navigation: 5 sections, sub-tabs, slim header, phone bottom bar ---------- */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header.top .wrap{flex-wrap:nowrap;gap:10px;min-height:56px}
+header.top .chips{order:0;width:auto;margin-left:auto;flex-wrap:nowrap;gap:6px}
+header.top .chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;font-size:14px;white-space:nowrap}
+header.top .chip .ci{display:inline-flex;width:18px;height:18px}header.top .chip .ci .tabic,header.top .chip .ci img,header.top .chip .ci svg{width:18px!important;height:18px!important;margin:0!important}
+header.top .chip.lvring{--p:0;width:40px;height:40px;padding:0;justify-content:center;border:0;border-radius:50%!important;background:conic-gradient(#7fe07f calc(var(--p)*1%),rgba(255,255,255,.14) 0);box-shadow:0 0 0 2px #000 inset}
+header.top .chip.lvring b{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#1b1d3a;font:400 14px Silkscreen,monospace;color:#ffd23a;box-shadow:0 0 0 2px #000}
+header.top .syncdot{order:1;flex:none;width:26px;height:26px;min-height:0;padding:0;border:0;background:transparent;box-shadow:none;display:grid;place-items:center;cursor:pointer}
+header.top .syncdot::before{content:'';width:10px;height:10px;border-radius:50%;background:#8a90b0;box-shadow:0 0 0 2px #0006}
+header.top .syncdot[data-st=synced]::before{background:#5fe07a;box-shadow:0 0 8px #5fe07a99}
+header.top .syncdot[data-st=busy]::before{background:#ffd23a;animation:tbp 1s ease-in-out infinite}
+header.top .syncdot[data-st=offline]::before{background:#ff8a3d;box-shadow:0 0 8px #ff8a3d99}
+header.top .themebtn{order:3;margin-left:0}header.top .instbtn{order:2}
+.subtabs{display:flex;gap:6px;margin:0 0 16px;padding:5px;background:rgba(10,12,30,.55);border:2px solid var(--line);width:fit-content;max-width:100%;overflow-x:auto}
+.subtabs[hidden]{display:none}
+.subtabs button{flex:none;min-height:38px;padding:6px 14px;background:transparent;border:2px solid transparent;box-shadow:none;color:var(--muted);font-weight:700}
+.subtabs button[aria-selected=true]{background:var(--panel);color:var(--ink);border-color:var(--edge);box-shadow:inset 0 -3px 0 var(--gold)}
+.subtabs button[hidden]{display:none}
+nav.tabs button{position:relative}
+.gbadge{position:absolute;top:2px;right:6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff5a4e;color:#fff;font:800 10.5px/17px var(--ftx);text-align:center;animation:tbp 1.6s ease-in-out infinite}
+@media (max-width:760px){
+  nav.tabs{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:30;border-bottom:0;border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,#141630 94%,transparent)}
+  nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:4px 4px;overflow:visible}
+  nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 0;font-size:11.5px;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--muted)}
+  nav.tabs button .tabic{width:24px!important;height:24px!important;margin:0!important}
+  nav.tabs button[aria-selected=true]{color:var(--gold)}
+  nav.tabs button[aria-selected=true]::before{content:'';position:absolute;top:-6px;left:28%;right:28%;height:3px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  #tabInd{display:none}
+  .gbadge{top:2px;right:calc(50% - 22px)}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .subtabs{position:sticky;top:0;z-index:6;width:auto;margin:0 -4px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .subtabs button{flex:1}
+}
+@media (max-width:520px){header.top .logo{display:none}header.top .chips{margin-left:0}header.top .chip{font-size:13px;padding:3px 7px}header.top .wrap{gap:6px}header.top .syncdot{margin-left:auto}}
+
+/* ---------- v67 Home ---------- */
+body[data-grp]:not([data-grp=home]) section.hero{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+.hero .s3d{aspect-ratio:21/9;max-height:min(62vh,560px)}
+.homebar{display:flex;align-items:center;gap:14px;margin:0;padding:14px;background:linear-gradient(180deg,rgba(36,48,90,.85),rgba(27,29,51,.9));border:2px solid var(--line)}
+.hrings{display:flex;gap:12px;flex:1;min-width:0;align-items:center}
+.hring{display:grid;justify-items:center;gap:3px;min-width:0;flex:1;text-align:center}
+.hring .rg{--p:0;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.1) 0);box-shadow:0 0 0 2px #0007 inset}
+.hring.done .rg{background:conic-gradient(#5fe07a 100%,transparent 0);box-shadow:0 0 14px #5fe07a66}
+.hring .ri{width:48px;height:48px;border-radius:50%;background:#1b1d3a;display:grid;place-items:center}.hring .ri .tabic{width:26px!important;height:26px!important;margin:0!important}
+.hring b{font-size:13px;line-height:1.1;white-space:nowrap}.hring.done b{color:#5fe07a}.hring small{font-size:11px;color:var(--muted);line-height:1.1}
+.hleft{display:grid;justify-items:center;text-align:center;padding:0 6px;min-width:70px}.hleft b{font-family:var(--fpx);font-size:18px;color:var(--gold)}.hleft small{font-size:11px;color:var(--muted)}
+.hlog{flex:none;min-height:56px;padding:10px 26px;font-size:18px}
+.card.flash{animation:cflash 1.2s ease-out}@keyframes cflash{0%{box-shadow:0 0 0 3px var(--gold),0 0 30px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:760px){
+  section.hero .wrap{padding:0;gap:0}
+  .hero .s3d{aspect-ratio:auto;height:min(58vh,92vw);max-height:none;border:0!important;border-radius:0!important;box-shadow:none!important;border-bottom:2px solid var(--line)!important}
+  .hero .card.stats{margin:12px 12px 0}
+  .homebar{flex-direction:column;align-items:stretch;padding:12px;margin:12px 12px 0}
+  .hrings{gap:4px}.hring .rg{width:54px;height:54px}.hring .ri{width:42px;height:42px}.hring b{font-size:12px}
+  .hleft{min-width:0;padding:0 2px}.hleft b{font-size:14px}
+  .hlog{width:100%}
+}
 </style>
 </head>
 <body>
@@ -614,19 +675,22 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 <header class="top"><div class="wrap">
   <span class="logo">Level Up</span>
   <span class="chips">
-    <span class="chip" id="chipLvl">Lv 1</span>
-    <span class="chip" id="chipGold">0 gold</span>
-    <span class="chip" id="chipStreak">0 day streak</span>
-    <span class="chip" id="chipSync">…</span><span class="chip shieldchip" id="chipShield">0 shields</span>
+    <span class="chip lvring" id="chipRing" title="Your level"><b id="chipLvl">1</b></span>
+    <span class="chip" title="Gold"><i class="ci" data-ic="coins"></i><span id="chipGold">0</span></span>
+    <span class="chip" id="chipStreakW" title="Day streak"><i class="ci" data-ic="flame"></i><span id="chipStreak">0</span></span>
+    <span class="chip shieldchip" id="chipShieldW" title="Streak shields"><i class="ci" data-ic="shield"></i><span id="chipShield">0</span></span>
   </span>
+  <button type="button" class="syncdot" id="syncDot" data-st="busy" title="Sync status" aria-label="Sync status"><span class="sr" id="chipSync">…</span></button>
   <button class="instbtn" id="instBtn" type="button" hidden>Install app</button>
   <button class="themebtn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Light / dark mode"></button>
 </div></header>
 <div class="banner" id="banner" hidden></div>
 
+<nav class="tabs"><div class="wrap" role="tablist" id="tabs"></div></nav>
 <section class="hero"><div class="wrap">
   <svg class="scene" id="scene" viewBox="0 0 320 200" role="img" aria-label="Your hero"></svg>
   <div class="scene s3d" id="scene3d" role="img" aria-label="Your hero in 3D" hidden><div class="s3tag" id="s3name"></div><div class="s3streak" id="s3streak"></div><div class="s3hint">Drag to look around · tap your pet or a friend</div><button type="button" class="s3btn s3map" id="s3map" aria-label="Open world map">Map</button><button type="button" class="s3btn s3lobby" id="s3lobby" aria-label="Choose friends in your lobby" hidden>Lobby</button><button type="button" class="s3btn s3share" id="s3share" aria-label="Share a picture of your hero">Share</button><div class="petsay" id="petSay" aria-live="polite"></div><button type="button" class="s3btn s3home" id="s3home" hidden>Back to camp</button></div>
+<div class="homebar" id="homeBar"><div class="hrings" id="hRings"></div><button type="button" class="primary hlog" id="hLog">Log today</button></div>
   <div class="card stats">
     <div class="lvl"><span class="n" id="lvlNum">1</span><div><h1 id="title">Novice</h1><div class="muted small" id="xpText">0 / 100 XP to next level</div></div></div>
     <div class="bar" style="margin-top:10px"><i id="xpBar" style="width:0"></i></div>
@@ -635,9 +699,9 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
   </div>
 </div></section>
 
-<nav class="tabs"><div class="wrap" role="tablist" id="tabs"></div></nav>
 
 <main class="wrap">
+<div class="subtabs" id="subtabs" role="tablist" hidden></div>
   <!-- TODAY -->
   <section data-tab="today">
     <div id="weekReview"></div>
@@ -764,7 +828,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="card"><h3>3. Hevy workouts (automatic)</h3>
-        <p class="small">Your Hevy workouts come in each time you open Level Up. <b>Import full history</b> adds every past workout to the Gym tab and its graphs. Workouts from before you started Level Up don't earn XP or gold. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is saved privately in your account, so you only add it once for all your devices.</p>
+        <p class="small">Your Hevy workouts come in each time you open Level Up. <b>Import full history</b> adds every past workout to Train > Gym and its graphs. Workouts from before you started Level Up don't earn XP or gold. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is saved privately in your account, so you only add it once for all your devices.</p>
         <label>Hevy API key<input id="hevyKey" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
         <div class="row" style="margin-top:10px"><button id="hevySave" class="primary" type="button">Save and import</button><button id="hevyNow" type="button">Import now</button><button id="hevyAll" type="button">Import full history</button><button id="hevyForget" type="button" hidden>Remove key</button></div>
         <p class="small muted" id="hevyMsg"></p>
@@ -859,7 +923,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       </ul>
     </div>
     <div class="card" style="margin-top:16px;max-width:640px" hidden><h3>Backup</h3>
-      <p class="small muted">Copy a backup of everything, or paste one in. To move your progress from the Claude version, press Copy backup in its Goals tab, then paste it here.</p>
+      <p class="small muted">Copy a backup of everything, or paste one in. To move your progress from the Claude version, press Copy backup in its More > Goals, then paste it here.</p>
       <div class="row"><button id="copyBackup">Copy backup</button><span class="small muted" id="backupMsg"></span></div>
       <textarea id="importBox" placeholder="Paste a backup here" style="margin-top:10px"></textarea>
       <div class="row" style="margin-top:10px"><button id="importBtn">Import backup</button><span class="small muted" id="importMsg"></span></div>
@@ -877,7 +941,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 66</p>
+      <p class="small muted" style="margin-top:16px">App version 67</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6040,7 +6104,7 @@ function renderLiftCharts(sess){
   $('liftCharts').innerHTML=KEY_LIFTS.map(d=>{const allPts=liftSeries(d.test,sess),pts=allPts.filter(p=>p.k>=from);
     if(allPts.length&&!pts.length)return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">No sets ${rl}. Last done ${parseYmd(allPts[allPts.length-1].k).toLocaleDateString(undefined,{day:'numeric',month:'short'})} at ${allPts[allPts.length-1].kg}kg.</p></div>`;
     if(!pts.length){const names=[...new Set(sess.flatMap(ss=>(ss.ex||[]).map(ex=>ex.n)))];
-      return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">${names.length?'No matching exercise in your workouts yet.':sess.length?'Your workouts were imported before set details were saved. Tap Import full history on the Health sync tab to fill them in.':'No workouts yet. Add your Hevy key on the Health sync tab.'}</p></div>`}
+      return`<div class="card lc"><b>${esc(d.name)}</b><p class="small muted">${names.length?'No matching exercise in your workouts yet.':sess.length?'Your workouts were imported before set details were saved. Tap Import full history in More > Health sync to fill them in.':'No workouts yet. Add your Hevy key in More > Health sync.'}</p></div>`}
     const a=pts[0],z=pts[pts.length-1],best=pts.reduce((m,p)=>p.kg>m.kg?p:m,a),diff=Math.round((z.kg-a.kg)*10)/10;
     return`<div class="card lc"><div class="row" style="justify-content:space-between;align-items:baseline"><b>${esc(d.name)}</b><span class="small muted">${pts.length} workout${pts.length>1?'s':''}</span></div>
       <div class="lchead"><span class="px">${z.kg}kg</span><span class="small">latest · best ${best.kg}kg × ${best.r}${pts.length>1?` · <b>${diff>0?'+':''}${diff}kg</b> since ${parseYmd(a.k).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`:''}</span></div>
@@ -6087,16 +6151,31 @@ $('gymMore').addEventListener('click',()=>{gymShow+=10;renderGym(compute())});
 /* ---------- UI: tabs ---------- */
 const TAB_IC={today:'today',gym:'gym',armoury:'armoury',rewards:'trophy',friends:'pals',guild:'shield',history:'history',health:'health',settings:'settings',feel:'feel'};
 const BADGE_IC={get t25(){return SP().ic},first:'boot',s7:'flame',s30:'flame',p1:'star',wk1:'flag',wk4:'flag',l5:'crown',l10:'crown',l25:'crown',g25:'gym',m1:'boot',e30:'fuel',r30:'rest',shield:'shield',boss:'skull',pr1:'medal',pr10:'medal',buy:'coins'};
-const TABS=[['today','Today'],['gym','Gym'],['armoury','Armoury'],['rewards','Achievements'],['friends','Friends'],['guild','Guild'],['history','History'],['health','Health sync'],['settings','Goals'],['feel','Feeling']];
+const TABS=[['today','Today'],['gym','Gym'],['history','History'],['armoury','Armoury'],['rewards','Achievements'],['friends','Friends'],['guild','Guild'],['settings','Goals'],['health','Health sync'],['feel','Feeling']];
+const GROUPS=[['home','Home','today',['today']],['train','Train','gym',['gym','history']],['hero','Hero','armoury',['armoury','rewards']],['social','Social','pals',['friends','guild']],['more','More','settings',['settings','health','feel']]],grpOf=k=>GROUPS.find(g=>g[3].includes(k))||GROUPS[0],lastSub={};
 let tab='today';
-$('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${k===tab}">${bicon(TAB_IC[k],'tabic')}${n}</button>`).join('');
+$('tabs').innerHTML=GROUPS.map(([g,n,ic])=>`<button role="tab" data-g="${g}" aria-selected="${g==='home'}">${bicon(ic,'tabic')}<span class="tl">${n}</span></button>`).join('');
+$('subtabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-k="${k}" aria-selected="${k===tab}" ${grpOf(k)[0]==='home'?'hidden':''}>${n}</button>`).join('');
+document.querySelectorAll('.ci[data-ic]').forEach(e=>e.innerHTML=bicon(e.dataset.ic,'tabic'));
+
+function renderHome(st){const el=$('hRings');if(!el)return;const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),left=Math.max(0,Math.round((parseYmd(addDays(ws,6))-parseYmd(today()))/864e5));
+  const IC={steps:'boot',gym:'gym',ten:SP().ic,eat:'fuel'},NM={steps:'Steps',gym:'Gym',ten:'Sport',eat:'Eat well'};
+  const key=JSON.stringify([ws,WQ.map(q=>[q.val(a),q.goal(g)]),left]);if(el._k===key)return;el._k=key;
+  el.innerHTML=WQ.map(q=>{const v=q.val(a)||0,G=q.goal(g)||1,p=Math.min(1,v/G),done=v>=G,f=q.fmt||String;
+    return`<div class="hring${done?' done':''}" style="--p:${Math.round(p*100)}" title="${esc(q.name)}: ${f(v)} of ${f(G)}"><span class="rg"><span class="ri">${bicon(IC[q.id]||'star','tabic')}</span></span><b>${done?'Done':f(v)+'/'+f(G)}</b><small>${NM[q.id]||q.name}</small></div>`}).join('')+`<div class="hleft"><b>${left?left+(left===1?' day':' days'):'Last day'}</b><small>left this week</small></div>`;
+  const d=S.days[today()],logged=!!(d&&(d.gym?.done||d.tennis?.done||d.diet?.meals||steps(d)||d.sleep?.h));const b=$('hLog');b.textContent=logged?'Edit today':'Log today';b.classList.toggle('primary',!logged)}
+$('hLog').addEventListener('click',()=>{if(curDate!==today()&&!dirty)loadDate(today());const c=$('logForm').closest('.card')||$('logForm');const hd=$('logDate').closest('.row')?.parentElement||c,y=Math.min(hd.getBoundingClientRect().top,c.getBoundingClientRect().top)+scrollY-(innerWidth<=760?12:70);scrollTo({top:Math.max(0,y),behavior:'smooth'});setTimeout(()=>{c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1200)},450)});
+function paintGroupBadges(){for(const [g,,,ks] of GROUPS){const b=document.querySelector(`#tabs [data-g="${g}"]`);if(!b)continue;let n=0;for(const k of ks){const t=document.querySelector(`#subtabs [data-k="${k}"] .tbadge`);if(t)n+=parseInt(t.textContent)||1}let el=b.querySelector('.gbadge');if(!n){el&&el.remove();continue}if(!el){el=document.createElement('span');el.className='gbadge';b.append(el)}el.textContent=n}}
+new MutationObserver(paintGroupBadges).observe($('subtabs'),{subtree:true,childList:true,characterData:true});
 $('tabs').insertAdjacentHTML('beforeend','<i id="tabInd" aria-hidden="true"></i>');
 function moveInd(smooth){const b=document.querySelector('#tabs button[aria-selected=true]'),ind=$('tabInd');if(!b||!ind)return;if(!smooth)ind.style.transition='none';ind.style.left=(b.offsetLeft+10)+'px';ind.style.width=Math.max(0,b.offsetWidth-20)+'px';if(!smooth){void ind.offsetWidth;ind.style.transition=''}}
 addEventListener('resize',()=>moveInd(false));if(document.fonts)document.fonts.ready.then(()=>moveInd(false));setTimeout(()=>moveInd(false),0);
 let tabFresh=true;
-function showTab(k){const ix=t=>TABS.findIndex(x=>x[0]===t),dir=ix(k)>=ix(tab)?1:-1,chg=k!==tab;tab=k;document.querySelectorAll('[data-tab]').forEach(s=>{s.hidden=s.dataset.tab!==k;if(!s.hidden&&chg){s.classList.remove('tabin');s.style.setProperty('--dx',(dir*18)+'px');void s.offsetWidth;s.classList.add('tabin')}});document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));moveInd(true);const sb=document.querySelector('#tabs button[aria-selected=true]');if(sb&&chg){const w=$('tabs'),l=sb.offsetLeft-(w.clientWidth-sb.offsetWidth)/2;w.scrollTo({left:l,behavior:'smooth'})}if(chg)tabFresh=true;render();snap()}
+function showTab(k){const ix=t=>TABS.findIndex(x=>x[0]===t),dir=ix(k)>=ix(tab)?1:-1,chg=k!==tab;tab=k;document.querySelectorAll('[data-tab]').forEach(s=>{s.hidden=s.dataset.tab!==k;if(!s.hidden&&chg){s.classList.remove('tabin');s.style.setProperty('--dx',(dir*18)+'px');void s.offsetWidth;s.classList.add('tabin')}});const G=grpOf(k);lastSub[G[0]]=k;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g===G[0]));document.querySelectorAll('#subtabs button').forEach(b=>{b.hidden=!G[3].includes(b.dataset.k);b.setAttribute('aria-selected',b.dataset.k===k)});$('subtabs').hidden=G[3].length<2;document.body.dataset.grp=G[0];moveInd(true);if(chg&&window.scrollY>200){const top=(G[0]==='home'?0:$('subtabs').getBoundingClientRect().top+scrollY-70);scrollTo({top:Math.max(0,top),behavior:'instant'})}if(chg)tabFresh=true;render();snap()}
 document.addEventListener('animationend',e=>{if(e.target.classList&&e.target.classList.contains('tabin')&&e.animationName==='tabin')e.target.classList.remove('tabin')});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.k)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const G=GROUPS.find(g=>g[0]===b.dataset.g);if(G)showTab(lastSub[G[0]]||G[3][0])});
+$('subtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.k)});
+$('syncDot').addEventListener('click',()=>toast($('chipSync').textContent+'. Account and sync is in More, Goals.'));
 
 /* ---------- UI: log form ---------- */
 let curDate=today(),meals=0,prep=null,dirty=false;
@@ -6213,8 +6292,8 @@ function render(){
   const L=st.level,lo=lvlNeed(L),hi=lvlNeed(L+1);
   $('lvlNum').textContent=L;$('title').textContent=titleOf(L);
   countUp($('xpText'),st.xp-lo,v=>`${v.toLocaleString()} / ${(hi-lo).toLocaleString()} XP to level ${L+1}`,L);
-  $('xpBar').style.width=((st.xp-lo)/(hi-lo)*100)+'%';
-  $('chipLvl').textContent='Lv '+L;countUp($('chipGold'),st.gold,v=>v.toLocaleString()+' gold');$('chipStreak').textContent=st.streak+' day streak'+(st.weekStreak?' · '+st.weekStreak+' wk':'');$('chipShield').textContent=st.shields+' shield'+(st.shields===1?'':'s');$('chipShield').title='Streak shields save your streak on a missed day. Earn one for each week you finish every quest (max 3).';
+  $('xpBar').style.width=((st.xp-lo)/(hi-lo)*100)+'%';try{renderHome(st)}catch(e){console.warn('home',e)}$('chipRing').style.setProperty('--p',Math.round((st.xp-lo)/(hi-lo)*100));$('chipRing').title=`Level ${L}: ${(st.xp-lo).toLocaleString()} / ${(hi-lo).toLocaleString()} XP to level ${L+1}`;
+  $('chipLvl').textContent=L;countUp($('chipGold'),st.gold,v=>v.toLocaleString());$('chipStreak').textContent=st.streak;$('chipStreakW').title=st.streak+' day streak'+(st.weekStreak?', '+st.weekStreak+' week quest streak':'');$('chipShield').textContent=st.shields;$('chipShieldW').title='Streak shields save your streak on a missed day. Earn one for each week you finish every quest (max 3).';
   $('pillars').innerHTML=PILLARS.map(p=>{const x=st.px[p.k],l=levelOf(x,pNeed),a=pNeed(l),b=pNeed(l+1);return`<div class="pill"><span class="px" style="color:${p.c}">${bicon({str:'gym',ten:SP().ic,fuel:'fuel',rest:'rest'}[p.k]||'star','pic')}${p.name}</span><div class="bar"><i style="width:${(x-a)/(b-a)*100}%;background:${p.c}"></i></div><small>Lv ${l}</small></div>`}).join('');
   drawScene(st);renderPetLine(st);
   if(tab==='armoury')renderArmoury(st);
@@ -6240,7 +6319,7 @@ function animBars(el,fromZero){if(!el)return;const bars=[...el.querySelectorAll(
 
 /* ---------- friends ---------- */
 // FR is the backend. The Claude version has none; the web app (Supabase) fills it in.
-var FR={on:()=>!!(S.sb&&S.user),uid:()=>S.user&&S.user.id,why:()=>S.sb?'Sign in to add friends: Goals tab, Account and sync, Sign in.':'Sync is not set up on this copy, so friends are off.',
+var FR={on:()=>!!(S.sb&&S.user),uid:()=>S.user&&S.user.id,why:()=>S.sb?'Sign in to add friends: More > Goals, Account and sync, Sign in.':'Sync is not set up on this copy, so friends are off.',
  async code(){const u=S.user.id;const{data,error}=await S.sb.from('levelup_public').select('code').eq('user_id',u).maybeSingle();if(error)throw frErr(error);if(data)return data.code;
   for(let i=0;i<6;i++){const c=frGen(),r=await S.sb.from('levelup_public').insert({user_id:u,code:c,card:{}});if(!r.error)return c;if(!/duplicate|unique/i.test(r.error.message))throw frErr(r.error)}throw new Error('Could not make a friend code, try again')},
  async publish(card){if(!frCodeV)frCodeV=await this.code();const{error}=await S.sb.from('levelup_public').update({card,updated_at:new Date().toISOString()}).eq('user_id',S.user.id);if(error)throw frErr(error)},
@@ -6390,9 +6469,9 @@ function duelAlerts(st){if(!FR.on()||!frList)return{n:0,inc:[],last:[]};const ui
   for(const r of [...frList,...gdOthers().filter(g=>!frList.some(f=>f.user_id===g.user_id))])for(const e of r.card?.duels||[])if(e.opp===uid&&e.status==='pending'&&e.role!=='in'&&!mine.some(x=>x.id===e.id))inc.push({id:e.id,name:r.card.name||'A friend',metric:e.metric});
   for(const d of mine)if(d.status==='active'&&d.start&&duelEnd(d)===T)last.push(d);
   return{n:inc.length+last.length,inc,last}}
-function paintGuildBadge(){const b=document.querySelector('#tabs [data-k="guild"]');if(!b)return;const n=gdData?0:gdInv.length;let el=b.querySelector('.tbadge');if(!n){el&&el.remove();return}if(!el){el=document.createElement('span');el.className='tbadge';b.append(el)}el.textContent=n;el.title='Guild invites';
-  let seen=[];try{seen=JSON.parse(lsGet('lu-ginv-seen')||'[]')}catch(e){}const fr=gdInv.filter(v=>!seen.includes(v.guild_id));if(fr.length){toast(`${fr[0].from} invited you to join ${fr[0].name}. Open the Guild tab to see it.`);lsSet('lu-ginv-seen',JSON.stringify([...seen,...fr.map(v=>v.guild_id)].slice(-40)))}}
-function paintDuelBadge(st){paintGuildBadge();const b=document.querySelector('#tabs [data-k="friends"]');if(!b)return;const a=duelAlerts(st);let el=b.querySelector('.tbadge');
+function paintGuildBadge(){const b=document.querySelector('#subtabs [data-k="guild"]');if(!b)return;const n=gdData?0:gdInv.length;let el=b.querySelector('.tbadge');if(!n){el&&el.remove();return}if(!el){el=document.createElement('span');el.className='tbadge';b.append(el)}el.textContent=n;el.title='Guild invites';
+  let seen=[];try{seen=JSON.parse(lsGet('lu-ginv-seen')||'[]')}catch(e){}const fr=gdInv.filter(v=>!seen.includes(v.guild_id));if(fr.length){toast(`${fr[0].from} invited you to join ${fr[0].name}. Open Social > Guild to see it.`);lsSet('lu-ginv-seen',JSON.stringify([...seen,...fr.map(v=>v.guild_id)].slice(-40)))}}
+function paintDuelBadge(st){paintGuildBadge();const b=document.querySelector('#subtabs [data-k="friends"]');if(!b)return;const a=duelAlerts(st);let el=b.querySelector('.tbadge');
   if(!a.n){el&&el.remove();return}if(!el){el=document.createElement('span');el.className='tbadge';b.append(el)}el.textContent=a.n;
   el.title=[...a.inc.map(i=>`${i.name} challenged you`),...a.last.map(()=>'A duel ends today')].join(', ');
   let seen=[];try{seen=JSON.parse(lsGet('lu-duel-seen')||'[]')}catch(e){}const fresh=a.inc.filter(i=>!seen.includes(i.id));
@@ -6504,7 +6583,7 @@ function renderGuild(st){const on=FR.on();
     <span class="acts">${m.me?'':`<button type="button" class="${busy.has(m.id)?'':'primary'}" data-gduel="${esc(m.id)}" ${busy.has(m.id)?'disabled title="You already have a duel with them"':''}>Duel</button><button type="button" data-gview="${esc(m.id)}">View</button>${lead?`<button type="button" data-gkick="${esc(m.id)}">Remove</button>`:''}`}</span>${gdPick===m.id?'<div class="gdpick dpickw"></div>':''}</div>`}).join('');
   if(gdPick){const h=$('gdMembers').querySelector('.gdpick'),m=g.mem.find(x=>x.id===gdPick);if(h&&m)duelPicker(h,m.id,m.card.name,()=>{gdPick=null;render()})}
   const can=(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id));
-  $('gdAdd').innerHTML=!lead?`<p class="small muted" style="margin:0">Only the guild leader can invite new members.</p>`:`<h3 style="margin:0 0 8px">Invite friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts">${(gdData.invites||[]).some(i=>i.user_id===f.user_id)?`<span class="small muted">Invite sent</span><button type="button" data-gunv="${esc(f.user_id)}">Cancel</button>`:`<button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Invite</button>`}</span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in the Friends tab, then add them here.</p>'}`;
+  $('gdAdd').innerHTML=!lead?`<p class="small muted" style="margin:0">Only the guild leader can invite new members.</p>`:`<h3 style="margin:0 0 8px">Invite friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts">${(gdData.invites||[]).some(i=>i.user_id===f.user_id)?`<span class="small muted">Invite sent</span><button type="button" data-gunv="${esc(f.user_id)}">Cancel</button>`:`<button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Invite</button>`}</span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in Social > Friends, then add them here.</p>'}`;
   $('gdLeave').textContent=gdLeaveSure?'Tap again to leave':'Leave guild';
   gdClaim(st);gdRecapAuto()}
 let gdLeaveSure=false;
@@ -7048,7 +7127,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 /* ---------- boot storage ---------- */
 function ingest(id,data){if(id==='profile')S.profile=data||{};else if(isDayKey(id))S.days[id.slice(1)]=data}
 function afterLoad(){render();if(!dirty)fillForm(S.days[curDate])}
-function setSync(st){const was=S.sync;S.sync=st;syncNote(was,st);$('chipSync').textContent={synced:'Synced',offline:'Offline, saved here',local:'This device only',busy:'Syncing…'}[st]||st;renderAccount()}
+function setSync(st){const was=S.sync;S.sync=st;syncNote(was,st);$('chipSync').textContent={synced:'Synced',offline:'Offline, saved here',local:'This device only',busy:'Syncing…'}[st]||st;$('syncDot').dataset.st=st;$('syncDot').title=$('syncDot').ariaLabel=$('chipSync').textContent;renderAccount()}
 function renderAccount(){const u=S.user;$('acctMsg').textContent=!S.sb?'Sync is not set up yet (config.js is empty), so progress stays on this device.':u?`Signed in as ${u.email}. ${S.pending.size?S.pending.size+' change(s) waiting to sync.':'Everything is synced.'}`:'Not signed in. Progress stays on this device until you sign in.';
   $('acctIn').hidden=!S.sb||!!u;$('acctOut').hidden=!u;$('syncNow').hidden=!u}
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.days=j.days||{};S.profile=j.profile||{}}}catch(e){}
@@ -7061,7 +7140,7 @@ async function afterSignIn(user){
   if(localStorage.getItem('lu-invite'))setTimeout(redeemInvite,400);
 }
 async function redeemInvite(){const c=localStorage.getItem('lu-invite');if(!c||!FR.on())return;
-  try{await FR.add(c);localStorage.removeItem('lu-invite');frList=null;toast("You're now friends! Have a look in the Friends tab.");jingle('quest')}
+  try{await FR.add(c);localStorage.removeItem('lu-invite');frList=null;toast("You're now friends! Have a look in Social > Friends.");jingle('quest')}
   catch(e){const m=e.message||'';if(/own code|No one has/i.test(m))localStorage.removeItem('lu-invite');toast('Invite: '+m)}}
 (()=>{try{const u=new URL(location.href),c=u.searchParams.get('invite');if(c){localStorage.setItem('lu-invite',c.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8));u.searchParams.delete('invite');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}})();
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -7087,7 +7166,7 @@ function welcome(){const o=document.createElement('div');o.className='overlay io
    else if(step===1)o.innerHTML=`<div class="card" style="max-width:460px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">How it works</h2>${howtoList()}<button class="primary" type="button" data-w="next">Next</button></div>`;
    else o.innerHTML=`<div class="card" style="max-width:460px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">Use Hevy for workouts?</h2><p class="small" style="margin:0">If you log workouts in Hevy, Level Up can bring them in automatically: every exercise, set and PR, with XP for each session. You need Hevy Pro. In Hevy, go to Settings, then Developer, and copy your API key.</p>
     <label>Hevy API key <span class="muted">(optional)</span><input id="wHevy" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
-    <div class="row"><button class="primary" type="button" data-w="hevy">Connect Hevy</button><button type="button" data-w="skip">Skip for now</button></div><p class="small muted" style="margin:0">You can add it later in the Health sync tab.</p></div>`;
+    <div class="row"><button class="primary" type="button" data-w="hevy">Connect Hevy</button><button type="button" data-w="skip">Skip for now</button></div><p class="small muted" style="margin:0">You can add it later in More > Health sync.</p></div>`;
    if(step===0){const sel=o.querySelector('#nmSport');sel.value=sport;setTimeout(()=>{const i=$('nmIn');if(i)i.focus()},50)}};
   const finish=()=>{o.remove();toast(`Welcome, ${nm}! Log your first day on the Today tab, then customise your hero in the Armoury.`)};
   o.addEventListener('submit',e=>{e.preventDefault();nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;sport=$('nmSport').value;S.profile.goals={...(S.profile.goals||{}),name:nm,sport};saveProfile();step=1;draw()});
