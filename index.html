@@ -846,7 +846,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 59</p>
+      <p class="small muted" style="margin-top:16px">App version 60</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6429,7 +6429,7 @@ function renderGuild(st){const on=FR.on();
     <span class="acts">${m.me?'':`<button type="button" class="${busy.has(m.id)?'':'primary'}" data-gduel="${esc(m.id)}" ${busy.has(m.id)?'disabled title="You already have a duel with them"':''}>Duel</button><button type="button" data-gview="${esc(m.id)}">View</button>${lead?`<button type="button" data-gkick="${esc(m.id)}">Remove</button>`:''}`}</span>${gdPick===m.id?'<div class="gdpick dpickw"></div>':''}</div>`}).join('');
   if(gdPick){const h=$('gdMembers').querySelector('.gdpick'),m=g.mem.find(x=>x.id===gdPick);if(h&&m)duelPicker(h,m.id,m.card.name,()=>{gdPick=null;render()})}
   const can=(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id));
-  $('gdAdd').innerHTML=`<h3 style="margin:0 0 8px">Add friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts"><button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Add</button></span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in the Friends tab, then add them here.</p>'}`;
+  $('gdAdd').innerHTML=!lead?`<p class="small muted" style="margin:0">Only the guild leader can invite new members.</p>`:`<h3 style="margin:0 0 8px">Invite friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts"><button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Add</button></span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in the Friends tab, then add them here.</p>'}`;
   $('gdLeave').textContent=gdLeaveSure?'Tap again to leave':'Leave guild';
   gdClaim(st)}
 let gdLeaveSure=false;
@@ -6442,7 +6442,7 @@ document.querySelector('[data-tab=guild]').addEventListener('click',async e=>{co
   if(b.dataset.gduel){gdPick=gdPick===b.dataset.gduel?null:b.dataset.gduel;render();return}
   if(b.dataset.gview){openFriend(b.dataset.gview);return}
   if(b.dataset.gkick){if(b.dataset.sure){try{await GD.kick(b.dataset.gkick);toast('Removed from the guild');await gdLoad(true)}catch(err){msg(err.message)}}else{b.dataset.sure=1;b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},3000)}return}
-  if(b.dataset.gadd){b.disabled=true;try{await GD.add(b.dataset.gadd);jingle('quest');toast('Added to the guild!');await gdLoad(true)}catch(err){msg(err.message);b.disabled=false}return}
+  if(b.dataset.gadd){b.disabled=true;try{await GD.add(b.dataset.gadd);jingle('quest');toast('They\'re in the guild!');await gdLoad(true)}catch(err){msg(err.message);b.disabled=false}return}
   if(b.dataset.qall){const st=compute(),g=gdState(st),busy=new Set((S.profile.duels||[]).filter(d=>d.status==='pending'||d.status==='active').map(d=>d.opp)),free=g.mem.filter(m=>!m.me&&!busy.has(m.id));if(!free.length)return;
     S.profile.duels=[...(S.profile.duels||[]),...free.map(m=>({id:'d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),opp:m.id,metric:b.dataset.qall,stake:0,role:'out',status:'pending',at:Date.now()}))];saveProfile();jingle('quest');toast(`Challenge sent to ${free.length} member${free.length===1?'':'s'}!`);return}
   if(b.id==='gdLeave'){if(!gdLeaveSure){gdLeaveSure=true;render();setTimeout(()=>{gdLeaveSure=false;if(tab==='guild')render()},3000);return}gdLeaveSure=false;try{await GD.leave();toast('You left the guild');gdData=null;await gdLoad(true)}catch(err){msg(err.message)}}});

@@ -1,4 +1,4 @@
--- Level Up: guilds. Run once in Supabase > SQL Editor > New query (after supabase-friends.sql).
+-- Level Up: guilds. Safe to run again after updates. Run in Supabase > SQL Editor > New query (after supabase-friends.sql).
 create table if not exists public.levelup_guilds (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 2 and 28),
@@ -58,6 +58,7 @@ declare gid uuid;
 begin
   select guild_id into gid from levelup_guild_members where user_id = auth.uid();
   if gid is null then raise exception 'You are not in a guild'; end if;
+  if (select owner from levelup_guilds where id = gid) <> auth.uid() then raise exception 'Only the guild leader can invite members'; end if;
   if not exists (select 1 from levelup_friends where user_id = auth.uid() and friend_id = fid) then raise exception 'You can only add your friends'; end if;
   if exists (select 1 from levelup_guild_members where user_id = fid) then raise exception 'They are already in a guild'; end if;
   if (select count(*) from levelup_guild_members where guild_id = gid) >= 20 then raise exception 'Guilds hold up to 20 members'; end if;
