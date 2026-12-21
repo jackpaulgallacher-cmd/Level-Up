@@ -455,6 +455,7 @@ nav.tabs button{display:inline-flex;align-items:center;gap:6px}.tabic{width:20px
 .qb[aria-pressed=true] .tick{transform:scale(1)}
 .qb:disabled{opacity:.75}
 .qmins{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}.qmins[hidden]{display:none}
+.qpanel[hidden]{display:none}.qpanel .qmins input{width:96px;min-height:34px;padding:4px 8px}.qpanel .qmins i{font-style:normal;opacity:.75}.qpanel .qmins>span{flex-basis:100%}
 .qmins button{min-height:34px;padding:2px 10px;font-size:14px}.qmins button[aria-pressed=true]{background:var(--ten);color:#10142a;border-color:var(--edge)}
 .qinfo{margin:10px 0 0;font-size:13px}
 .qpop{animation:qpop .42s cubic-bezier(.3,1.6,.5,1)}@keyframes qpop{35%{transform:scale(1.08)}}
@@ -778,7 +779,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
   <!-- TODAY -->
   <section data-tab="today">
     <div id="weekReview"></div>
-    <div class="card qlog" id="qlog"><div class="qhead"><h3>Quick log · today</h3><span class="small muted" id="qlLeft"></span></div><div class="qrow" id="qlRow"></div><div class="qmins" id="qlMins" hidden></div><p class="small muted qinfo" id="qlInfo"></p></div>
+    <div class="card qlog" id="qlog"><div class="qhead"><h3>Quick log · today</h3><span class="small muted" id="qlLeft"></span></div><div class="qrow" id="qlRow"></div><div class="qmins" id="qlMins" hidden></div><div class="qpanel" id="qlPanel" hidden></div><p class="small muted qinfo" id="qlInfo"></p></div>
     <div class="card acts" id="acts"><h3>Adventures</h3><div class="actg" id="actRow"></div></div>
     <div class="row" style="justify-content:space-between;margin-bottom:14px">
       <h2 style="margin:0">Daily log</h2>
@@ -809,9 +810,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
       </div>
       <div class="card sec" style="--c:var(--rest)"><h3>Rest · sleep (last night)</h3>
         <div class="f2"><label>Hours asleep<input type="number" id="sleepH" min="0" max="16" step="0.1" inputmode="decimal"></label>
-        <label>Fell asleep at<input type="time" id="bed"></label>
-        <label>How rested (1–5)<input type="number" id="quality" min="1" max="5" step="1" inputmode="numeric"></label>
-        <label>Watch sleep score<input type="number" id="score" min="0" max="100" step="1" inputmode="numeric" placeholder="optional"></label></div>
+        <label>Feel (1–5)<input type="number" id="quality" min="1" max="5" step="1" inputmode="numeric" placeholder="optional"></label></div>
         <p class="small muted" style="margin:8px 0 0" id="restScore"></p>
       </div>
       <div class="card" style="grid-column:1/-1;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
@@ -829,7 +828,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
   <!-- ARMOURY -->
   <section data-tab="gym" hidden>
     <h2>Gym log</h2>
-    <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under Health sync and your workouts fill in here automatically.</p>
+    <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under More &gt; Imports and your workouts fill in here automatically.</p>
     <div class="recapgrid" id="gymStats"></div>
     <div class="card wkvol" id="gymVol"></div>
     <h3 style="margin-top:20px">Strength levels <span class="small muted" id="strTotal"></span></h3><p class="small muted" style="margin:0 0 8px">Each key lift levels up as your estimated one-rep max climbs. Every level gained earns 40 XP and 15 gold. Ranks follow the armour tiers, Leather up to Celestial, every 4 levels.</p>
@@ -884,15 +883,11 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
 
   <!-- HEALTH -->
   <section data-tab="health" hidden>
-    <h2>Apple Watch & Health</h2>
-    <p class="muted">Apple doesn't let websites read Health directly, so there are two ways in. Apple's own Sleep Score isn't shared with any app, so Level Up works out its own rest score from your sleep time and bedtime. You can still type Apple's score into the log.</p>
+    <h2>Imports</h2>
+    <p class="muted">Bring in your Hevy workouts automatically, or backfill past days from an Apple Health export.</p>
     <div class="grid">
-      <div class="card"><h3>1. Daily: paste from a Shortcut</h3>
-        <p class="small">Run your Level Up shortcut on your iPhone (steps below), then tap Paste from clipboard.</p>
-        <textarea id="pasteBox" placeholder="sleep=7.4; bed=23:20; steps=10234"></textarea>
-        <div class="row" style="margin-top:10px"><button id="clipBtn" class="primary">Paste from clipboard</button><button id="pasteBtn">Import text</button><span class="small muted" id="pasteMsg"></span></div>
-      </div>
-      <div class="card"><h3>2. Backfill: Health export file</h3>
+      <div class="card" hidden><textarea id="pasteBox"></textarea><button id="clipBtn" type="button"></button><button id="pasteBtn" type="button"></button><span id="pasteMsg"></span></div>
+      <div class="card"><h3>Apple Health export (past days)</h3>
         <p class="small">On iPhone open Health, tap your photo, then Export All Health Data. Unzip it in Files and pick <code>export.xml</code>. It stays on your device; only daily sleep, steps and gym or sport workouts are saved.</p>
         <label>Days to import<select id="impDays"><option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="365">Last year</option></select></label>
         <input type="file" id="xmlFile" accept=".xml,text/xml" style="margin-top:10px">
@@ -901,30 +896,12 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
       </div>
     </div>
     <div class="grid" style="margin-top:16px">
-      <div class="card"><h3>3. Hevy workouts (automatic)</h3>
+      <div class="card"><h3>Hevy workouts (automatic)</h3>
         <p class="small">Your Hevy workouts come in each time you open Level Up. <b>Import full history</b> adds every past workout to Train > Gym and its graphs. Workouts from before you started Level Up don't earn XP or gold. You need Hevy Pro: in Hevy go to Settings, then Developer, and copy your API key. It is saved privately in your account, so you only add it once for all your devices.</p>
         <label>Hevy API key<input id="hevyKey" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
         <div class="row" style="margin-top:10px"><button id="hevySave" class="primary" type="button">Save and import</button><button id="hevyNow" type="button">Import now</button><button id="hevyAll" type="button">Import full history</button><button id="hevyForget" type="button" hidden>Remove key</button></div>
         <p class="small muted" id="hevyMsg"></p>
       </div>
-      <div class="card"><h3>4. Apple Health every morning (automatic)</h3>
-        <p class="small">Make your Shortcut open Level Up with your numbers in the link, and run it on a schedule. Level Up imports them as it opens. Nothing is sent anywhere except your own save.</p>
-        <ol class="steps small">
-          <li>Build the Shortcut below, but for the last step use <b>Text</b>: <code>sleep=[sleep];steps=[steps]</code>, then <b>URL Encode</b>, then <b>Open URL</b>: <code><span class="selflink">https://jackpaulgallacher-cmd.github.io/Level-Up/</span>#import=[URL Encoded Text]</code>.</li>
-          <li>In Shortcuts open Automation, tap +, choose <b>Time of Day</b> (for example 9:00, daily), pick <b>Run Immediately</b>, and choose the Level Up shortcut.</li>
-          <li>Open Level Up in Safari once and sign in, so it can save what it imports.</li>
-        </ol>
-      </div>
-    </div>
-    <div class="card" style="margin-top:16px"><h3>Build the iPhone Shortcut (about 5 minutes)</h3>
-      <ol class="steps small">
-        <li>Open Shortcuts, tap +, name it <b>Level Up</b>.</li>
-        <li>Add <b>Find Health Samples</b>: Type is Sleep Analysis, Start Date is in the last 1 day, Value is any of Core, Deep, REM, Asleep. Then add <b>Get Details of Health Sample → Duration</b> and <b>Calculate Statistics → Sum</b>. Set a variable <code>sleep</code> to that sum (minutes or seconds are both fine, Level Up converts them).</li>
-        <li>Add <b>Find Health Samples</b> for Steps, Start Date is today, then <b>Calculate Statistics → Sum</b> into <code>steps</code>.</li>
-        <li>Add a <b>Text</b> action: <code>sleep=[sleep]; steps=[steps]</code>, then <b>Copy to Clipboard</b>, then <b>Open URL</b> with your Level Up web address.</li>
-        <li>Optional: Automation → Time of Day (e.g. 21:30) → run Level Up, so each evening it copies your numbers and opens the game ready to paste.</li>
-      </ol>
-      <p class="small muted"><span class="spn">Sport</span> and gym sessions you record on the Watch come in through the export file. The Shortcut may need small tweaks for your iOS version; the paste box accepts any order and ignores extra text.</p>
     </div>
   </section>
 
@@ -974,7 +951,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
       <label><span><span class="spn">Sport</span> sessions per week</span><input type="number" id="gTen" min="1" max="7"></label>
       <label><span><span class="spn">Sport</span> bonus target</span><input type="number" id="gTen2" min="1" max="7"></label>
       <label>Sleep target (hours)<input type="number" id="gSleep" min="4" max="12" step="0.25"></label>
-      <label>Bedtime target<input type="time" id="gBed"></label>
+      <label hidden>Bedtime target<input type="time" id="gBed"></label>
       <label>Hero name<input id="gName" maxlength="24"></label>
       <label hidden>Daily reminder time<input type="time" id="gRemind"></label>
       <div style="align-self:end"><button class="primary" type="submit" style="width:100%">Save goals</button></div>
@@ -990,7 +967,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
         <li><b>Strength:</b> gym session 40 XP + 1 per 2 minutes (up to 30), plus 1 per 1,000 steps (up to 15).</li>
         <li><b class="spn">Sport</b>: each session 40 XP + 1 per 2 minutes (up to 30).</li>
         <li><b>Fuel:</b> 14 per meal eaten, +12 for no junk or takeaway, +6 if the meals were meal prep. An <b>eat-well day</b> is at least 2 meals with no junk or takeaway.</li>
-        <li><b>Rest:</b> up to 40 for sleeping your target, +10 for bedtime on time, up to 20 for how rested you feel.</li>
+        <li><b>Rest:</b> up to 50 for sleeping your target hours, plus up to 20 if you add how you feel (optional).</li>
         <li><b>Day streak:</b> a day keeps it going if you hit 2 of these 3: moved (gym, <span class="spl">sport</span> or your daily step share), ate well, slept well. Each streak day adds 5% XP (up to +50%). All 3 is a <b>perfect day</b>: +25 XP and a small chest.</li>
         <li><b>Weekly quests</b> (Monday to Sunday): steps, gym, <span class="spl">sport</span> and eat-well days. Each gives 100 XP and 40 gold; hitting the bonus target gives 50 XP and 20 gold more. Finish all four for a big chest.</li>
         <li><b>Gold</b> is a fifth of each day's XP, plus quests and chests.</li>
@@ -1015,7 +992,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 71</p>
+      <p class="small muted" style="margin-top:16px">App version 72</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -5797,8 +5774,8 @@ function scoreDay(d,g){
   x.str+=Math.min(15,Math.floor(steps(d)/1000));
   if(ten.done)x.ten+=40+Math.min(30,Math.floor((ten.min||0)/2));
   x.fuel=(diet.meals||0)*14+(diet.junkFree?12:0)+(diet.prep==='prep'?6:0);
-  if(sl.hours){x.rest+=Math.round(Math.min(sl.hours/g.sleepH,1)*40);const b=bedMin(sl.bed);if(b!=null&&b<=bedMin(g.bed)+10)x.rest+=10}
-  x.rest+=sl.score!=null?Math.round(sl.score/5):(sl.quality?sl.quality*4:0);
+  if(sl.hours)x.rest+=Math.round(Math.min(sl.hours/g.sleepH,1)*50);
+  x.rest+=sl.quality?sl.quality*4:sl.score!=null?Math.round(sl.score/5):0;
   const hit={gym:!!gym.done,ten:!!ten.done,fuel:eatWell(d),rest:(sl.hours||0)>=g.sleepH-0.5};
   hit.move=hit.gym||hit.ten||steps(d)>=Math.round(g.wSteps/7);
   const hits=(hit.move?1:0)+(hit.fuel?1:0)+(hit.rest?1:0);
@@ -6287,7 +6264,7 @@ $('gymMore').addEventListener('click',()=>{gymShow+=10;renderGym(compute())});
 /* ---------- UI: tabs ---------- */
 const TAB_IC={today:'today',gym:'gym',armoury:'armoury',rewards:'trophy',friends:'pals',guild:'shield',history:'history',health:'health',settings:'settings',feel:'feel'};
 const BADGE_IC={get t25(){return SP().ic},first:'boot',s7:'flame',s30:'flame',p1:'star',wk1:'flag',wk4:'flag',l5:'crown',l10:'crown',l25:'crown',g25:'gym',m1:'boot',e30:'fuel',r30:'rest',shield:'shield',boss:'skull',pr1:'medal',pr10:'medal',buy:'coins'};
-const TABS=[['today','Today'],['gym','Gym'],['history','History'],['armoury','Armoury'],['rewards','Achievements'],['friends','Friends'],['guild','Guild'],['settings','Goals'],['health','Health sync'],['feel','Feeling']];
+const TABS=[['today','Today'],['gym','Gym'],['history','History'],['armoury','Armoury'],['rewards','Achievements'],['friends','Friends'],['guild','Guild'],['settings','Goals'],['health','Imports'],['feel','Feeling']];
 const GROUPS=[['home','Home','today',['today']],['train','Train','gym',['gym','history']],['hero','Hero','armoury',['armoury','rewards']],['social','Social','pals',['friends','guild']],['more','More','settings',['settings','health','feel']]],grpOf=k=>GROUPS.find(g=>g[3].includes(k))||GROUPS[0],lastSub={};
 let tab='today';
 $('tabs').innerHTML=GROUPS.map(([g,n,ic])=>`<button role="tab" data-g="${g}" aria-selected="${g==='home'}">${bicon(ic,'tabic')}<span class="tl">${n}</span></button>`).join('');
@@ -6324,14 +6301,14 @@ function readForm(){const v=id=>$(id).type==='checkbox'?$(id).checked:$(id).valu
   const lifts=[0,1,2].map(i=>({n:v('lift'+i+'n').trim().slice(0,40),kg:num(v('lift'+i+'kg')),reps:num(v('lift'+i+'r'))})).filter(l=>l.n&&l.kg);
   return{gym:{...(old.gym?.hevy?{hevy:old.gym.hevy,sessions:old.gym.sessions}:{}),done:v('gymDone'),type:v('gymType'),min:num(v('gymMin')),lifts},tennis:{done:v('tenDone'),kind:v('tenKind'),min:num(v('tenMin')),sport:S.goals().sport||'tennis'},
    diet:{meals,junkFree:v('junkFree'),prep},
-   sleep:{hours:num(v('sleepH')),bed:v('bed')||null,quality:num(v('quality')),score:num(v('score'))},
+   sleep:{...(old.sleep?.score!=null&&old.sleep.quality==null?{score:old.sleep.score}:{}),hours:num(v('sleepH')),quality:num(v('quality'))},
    vitals:{...(old.vitals||{}),steps:num(v('steps'))},note:v('note').slice(0,500),src:old.src||null,at:Date.now()}}
 function fillForm(d){d=d||{};const set=(id,val)=>{if($(id).type==='checkbox')$(id).checked=!!val;else $(id).value=val??''};
   set('gymDone',d.gym?.done);set('gymType',['Strength','Cardio','Mobility','Other'].includes(d.gym?.type)?d.gym.type:'Strength');set('gymMin',d.gym?.min);[0,1,2].forEach(i=>{const l=d.gym?.lifts?.[i];set('lift'+i+'n',l?.n);set('lift'+i+'kg',l?.kg);set('lift'+i+'r',l?.reps)});if(d.gym?.lifts?.length)$('logForm').querySelector('details.lifts').open=true;
   set('tenDone',d.tennis?.done);applySport();set('tenKind',SP().kinds.includes(d.tennis?.kind)?d.tennis.kind:SP().def);set('tenMin',d.tennis?.min);
   meals=d.diet?.meals||0;prep=d.diet?.prep||null;paintMeals();
   set('junkFree',d.diet?.junkFree);
-  set('note',d.note);set('sleepH',d.sleep?.hours);set('bed',d.sleep?.bed);set('quality',d.sleep?.quality);set('score',d.sleep?.score);
+  set('note',d.note);set('sleepH',d.sleep?.hours);set('quality',d.sleep?.quality);
   set('steps',d.vitals?.steps);dirty=false;preview()}
 function loadDate(dt){curDate=dt;$('logDate').value=dt;$('nextDay').disabled=dt>=today();fillForm(S.days[dt]);snap()}
 $('logDate').addEventListener('change',e=>{if(e.target.value)loadDate(e.target.value>today()?today():e.target.value)});
@@ -6350,8 +6327,7 @@ function preview(){
   $('eatHint').textContent=eatWell(d)?'Counts as an eat-well day.':'Eat-well day: at least 2 meals with no junk or takeaway.';
   const hits=[sc.hit.move&&'moved',sc.hit.fuel&&'ate well',sc.hit.rest&&'slept well'].filter(Boolean);
   $('preview').innerHTML=`About <b>${sc.base+(sc.hits===3?25:0)} XP</b> before streak and quest bonuses. This day: ${hits.length?esc(hits.join(', ')):'nothing hit yet'}${sc.hits===3?' · <b>perfect day, chest unlocked</b>':''}.`;
-  const rs=S.days[curDate]?.sleep?.hours?restScore(curDate):null;
-  $('restScore').textContent=rs!=null?`Level Up rest score: ${rs}/100`:'';
+  const sh=d.sleep?.hours;$('restScore').textContent=sh?(sh>=g0.sleepH-0.5?'Counts as a slept-well night.':`Slept-well night: about ${g0.sleepH}h or more.`):`Your sleep goal is ${g0.sleepH}h. How you feel is optional.`;
 }
 $('logForm').addEventListener('submit',async e=>{e.preventDefault();
   if(!S.ready){toast('Still loading your save, try again in a moment');return}
@@ -7299,17 +7275,23 @@ document.addEventListener('click',e=>{const b=e.target.closest('#actRow .actt');
 setInterval(()=>{if(document.visibilityState==='visible'&&$('actRow')&&!$('actRow').closest('[hidden]')&&S.ready)renderActs(compute())},30000);
 
 /* ---------- quick log ---------- */
-let qlMinsOpen=false;
+let qlMinsOpen=false,qlOpen=null;
 function qlDay(){const k=today();return curDate===k&&dirty?readForm():(S.days[k]||{})}
-function renderQuick(st){const el=$('qlRow');if(!el)return;const d=qlDay(),g=S.goals(),m=d.diet?.meals||0,jf=!!d.diet?.junkFree,ten=!!d.tennis?.done,gym=!!d.gym?.done,hev=!!d.gym?.hevy,tm=d.tennis?.min||0;
+function renderQuick(st){const el=$('qlRow');if(!el)return;const d=qlDay(),sh=d.sleep?.hours||0,stp=steps(d),g=S.goals(),m=d.diet?.meals||0,jf=!!d.diet?.junkFree,ten=!!d.tennis?.done,gym=!!d.gym?.done,hev=!!d.gym?.hevy,tm=d.tennis?.min||0;
   const pip=n=>`<span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
   el.innerHTML=`<button type="button" class="qb" data-q="meal" aria-pressed="${m>0}" style="--c:var(--fuel)"><span class="tick">✓</span><span class="ql">${bicon('fuel','pic')}Meal</span>${pip(m)}<span class="qs">${m?m+' eaten · tap to add':'Tap when you eat'}</span></button>`+
   `<button type="button" class="qb" data-q="junk" aria-pressed="${jf}" style="--c:var(--fuel)"><span class="tick">✓</span><span class="ql">${bicon('shield','pic')}No junk</span><span class="qs">${jf?'Clean day':'No takeaway or junk'}</span></button>`+
   `<button type="button" class="qb" data-q="ten" aria-pressed="${ten}" style="--c:var(--ten)"><span class="tick">✓</span><span class="ql">${bicon(SP().ic,'pic')}${esc(SPN())}</span><span class="qs">${ten?tm+' min · tap to undo':'Played today?'}</span></button>`+
-  `<button type="button" class="qb" data-q="gym" aria-pressed="${gym}" style="--c:var(--str)" ${hev?'disabled':''}><span class="tick">✓</span><span class="ql">${bicon('gym','pic')}Gym</span><span class="qs">${hev?'From Hevy':gym?'Done · tap to undo':'Trained today?'}</span></button>`;
+  `<button type="button" class="qb" data-q="gym" aria-pressed="${gym}" style="--c:var(--str)" ${hev?'disabled':''}><span class="tick">✓</span><span class="ql">${bicon('gym','pic')}Gym</span><span class="qs">${hev?'From Hevy':gym?'Done · tap to undo':'Trained today?'}</span></button>`+
+  `<button type="button" class="qb" data-q="sleep" aria-pressed="${!!sh}" aria-expanded="${qlOpen==='sleep'}" style="--c:var(--rest)"><span class="tick">✓</span><span class="ql">${bicon('rest','pic')}Sleep</span><span class="qs">${sh?fmtH(sh)+(d.sleep?.quality?' · feel '+d.sleep.quality+'/5':'')+' · tap to change':'Hours last night'}</span></button>`+
+  `<button type="button" class="qb" data-q="steps" aria-pressed="${stp>0}" aria-expanded="${qlOpen==='steps'}" style="--c:var(--str)"><span class="tick">✓</span><span class="ql">${bicon('boot','pic')}Steps</span><span class="qs">${stp?stp.toLocaleString()+' · tap to change':'Add today\'s steps'}</span></button>`;
   const mins=$('qlMins');mins.hidden=!(ten&&qlMinsOpen);if(!mins.hidden)mins.innerHTML=`<span class="small muted">${esc(SPN())} minutes</span>`+[30,45,60,90,120].map(n=>`<button type="button" data-tm="${n}" aria-pressed="${tm===n}">${n}</button>`).join('');
-  const sl=d.sleep?.hours,stp=steps(d),left=[!m&&'meals',!jf&&'junk',!ten&&!gym&&'training'].filter(Boolean).length;
-  $('qlInfo').innerHTML=`${sl?`Sleep <b>${sl}h</b>`:'Sleep not in yet'} · ${stp?`<b>${stp.toLocaleString()}</b> steps`:'steps not in yet'} <span class="muted">(from your Health shortcut)</span>`;
+  const pn=$('qlPanel');pn.hidden=!qlOpen;
+  if(qlOpen==='sleep')pn.innerHTML=`<div class="qmins"><span class="small muted">Hours slept</span>${[5,6,6.5,7,7.5,8,8.5,9,10].map(n=>`<button type="button" data-sh="${n}" aria-pressed="${sh===n}">${n}</button>`).join('')}<input type="number" id="qlShx" min="0" max="16" step="0.25" inputmode="decimal" placeholder="other" aria-label="Other hours" value="${sh&&![5,6,6.5,7,7.5,8,8.5,9,10].includes(sh)?sh:''}"></div>`+
+    `<div class="qmins"><span class="small muted">How you feel <i>(optional)</i></span>${[1,2,3,4,5].map(n=>`<button type="button" data-sq="${n}" aria-pressed="${d.sleep?.quality===n}">${n}</button>`).join('')}</div>`;
+  else if(qlOpen==='steps')pn.innerHTML=`<div class="qmins"><span class="small muted">Steps today</span><input type="number" id="qlSt" min="0" max="100000" step="100" inputmode="numeric" placeholder="e.g. 8500" value="${stp||''}"><button type="button" class="primary" data-stsave="1">Save</button></div>`;
+  else pn.innerHTML='';
+  $('qlInfo').textContent=`Sleep goal ${g.sleepH}h · steps goal about ${Math.round(g.wSteps/7).toLocaleString()} a day`;
   const sc=scoreDay(d,g);$('qlLeft').textContent=sc.hits===3?'Perfect day!':`${sc.base} XP so far today`}
 async function quickSave(fn,btn){if(!S.ready){toast('Still loading your save, try again in a moment');return}
   const k=today(),d=JSON.parse(JSON.stringify(qlDay()));fn(d);d.at=Date.now();
@@ -7320,9 +7302,15 @@ async function quickSave(fn,btn){if(!S.ready){toast('Still loading your save, tr
   try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
   afterSave(before,after,k);
   try{await p}catch(err){toast('Could not save, check your connection')}}
+$('qlog').addEventListener('change',e=>{if(e.target.id==='qlShx'){const n=+e.target.value;if(n>0&&n<=16)quickSave(d=>{d.sleep={...(d.sleep||{}),hours:Math.round(n*100)/100}},null)}});
+$('qlog').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='qlSt'){e.preventDefault();$('qlog').querySelector('[data-stsave]')?.click()}});
 $('qlog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.tm){const n=+b.dataset.tm;quickSave(d=>{d.tennis={...(d.tennis||{}),done:true,min:n}},null);return}
+  if(b.dataset.sh){const n=+b.dataset.sh;quickSave(d=>{d.sleep={...(d.sleep||{}),hours:n}},null);return}
+  if(b.dataset.sq){const n=+b.dataset.sq;quickSave(d=>{d.sleep={...(d.sleep||{}),quality:d.sleep?.quality===n?null:n}},null);return}
+  if(b.dataset.stsave){const n=Math.round(+$('qlSt').value||0);if(n<0||n>100000){toast('That step count looks off');return}qlOpen=null;quickSave(d=>{d.vitals={...(d.vitals||{}),steps:n||null}},null);return}
   const q=b.dataset.q;
+  if(q==='sleep'||q==='steps'){qlOpen=qlOpen===q?null:q;renderQuick();if(qlOpen==='steps')setTimeout(()=>$('qlSt')?.focus(),30);return}
   if(q==='meal')quickSave(d=>{const m=d.diet?.meals||0;d.diet={...(d.diet||{}),meals:m>=3?0:m+1}},b);
   if(q==='junk')quickSave(d=>{d.diet={...(d.diet||{}),meals:d.diet?.meals||0,junkFree:!d.diet?.junkFree}},b);
   if(q==='ten'){const on=!qlDay().tennis?.done;qlMinsOpen=on;quickSave(d=>{d.tennis=on?{...(d.tennis||{}),done:true,kind:d.tennis?.kind||SP().def,sport:S.goals().sport||'tennis',min:d.tennis?.min||60}:{...(d.tennis||{}),done:false}},b)}
