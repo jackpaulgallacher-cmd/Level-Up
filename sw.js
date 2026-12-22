@@ -1,6 +1,6 @@
 // Keeps Level Up working offline. Bump VERSION when you upload new files.
-const VERSION = 'levelup-v84';
-const FILES = ['./', './index.html', './config.js', './supabase.js', './manifest.webmanifest', './icon2-192.png', './icon2-512.png', './apple-touch-icon2.png', './camp/stages.jpg'];
+const VERSION = 'levelup-v85';
+const FILES = ['./', './index.html', './config.js', './supabase.js', './manifest.webmanifest', './icon2-192.png', './icon2-512.png', './apple-touch-icon2.png', './camp/stages.jpg', './boss/sprout.jpg', './boss/stag.jpg', './boss/serpent.jpg', './boss/ashgolem.jpg', './boss/frostwyrm.jpg', './boss/slump.jpg', './boss/frostking.jpg', './boss/drake.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
