@@ -914,7 +914,6 @@ body[data-grp]:not([data-grp=home]) section.hero:not([hidden]){display:block}
 .abl em{position:absolute;right:-5px;top:-5px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#0a0e1c;display:grid;place-items:center;border:2px solid #0a0e1c}.abl em .ui{width:12px;height:12px;stroke-width:3.4}
 .abl b{font-size:11.5px;font-weight:600}.abl small{font-size:10.5px;color:var(--gold);white-space:nowrap}.abl.on small{color:color-mix(in srgb,var(--c) 75%,#fff)}
 .orb{width:82px;margin-top:-10px}.orb>i{width:78px;height:78px;border-radius:50%;border:2px solid #fff0b0;background:radial-gradient(circle at 50% 35%,#ffe28a,#e0a23a 70%);box-shadow:0 0 0 4px rgba(10,14,28,.6),0 0 24px rgba(255,210,90,.55);display:grid;place-items:center;color:#2a1a00;margin-bottom:6px}.orb .ui{width:38px;height:38px}.orb span{font-family:var(--fpx);font-size:14px;color:var(--gold)}
-.s3home{position:absolute;left:50%;transform:translateX(-50%);bottom:150px}
 .petsay{border-radius:12px 12px 12px 3px;border:0;background:rgba(255,250,235,.95);color:#2b2210;box-shadow:0 4px 12px rgba(0,0,0,.3);top:38%;left:52%}.petsay::after{display:none}
 .s3ft{border-radius:10px;border:1px solid rgba(255,210,90,.35);background:var(--glass)}
 .weekq .hd{margin-bottom:8px}.wqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 16px}
@@ -1044,12 +1043,10 @@ body[data-grp]:not([data-grp=home]) section.hero:not([hidden]){display:block}
 /* a closed drop-down never takes up room, whatever the browser does with it */
 details:not([open])>:not(summary){display:none!important}
 @media(max-width:900px){main.wrap{padding-bottom:calc(86px + var(--sab))}}
-/* story map header on phones: title and close on top, the three buttons share a full row */
-@media(max-width:600px){.owtop{display:block}.owttl{padding-right:56px}.owttl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.owbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.owbtns button:not(.mapx){min-height:42px;padding:0 6px;font-size:13px;width:100%}.owbtns .owx{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top))}}
+/* story map header on phones: title and close on top, the two buttons share a full row */
+@media(max-width:600px){.owtop{display:block}.owttl{padding-right:56px}.owttl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.owbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.owbtns button:not(.mapx){min-height:42px;padding:0 6px;font-size:13px;width:100%}.owbtns .owx{position:absolute;right:12px;top:calc(8px + env(safe-area-inset-top))}}
 @media(max-width:600px){.exhint{bottom:calc(env(safe-area-inset-bottom,0px) + 116px)}}
 .trh em{font-family:var(--ftx)}
-/* camp map rows and panels */
-.mrow{gap:8px}.mrow b{min-width:0}.mrow span{flex:none;white-space:nowrap}.mapsheet{border-radius:14px;border-width:1px}.mapwrap{border-radius:14px}.mopen,.mlock{border-radius:999px}
 /* messages never sit on top of the log buttons */
 .toast{pointer-events:none}body.shopen .toast{top:calc(16px + env(safe-area-inset-top));bottom:auto}
 /* explore header on phones: land name sits beside the close button, clear of the chest counter */
@@ -1080,7 +1077,6 @@ details:not([open])>:not(summary){display:none!important}
     <div class="scene s3d" id="scene3d" role="img" aria-label="Your hero in 3D" hidden><div class="petsay" id="petSay" aria-live="polite"></div></div>
     <div class="sfade" aria-hidden="true"></div>
     <span hidden id="s3name"></span><span hidden id="s3streak"></span>
-    <button type="button" class="s3home gbtn" id="s3home" hidden>Back to camp</button>
     <div class="srail" id="sRail">
       <button type="button" class="rbtn" id="s3map" aria-label="Open the story map"><i class="uic" data-u="map"></i><span>Map</span></button>
       <button type="button" class="rbtn" id="s3lobby" aria-label="Choose friends in your lobby" hidden><i class="uic" data-u="social"></i><span>Lobby</span></button>
@@ -1195,7 +1191,7 @@ details:not([open])>:not(summary){display:none!important}
   <!-- REWARDS -->
   <section data-tab="rewards" hidden>
     <h2>Achievements</h2>
-    <h3 style="margin-top:8px">Your world</h3><p class="small muted" style="margin:0 0 10px">New builds appear around your cabin as you level up.</p><button type="button" class="primary" id="achMap" style="margin:0 0 12px">Open world map</button><div class="badges" id="worldList" style="margin-bottom:24px"></div>
+    <h3 style="margin-top:8px">Your world</h3><p class="small muted" style="margin:0 0 10px">New builds appear around your cabin as you level up.</p><button type="button" class="primary" id="achMap" style="margin:0 0 12px">Explore your camp</button><div class="badges" id="worldList" style="margin-bottom:24px"></div>
     <h3>Badges</h3><p class="achsum" id="achSum"></p><div class="achg" id="achGrid"></div>
     <h3>Milestones</h3><div class="badges" id="badges"></div>
     <h3 style="margin-top:28px">Recent purchases</h3><div id="spentList" class="small"></div>
@@ -1326,7 +1322,7 @@ details:not([open])>:not(summary){display:none!important}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 79</p>
+      <p class="small muted" style="margin-top:16px">App version 80</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6700,7 +6696,7 @@ function stageMode(){const g=grpOf(tab)[0],sec=$('stageSec'),m=tab==='today'?'ho
   frameStage()}
 function frameStage(){const sec=$('stageSec'),m=sec.dataset.m;if(!H3||!H3.frame||!m)return;const W=innerWidth,k=m+(W<=900?'s':'l');if(sec._fr===k)return;sec._fr=k;
   const small=W<=900,F={home:small?{d:1.36,sy:-.11}:{d:1.18,sy:-.02},hero:small?{d:.98,sy:-.03}:{d:.98,sy:0},train:{spot:[12.4,2.6,14,small?.98:.8,.42,.3]},social:{d:small?.86:.8,sy:small?-.02:0}};
-  $('s3home').hidden=true;requestAnimationFrame(()=>{H3.resize();H3.frame(F[m])})}
+  requestAnimationFrame(()=>{H3.resize();H3.frame(F[m])})}
 addEventListener('resize',()=>frameStage());
 $('bnrB').addEventListener('click',e=>{const a=e.currentTarget.dataset.a;if(a==='lobby')openLobby();else if(a==='review')openWeekReview();else if(S.profile.hevyKey){toast('Checking Hevy for new workouts');hevyImport(true)}else showTab('health')});
 $('hudMe').addEventListener('click',()=>showTab('hero'));
@@ -6842,38 +6838,6 @@ function celebrate(big,sub,item,kind){const o=document.createElement('div');o.cl
   o.addEventListener('click',e=>{if(e.target.classList.contains('sndbtn')){const on=localStorage.getItem('lu-sound')==='off';localStorage.setItem('lu-sound',on?'on':'off');e.target.textContent=on?'Sound on':'Sound off';if(on)jingle(kind);return}if(e.target.dataset.eqn&&item)equipItem(item.id);if(e.target===o||e.target.classList.contains('primary')||e.target.classList.contains('lk'))close()});
   document.body.append(o);o.querySelector('button.primary').focus();jingle(kind)}
 const WORLD_BUILDS=[[3,'Garden path','A stone path and flower beds by the campfire',[-3.5,-1.5,8,1.1]],[6,'Farm','A wheat field behind the fence',[2,-5.2,8,1.2]],[10,'Forge','A glowing furnace and anvil',[-1.6,-5.4,12,1.1]],[15,'Lanterns and banners','Lanterns around the clearing, banners on the cabin',[4.5,2.5,14,1.4]],[20,'Watchtower','A lookout tower on the hill',[5,-10,40,1.8]],[25,'Fishing dock','A wooden jetty out over the pond',[-9,5.5,0,1.2]],[30,'Rune gate','An ancient glowing gate on the ridge',[0,-13,30,1.8]],[40,'Crystal mine','A glowing mine dug into the hillside',[-15,-3,16,1.3]]];
-const MAP_AREAS=[[1,'Camp','Your cabin, campfire and well. Where it all starts.',[0,.5,16,1]],...WORLD_BUILDS];
-let mapCache=null;
-function mapProj([x,z]){return[(x*16+64)/464+.5,.5+(z*16+64)*Math.cos(.5)/348]}
-function openMap(from){const st=compute(),L=st.level,has3d=!!(H3&&H3.mapShot);const next=MAP_AREAS.find(a=>a[0]>L);
-  const o=document.createElement('div');o.className='overlay mapov';const r=from&&from.getBoundingClientRect?from.getBoundingClientRect():null;
-  if(r){o.style.setProperty('--ox',(r.left+r.width/2-innerWidth/2)+'px');o.style.setProperty('--oy',(r.top+r.height/2-innerHeight/2)+'px')}
-  const got=MAP_AREAS.filter(a=>L>=a[0]).length,t0=performance.now();
-  o.innerHTML=`<div class="mapwrap"><span class="mroll l"></span><span class="mroll r"></span><div class="msparks" aria-hidden="true">${Array.from({length:18},(_,k)=>{const a=k/18*6.283+(k%3)*.3,d=90+(k*37)%110;return`<i style="--k:${k};--dx:${Math.cos(a)*d*1.6}px;--dy:${Math.sin(a)*d}px"></i>`}).join('')}</div><div class="mapcard" role="dialog" aria-label="World map"><div class="maphead"><div><h2>World map</h2><div class="small muted">Level ${L} · ${got} of ${MAP_AREAS.length} areas unlocked</div></div><button class="mapx" type="button" aria-label="Close map">✕</button></div>
-    <div class="mapview"><canvas width="1024" height="768"></canvas><div class="mapload">Drawing your world…</div>${MAP_AREAS.map((a,i)=>{const [fx,fy]=mapProj(a[3]);const lock=L<a[0];return`<button type="button" class="mpin ${lock?'lock':'open'} ${a===next?'next':''}" data-i="${i}" style="left:${fx*100}%;top:${fy*100}%;--i:${i}" aria-label="${esc(a[1])}${lock?', locked until level '+a[0]:''}"><i>${lock?a[0]:'★'}</i></button>`}).join('')}</div>
-    <div class="mapsheet" hidden></div>
-    <div class="maplist">${MAP_AREAS.map((a,i)=>`<button type="button" class="mrow ${L<a[0]?'lock':''}" data-i="${i}"><b>${esc(a[1])}</b><span>${L<a[0]?'Level '+a[0]:'Open'}</span></button>`).join('')}</div></div></div>`;rustle();
-  document.body.append(o);const cv=o.querySelector('canvas'),cx=cv.getContext('2d'),load=o.querySelector('.mapload');
-  const paint=(img,pts)=>{if(img)cx.drawImage(img,0,0,1024,768);else{const g=cx.createLinearGradient(0,0,0,768);g.addColorStop(0,'#5d9a3c');g.addColorStop(1,'#6fb247');cx.fillStyle=g;cx.fillRect(0,0,1024,768);
-      cx.fillStyle='#3d7a2a';for(let i=0;i<160;i++){const x=(i*397)%1024,y=(i*211)%768;if(Math.hypot(x-560,y-400)>230)cx.fillRect(x-24,y-24,48,48)}const [px,py]=mapProj([-9,7]);cx.fillStyle='#d9c58c';cx.beginPath();cx.ellipse(px*1024,py*768,150,105,0,0,7);cx.fill();cx.fillStyle='#3a7bd5';cx.beginPath();cx.ellipse(px*1024,py*768,125,85,0,0,7);cx.fill();
-      const [hx,hy]=mapProj([-4.5,-5]);cx.fillStyle='#7c3c2c';cx.fillRect(hx*1024-90,hy*768-60,180,110)}
-    MAP_AREAS.forEach((a,i)=>{if(L>=a[0]||i===0)return;const [fx,fy]=pts?pts[i]:mapProj(a[3]),X=fx*1024,Y=fy*768,R=78,x0=Math.max(0,X-R|0),y0=Math.max(0,Y-R|0),w=Math.min(1024-x0,R*2),h=Math.min(768-y0,R*2);
-      const d=cx.getImageData(x0,y0,w,h),p=d.data;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=Math.hypot(x0+x-X,y0+y-Y)/R;if(k>1)continue;const f=Math.min(1,(1-k)*3),j=(y*w+x)*4,l=(p[j]*.3+p[j+1]*.59+p[j+2]*.11)*.5;p[j]+=(l*.9+12-p[j])*f;p[j+1]+=(l*.9+10-p[j+1])*f;p[j+2]+=(l+26-p[j+2])*f}cx.putImageData(d,x0,y0);
-      cx.setLineDash([10,8]);cx.lineWidth=3;cx.strokeStyle='rgba(255,255,255,.35)';cx.beginPath();cx.arc(X,Y,R-4,0,7);cx.stroke();cx.setLineDash([])});
-    if(pts)o.querySelectorAll('.mpin').forEach(b=>{const [fx,fy]=pts[+b.dataset.i];b.style.left=fx*100+'%';b.style.top=fy*100+'%'});
-    load.remove();cv.classList.add('in')};
-  setTimeout(()=>{if(!o.isConnected)return;if(has3d){if(!mapCache||mapCache.L!==L){let r=null;try{r=H3.mapShot(MAP_AREAS.map(a=>a[3]))}catch(e){}mapCache=r&&r.url?{L,url:r.url,pts:r.pts}:null}
-    if(mapCache){const im=new Image();im.onload=()=>setTimeout(()=>paint(im,mapCache.pts),Math.max(0,900-(performance.now()-t0)));im.onerror=()=>paint(null);im.src=mapCache.url;return}}setTimeout(()=>paint(null),Math.max(0,900-(performance.now()-t0)))},60);
-  const sheet=o.querySelector('.mapsheet');
-  const pick=i=>{const a=MAP_AREAS[i],lock=L<a[0];o.querySelectorAll('.mpin,.mrow').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
-    sheet.innerHTML=`<div class="mtitle"><b>${esc(a[1])}</b><span class="${lock?'mlock':'mopen'}">${lock?'Locked':'Unlocked'}</span></div><p>${esc(a[2])}</p>${lock?`<div class="small muted">Unlocks at level ${a[0]} · ${a[0]-L} level${a[0]-L===1?'':'s'} to go</div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(L/a[0]*100)}%"></i></div>`:(has3d?`<button type="button" class="primary mvisit">Visit</button>`:'')}`;
-    sheet.hidden=false;sheet.classList.remove('pop');void sheet.offsetWidth;sheet.classList.add('pop');
-    const v=sheet.querySelector('.mvisit');if(v)v.onclick=()=>{close();visitArea(a)}};
-  const close=()=>{if(o.classList.contains('out'))return;o.classList.add('out');rustle(true);setTimeout(()=>o.remove(),640)};
-  o.addEventListener('click',e=>{const b=e.target.closest('.mpin,.mrow');if(b){pick(+b.dataset.i);return}if(e.target===o||e.target.classList.contains('mapwrap')||e.target.closest('.mapx'))close()});
-  o.addEventListener('keydown',e=>{if(e.key==='Escape')close()});o.querySelector('.mapx').focus();
-  pick(next&&L>=1?MAP_AREAS.indexOf(next):0)}
-function visitArea(a){if(!H3||!H3.focus)return;const el=$('scene3d'),r=el.getBoundingClientRect(),go=()=>{H3.focus(a[0]<=1?null:a[3]);$('s3home').hidden=a[0]<=1};if(r.top<0||r.bottom>innerHeight){scrollTo({top:0,behavior:'smooth'});setTimeout(go,450)}else go()}
 const titleOf=L=>TITLES.filter(t=>t[0]<=L).pop()[1];
 
 /* ---------- UI: render ---------- */
@@ -7164,7 +7128,7 @@ function bossPic(c,eye){const cv=document.createElement('canvas');cv.width=cv.he
   R.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;x.fillStyle={a:'#141428',b:c,c:'#ffffff',d:eye||'#ff3a4a',e:'#141428',f:'#ff9aa8'}[ch];x.fillRect(xx+4,yy+6,1,1)}));return cv.toDataURL()}
 /* --- overworld screen --- */
 function openStory(){if(document.querySelector('.owov'))return;storyBegin();const st=compute(),art=owArt();const ov=document.createElement('div');ov.className='overlay owov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Story map');try{H3&&H3.stop&&H3.stop()}catch(e){}
-  ov.innerHTML=`<canvas class="owcv"></canvas><div class="owtop"><div class="owttl"><b>Story</b><span class="owch"></span></div><div class="owbtns"><button type="button" class="owexp">Explore</button><button type="button" class="owcamp">Camp map</button><button type="button" class="owme">Find me</button><button type="button" class="mapx owx" aria-label="Close"></button></div></div><div class="owbanner" hidden></div><div class="owsheet" hidden></div>`;
+  ov.innerHTML=`<canvas class="owcv"></canvas><div class="owtop"><div class="owttl"><b>Story</b><span class="owch"></span></div><div class="owbtns"><button type="button" class="owexp">Explore</button><button type="button" class="owme">Find me</button><button type="button" class="mapx owx" aria-label="Close"></button></div></div><div class="owbanner" hidden></div><div class="owsheet" hidden></div>`;
   document.body.append(ov);let ow3=null;const cv=ov.querySelector('.owcv'),x=cv.getContext('2d'),sheet=ov.querySelector('.owsheet'),banner=ov.querySelector('.owbanner');
   let W=0,H=0,dpr=1,z=1,cam={x:0,y:0},raf=0,t0=performance.now(),walk=null,heroImgEl=null,tw=null;
   const s=storyState(),cur=storyCur(),idx=cur?SQ.indexOf(cur):SQ.length;let heroAt=idx>0?OW_NODES[Math.min(idx,SQ.length)-1]:OW_CAMP;if(!cur)heroAt=OW_NODES[SQ.length-1];
@@ -7206,7 +7170,7 @@ function openStory(){if(document.querySelector('.owov'))return;storyBegin();cons
   cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m=Math.max(drag.m,Math.hypot(dx,dy));if(drag.m>6){tw=null;cam.x=drag.cx-dx/z;cam.y=drag.cy-dy/z;clamp()}});
   cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.m>6||walk)return;const r=cv.getBoundingClientRect(),w=toW(e.clientX-r.left,e.clientY-r.top);
     const hit=OW_NODES.find(n=>Math.hypot(n.x-w.x,n.y-w.y)<(n.q.boss?20:16)/Math.min(1,z)*1.2);if(hit){openNode(hit);return}
-    if(Math.hypot(OW_CAMP.x-w.x,OW_CAMP.y-w.y)<26){close();openMap()}else closeSheet()});
+    if(Math.hypot(OW_CAMP.x-w.x,OW_CAMP.y-w.y)<26){close();openExplore('meadow')}else closeSheet()});
   cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),w0=toW(e.clientX-r.left,e.clientY-r.top);const mn=Math.max(W/OW.W,H/OW.H);z=Math.max(mn,Math.min(mn*3,z*(e.deltaY<0?1.12:.89)));const w1=toW(e.clientX-r.left,e.clientY-r.top);cam.x+=w0.x-w1.x;cam.y+=w0.y-w1.y;clamp()},{passive:false});
   const closeSheet=()=>{sheet.hidden=true;sheet.innerHTML=''};
   function openNode(n){const q=n.q,sT=state(q),npc=NPC[q.ch.npc],v=Math.min(q.o[1],storyProg(q,st)),pct=Math.round(v/q.o[1]*100);if(ow3)ow3.focus(OW_NODES.indexOf(n));else center(n,true);
@@ -7232,13 +7196,13 @@ function openStory(){if(document.querySelector('.owov'))return;storyBegin();cons
   banner.addEventListener('click',()=>banner.hidden=true);
   const close=()=>{cancelAnimationFrame(raf);if(ow3)ow3.destroy();removeEventListener('resize',size);document.removeEventListener('keydown',key);ov.remove();try{H3&&H3.start&&H3.start()}catch(e){}render()};
   const key=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',key);
-  ov.querySelector('.owx').addEventListener('click',close);ov.querySelector('.owcamp').addEventListener('click',()=>{close();openMap()});ov.querySelector('.owexp').addEventListener('click',()=>{const q=storyCur();close();openExplore(q?q.ch.id:'sky')});
+  ov.querySelector('.owx').addEventListener('click',close);ov.querySelector('.owexp').addEventListener('click',()=>{const q=storyCur();close();openExplore(q?q.ch.id:'sky')});
   ov.querySelector('.owme').addEventListener('click',()=>ow3?ow3.focus('hero'):center(heroAt,true));
   const heroIdx0=OW_NODES.indexOf(heroAt);
   if(window.Hero3D?.ok&&Hero3D.overworld){try{const host=document.createElement('div');host.className='ow3host';ov.insertBefore(host,ov.firstChild);cv.style.display='none';
     ow3=Hero3D.overworld(host,{W:OW.W,H:OW.H,cell:8,land:(px,py)=>owLand(px,py)>.02,biome:(px,py)=>owBiome(px,py)[0],lake:owLakeIn,paths:art.paths,nodes:OW_NODES.map(n=>({x:n.x,y:n.y,boss:!!n.q.boss})),camp:OW_CAMP,volcano:{x:1215,y:235},
       labels:[...CHAPTERS.map((c,ci)=>{const a=OW_NODES[ci*4],b=OW_NODES[ci*4+3];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,t:c.n,col:c.col,open:st.level>=c.lv&&(ci===0||!!s.claimed[SQ[ci*4-1].id]),dy:7}}),{x:OW_CAMP.x,y:OW_CAMP.y,t:'Your camp',col:'#ffd23a',open:true,dy:4}],
-      look:myCard(st).look||{},heroAt:heroIdx0,states:OW_NODES.map(n=>state(n.q)),onPick:k=>{if(k==='camp'){close();openMap();return}if(k==null){closeSheet();return}openNode(OW_NODES[k])}})}catch(e){console.warn('overworld 3D',e);ow3=null;cv.style.display=''}}
+      look:myCard(st).look||{},heroAt:heroIdx0,states:OW_NODES.map(n=>state(n.q)),onPick:k=>{if(k==='camp'){close();openExplore('meadow');return}if(k==null){closeSheet();return}openNode(OW_NODES[k])}})}catch(e){console.warn('overworld 3D',e);ow3=null;cv.style.display=''}}
   if(!ow3){addEventListener('resize',size);size();center(heroAt);raf=requestAnimationFrame(draw)}
   if(!s.seen){s.seen=1;saveProfile();chBanner(CHAPTERS[0],0)}else if(cur&&s.claimed&&!Object.keys(s.claimed).length){}
   const rdy=storyReady(st);if(rdy)setTimeout(()=>openNode(OW_NODES[SQ.indexOf(rdy)]),700)}
@@ -8232,7 +8196,7 @@ function themeIcon(){const d=isDark(),b=$('themeBtn');document.documentElement.c
   b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')}
 $('themeBtn').addEventListener('click',()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('lu-theme',t)}catch(e){}themeIcon()});
 for(const tb of ['armoury','hero'])document.querySelector(`[data-tab=${tb}]`).addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.item[data-id]');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openItem(c.dataset.id,c)}});
-$('s3map').addEventListener('click',e=>{e.stopPropagation();openStory()});$('s3explore').addEventListener('click',e=>{e.stopPropagation();openExplore('meadow')});$('storyCard').addEventListener('click',()=>openStory());$('storyCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStory()}});$('achMap').addEventListener('click',e=>openMap(e.currentTarget));$('s3home').addEventListener('click',e=>{e.stopPropagation();if(H3&&H3.focus)H3.focus(null);e.currentTarget.hidden=true});
+$('s3map').addEventListener('click',e=>{e.stopPropagation();openStory()});$('s3explore').addEventListener('click',e=>{e.stopPropagation();openExplore('meadow')});$('storyCard').addEventListener('click',()=>openStory());$('storyCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openStory()}});$('achMap').addEventListener('click',()=>openExplore('meadow'));
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{themeIcon();render()});
 new MutationObserver(themeIcon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});themeIcon();
 }
