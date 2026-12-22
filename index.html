@@ -1100,6 +1100,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
 .bsl{margin-top:0;margin-bottom:0;font-size:14px;line-height:1.45;color:#dfe4fa}
 .bsr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bsh{display:flex;gap:9px;align-items:flex-start;text-align:left;padding:10px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#eef1ff;min-height:0;min-width:0}.bsh .ui{width:20px;height:20px;color:var(--c);flex:none;margin-top:1px}.bsh>span{flex:1;min-width:0;display:grid;gap:5px}.bsh b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 6px;font-size:13.5px}.bsh em{font-style:normal;color:var(--c)}.bsh small{font-size:12px;line-height:1.35;color:#b9c2e4;font-weight:500}.bsh.ok{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.bsh.ok small{color:#fff;font-weight:600}.bsp{display:block;height:5px;border-radius:3px;background:#0a0e1e;overflow:hidden}.bsp i{display:block;height:100%;background:var(--c)}
 .bsn{margin-top:0;margin-bottom:0;text-align:center;font-size:13px;color:#b9c2e4}.bsn .lk{display:inline;min-height:0;padding:4px;background:none;border:0;color:var(--gold);font:inherit;font-weight:600;text-decoration:underline}
+.bspay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0;margin-bottom:0}.bspay span{display:grid;gap:1px;padding:7px 10px;border-radius:11px;border:1px solid rgba(255,210,90,.35);font-size:12px;color:#c9d0ee}.bspay b{font-size:13.5px;color:var(--gold)}
 .boshc .primary{min-height:50px;font-size:17px}.bsag{min-height:44px;font-size:14px}
 .bstro{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9d0ee}.bstro>span{color:var(--gold);font-weight:700}.bstro>div{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.bstro i{aspect-ratio:1;border-radius:8px;background:#0a0e1c 50% 16%/cover no-repeat;filter:grayscale(1) brightness(.38);border:1px solid rgba(255,255,255,.18)}.bstro i.got{filter:none;border-color:var(--gold)}
 .bnote .cpic{width:52px;height:52px;aspect-ratio:auto;object-fit:cover;object-position:50% 16%}.bnote .bsbar{height:9px}
@@ -1401,7 +1402,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 86</p>
+      <p class="small muted" style="margin-top:16px">App version 87</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -7032,19 +7033,24 @@ const BH=[['steps','Steps',UIC.steps],['food','Food',UIC.food],['sleep','Sleep',
 const bossRes=()=>S.profile.boss?.res||{};
 // where the story stands: how many are beaten, and the damage the current one still carries
 function bossAt(){let i=0,hurt=0,last='';const r=bossRes();for(const ws of Object.keys(r).sort()){last=ws;if(r[ws].w){i++;hurt=0}else hurt=Math.min(.5,hurt+r[ws].n*.25)}return{wins:i,b:BOSSES[i%BOSSES.length],hurt,last}}
+/* each boss asks a little more than the one before, up to a limit that stays below a challenge week.
+   A week is judged by the boss that stood there while the week ran, so opening a fight late never raises the bar afterwards */
+function bossLv(ws){const end=addDays(ws,6),w=Object.values(bossRes()).filter(r=>r.w&&r.d<=end).length;return Math.min(12,w)}
+function bossGoals(ws){const g=S.goals(),c=weekGoals(g,ws),L=bossLv(ws),tr=Math.max(1,(g.wGym||0)+(g.wTen||0));
+  return{L,steps:Math.max(1000,c.wSteps||0,Math.round((g.wSteps||50000)*(1+.03*L)/1000)*1000),eat:Math.min(7,Math.max(1,c.wEat||6,(g.wEat||6)+(L>=6?1:0))),train:Math.max((c.wGym||0)+(c.wTen||0),tr+(L>=4?1:0)+(L>=10?1:0)),nights:L>=6?6:L>=3?5:4,sleep:Math.max(1,(g.sleepH||8)-.5)}}
 // how the four habits went in one week
-function bossWeek(ws){const g=weekGoals(S.goals(),ws),a=weekAgg(ws,S.days),nights=[];for(let i=0;i<7;i++){const h=S.days[addDays(ws,i)]?.sleep?.hours;if(h>0)nights.push(+h)}
-  const avg=nights.length?nights.reduce((x,y)=>x+y,0)/nights.length:0,want=Math.max(1,(S.goals().sleepH||8)-.5),tr=a.gym+a.ten,tG=Math.max(1,(g.wGym||0)+(g.wTen||0)),eG=Math.max(1,g.wEat||6),sG=Math.max(1000,g.wSteps||50000);
+function bossWeek(ws){const G=bossGoals(ws),a=weekAgg(ws,S.days),nights=[];for(let i=0;i<7;i++){const h=S.days[addDays(ws,i)]?.sleep?.hours;if(h>0)nights.push(+h)}
+  const avg=nights.length?nights.reduce((x,y)=>x+y,0)/nights.length:0,want=G.sleep,nN=G.nights,tr=a.gym+a.ten,tG=G.train,eG=G.eat,sG=G.steps;
   const w={steps:{ok:a.steps>=sG,v:fmtK(a.steps),t:`Walk ${fmtK(sG)}`,p:a.steps/sG,left:`${fmtK(Math.max(0,sG-a.steps))} steps to go`,log:'steps'},
     food:{ok:a.eat>=eG,v:`${a.eat} of 7`,t:`Eat well ${eG} days`,p:a.eat/eG,left:`${eG-a.eat} more day${eG-a.eat===1?'':'s'}`,log:'food'},
-    sleep:{ok:nights.length>=4&&avg>=want-1e-6,v:avg?fmtH(Math.round(avg*60)/60):'None',t:`Average ${fmtH(want)}`,p:Math.min(nights.length/4,1)*Math.min(1,avg/want),left:nights.length<4?`${4-nights.length} more night${nights.length===3?'':'s'} to log`:'Longer nights bring it up',log:'sleep'},
+    sleep:{ok:nights.length>=nN&&avg>=want-1e-6,v:avg?fmtH(Math.round(avg*60)/60):'None',t:`Average ${fmtH(want)}`,p:Math.min(nights.length/nN,1)*Math.min(1,avg/want),left:nights.length<nN?`${nN-nights.length} more night${nights.length===nN-1?'':'s'} to log`:'Longer nights bring it up',log:'sleep'},
     train:{ok:tr>=tG,v:`${tr} of ${tG}`,t:`Train ${tG} times`,p:tr/tG,left:`${tG-tr} more session${tG-tr===1?'':'s'}`,log:'train'}};
-  w.n=BH.filter(h=>w[h[0]].ok).length;w.any=Object.keys(a.days).some(k=>{const d=a.days[k];return steps(d)||d.sleep?.hours||d.diet?.eat||d.diet?.meals||d.gym?.done||d.tennis?.done});return w}
+  w.L=G.L;w.n=BH.filter(h=>w[h[0]].ok).length;w.any=Object.keys(a.days).some(k=>{const d=a.days[k];return steps(d)||d.sleep?.hours||d.diet?.eat||d.diet?.meals||d.gym?.done||d.tennis?.done});return w}
 const bossWins=(hurt,n)=>hurt+n*.25>=.75-1e-6;
 // the finished week that is waiting to be fought, oldest first. A week with nothing logged is simply skipped
 function bossReady(){const B=S.profile.boss;if(!B||!S.ready)return null;const now=weekStart(today()),A=bossAt();let ws=addDays(now,-28);if(ws<B.from)ws=B.from;for(;ws<now;ws=addDays(ws,7)){if(ws<=A.last)continue;if(bossWeek(ws).any)return ws}return null}
 function bossInit(){if(!S.ready||S.profile.boss)return;const p=addDays(weekStart(today()),-7),from=addDays(p,6)>=xpStart()&&bossWeek(p).any?p:weekStart(today());S.profile.boss={from,res:{}};S.save('profile')}
-const BOSS_PAY=(n,w)=>w?n===4?[400,250]:[250,120]:[n?60*n:30,0];
+const BOSS_PAY=(n,w,L=0)=>w?(n===4?[400,250]:[250,120]).map(v=>Math.round(v*(1+.1*L)/10)*10):[n?60*n:30,0];
 const bossBar=(b,hurt,n,cls='')=>{const left=Math.max(0,1-hurt-n*.25);return`<div class="bsbar ${cls}" role="img" aria-label="${Math.round(left*100)}% health"><i style="width:${left*100}%"></i><u style="left:${left*100}%;width:${Math.min(1-hurt,n*.25)*100}%"></u><s></s><s></s><s></s></div>`};
 /* the small button on Home: the boss's face and how many hits are lined up */
 function renderBoss(st){const el=$('bossBtn');if(!el)return;bossInit();if(!S.profile.boss){el.hidden=true;return}const A=bossAt(),rd=bossReady(),w=bossWeek(rd||weekStart(today())),h=`<img src="${bossPicU(A.b)}" alt=""><span><b>${rd?'Fight!':'Boss'}</b><small>${rd?'Ready':w.n+'/4 hits'}</small></span>`;
@@ -7052,23 +7058,25 @@ function renderBoss(st){const el=$('bossBtn');if(!el)return;bossInit();if(!S.pro
 /* the boss sheet */
 function openBoss(){if(!S.ready){toast('Still loading your save, try again in a moment');return}bossInit();document.querySelector('.bosh')?.remove();const from=document.activeElement,ov=document.createElement('div');ov.className='skysh bosh';
   const A=bossAt(),rd=bossReady(),ws=rd||weekStart(today()),w=bossWeek(ws),b=A.b,need=Math.max(1,Math.round(3-A.hurt*4)),days=Math.round((parseYmd(addDays(ws,7))-parseYmd(today()))/864e5),win=bossWins(A.hurt,w.n),res=bossRes(),lastR=A.last&&res[A.last],loggable=addDays(ws,6);
-  const line=rd?`Your week from ${wrMon(ws)} to ${wrMon(loggable)} decides this one: ${w.n} of 4 habits landed.`:A.hurt?`Still hurt from last time. ${need===1?'One habit':need+' habits'} this week will finish it.`:'Each habit you finish this week lands a hit. Three of four win the fight.';
-  ov.innerHTML=`<div class="skyc boshc" role="dialog" aria-label="Weekly boss" style="--bc:${b.c}"><div class="bspic" style="background-image:url(${bossPicU(b)})"><button type="button" class="mapx skyx" aria-label="Close"></button><div><small>${rd?'Ready to fight':"This week's boss"}</small><b>${esc(b.n)}</b><span>${esc(b.s)}</span></div></div>
+  const line=rd?`Your week from ${wrMon(ws)} to ${wrMon(loggable)} decides this one: ${w.n} of 4 habits landed.`:A.hurt?`Still hurt from last time. ${need===1?'One habit':need+' habits'} this week will finish it.`:'Each habit you finish this week lands a hit. Three of four win. If it gets away, the damage stays on it.';
+  ov.innerHTML=`<div class="skyc boshc" role="dialog" aria-label="Weekly boss" style="--bc:${b.c}"><div class="bspic" style="background-image:url(${bossPicU(b)})"><button type="button" class="mapx skyx" aria-label="Close"></button><div><small>Boss ${A.wins%8+1} of 8${A.wins>7?`, round ${Math.floor(A.wins/8)+1}`:''}${rd?' · Ready to fight':''}</small><b>${esc(b.n)}</b><span>${esc(b.s)}</span></div></div>
     ${bossBar(b,A.hurt,w.n)}<p class="bsl">${line}</p>
     <div class="bsr">${BH.map(([k,n,c])=>{const q=w[k];return`<${rd?'div':'button type="button"'} class="bsh${q.ok?' ok':''}" style="--c:${c}" ${rd?'':`data-log="${q.log}"`}>${uic(k==='train'?'gym':k)}<span><b>${n}<em>${q.v}</em></b><i class="bsp"><i style="width:${Math.min(100,q.p*100)}%"></i></i><small>${q.ok?(rd?'Hit landed':'Hit lined up'):rd?`${q.t}: missed`:`${q.t}. ${q.left}`}</small></span></${rd?'div':'button'}>`}).join('')}</div>
-    ${rd?`<button type="button" class="primary" data-go="1">Start the fight</button><p class="bsn">Missing something from that week? <button type="button" class="lk" data-fix="1">Log it first</button></p>`:`<p class="bsn">The fight opens ${days<=1?'tomorrow':`on Monday, in ${days} days`}. ${A.hurt?'':'If it gets away, the damage stays on it.'}</p>`}
+    ${rd?`<button type="button" class="primary" data-go="1">Start the fight</button><p class="bsn">Missing something from that week? <button type="button" class="lk" data-fix="1">Log it first</button></p>`:`<p class="bsn">The fight opens ${days<=1?'tomorrow':`on Monday, in ${days} days`}. ${A.wins<12?'The next boss is a little tougher and pays more.':''}</p>`}
+    <p class="bspay">${[[3,'Win'],[4,'All four hits']].map(([n,t])=>{const q=BOSS_PAY(n,1,w.L);return`<span>${t}<b>${q[0]} XP, ${q[1]} gold</b></span>`}).join('')}</p>
     ${lastR?`<button type="button" class="bsag" data-again="1">Watch your last fight again</button>`:''}
     <div class="bstro"><b>Beaten</b><span>${Math.min(A.wins,99)}</span><div>${BOSSES.map((x,i)=>`<i class="${A.wins>i?'got':''}" title="${A.wins>i?esc(x.n):'Not beaten yet'}" style="background-image:url(${bossPicU(x)})"></i>`).join('')}</div></div></div>`;
   const close=()=>{ov.remove();removeEventListener('keydown',key,true);from&&from.isConnected&&from.focus({preventScroll:true})},key=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};addEventListener('keydown',key,true);
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.skyx'))return close();const t=e.target.closest('button');if(!t)return;
     if(t.dataset.log){close();showTab('today');openLog(t.dataset.log)}
-    else if(t.dataset.go){close();bossFightOpen({ws:rd,b,hurt:A.hurt,n:w.n,win,week:Object.fromEntries(BH.map(([k])=>[k,{ok:w[k].ok,v:w[k].v}]))})}
+    else if(t.dataset.go){close();bossFightOpen({ws:rd,b,hurt:A.hurt,n:w.n,win,L:w.L,week:Object.fromEntries(BH.map(([k])=>[k,{ok:w[k].ok,v:w[k].v}]))})}
     else if(t.dataset.fix){close();showTab('today');curDate=loggable;$('dlog').open=true;loadDate(curDate);setTimeout(()=>$('dlog').scrollIntoView({block:'start',behavior:'smooth'}),80)}
     else if(t.dataset.again){close();bossFightOpen({ws:A.last,b:BOSSES.find(x=>x.id===lastR.b)||b,hurt:lastR.h||0,n:lastR.n,win:!!lastR.w,again:lastR,week:Object.fromEntries(BH.map(([k],i)=>[k,{ok:lastR.k[i]==='1',v:(lastR.v||[])[i]||''}]))})}});
   document.body.append(ov);ov.querySelector('.skyx').focus({preventScroll:true})}
 /* writes the result once. The same week can never pay twice */
-function bossClaim(F){const B=S.profile.boss;if(B.res[F.ws])return B.res[F.ws];const [x,g0]=BOSS_PAY(F.n,F.win),own=compute().owned;let i=null,g=g0;
-  if(F.win){let pool=F.n===4?BOSS_POOL.filter(q=>!own.has(q)):[];if(!pool.length)pool=CHEST_POOL.filter(q=>!own.has(q));if(pool.length)i=pool[hash('raid'+F.ws)%pool.length];else g+=60}
+const bossRar=i=>['common','uncommon','rare','epic','legendary','mythic'].indexOf(IT[i].rar);
+function bossClaim(F){const B=S.profile.boss;if(B.res[F.ws])return B.res[F.ws];const [x,g0]=BOSS_PAY(F.n,F.win,F.L),own=compute().owned;let i=null,g=g0;
+  if(F.win){let pool=F.n===4||F.L>=4?BOSS_POOL.filter(q=>!own.has(q)):[];if(!pool.length){pool=CHEST_POOL.filter(q=>!own.has(q)).sort((a,b)=>bossRar(b)-bossRar(a));if(F.L>=2)pool=pool.filter(q=>bossRar(q)>=bossRar(pool[Math.floor(pool.length/3)]))}if(pool.length)i=pool[hash('raid'+F.ws)%pool.length];else g+=60}
   const r={b:F.b.id,n:F.n,w:F.win?1:0,h:F.hurt,k:BH.map(([k])=>F.week[k].ok?'1':'0').join(''),v:BH.map(([k])=>F.week[k].v),x,g,d:today()};if(i)r.i=i;B.res[F.ws]=r;S.save('profile');return r}
 /* impact sounds, made on the spot. They follow the app's own sound setting */
 let bfNoise=null;
