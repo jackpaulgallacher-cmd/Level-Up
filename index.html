@@ -594,7 +594,7 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .gdsw{width:26px;height:26px;padding:0!important;min-width:26px!important}
 .gdqd{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .gdmem .acts:empty{display:none}
-@media (max-width:640px){.gdmem{grid-template-columns:26px 56px 1fr;padding:8px 10px}.gdmem .fhero{width:56px;height:56px}.gdmem .acts{grid-column:1/-1;justify-content:flex-start}.gdmem .acts button{flex:1}.gdhead{grid-template-columns:64px 1fr}.gdhead>button,.gdhead>span:last-child{grid-column:1/-1}.gdcrest{width:64px;height:64px}.gdcrest .bic{width:36px;height:36px}}
+@media (max-width:640px){.gdmem{grid-template-columns:26px 56px 1fr;padding:8px 10px}.gdmem .fhero{width:56px;height:56px}.gdmem .acts{grid-column:1/-1;justify-content:flex-start}.gdmem .acts button{flex:1 1 auto;white-space:nowrap;padding:6px 8px}.gdhead{grid-template-columns:64px 1fr}.gdhead>button,.gdhead>span:last-child{grid-column:1/-1}.gdcrest{width:64px;height:64px}.gdcrest .bic{width:36px;height:36px}}
 .xplbox{position:relative;width:min(460px,100%);margin:auto;background:linear-gradient(180deg,#24305a,#1b1d33 60%);border:3px solid var(--xc,#ff9a3d);box-shadow:0 0 50px color-mix(in srgb,var(--xc,#ff9a3d) 35%,transparent),0 24px 60px #0009;animation:ipop .4s cubic-bezier(.2,1.35,.4,1) both;padding:18px}
 .xplbox h2{margin:0 0 6px;font-size:22px}.xplbox .xlead{margin:0 0 12px;color:#cfc8ff}
 .xplbox ul{margin:0 0 14px;padding-left:20px;display:grid;gap:6px}.xplbox li{line-height:1.4}
@@ -1357,7 +1357,7 @@ body>header,.tabs,.srail,.track,.abar,.weekq,.bnr{transition:opacity .35s}body:h
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 82</p>
+      <p class="small muted" style="margin-top:16px">App version 83</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -7025,7 +7025,7 @@ function animBars(el,fromZero){if(!el)return;const bars=[...el.querySelectorAll(
 var FR={on:()=>!!(S.sb&&S.user),uid:()=>S.user&&S.user.id,why:()=>S.sb?'Sign in to add friends: More > Goals, Account and sync, Sign in.':'Sync is not set up on this copy, so friends are off.',
  async code(){const u=S.user.id;const{data,error}=await S.sb.from('levelup_public').select('code').eq('user_id',u).maybeSingle();if(error)throw frErr(error);if(data)return data.code;
   for(let i=0;i<6;i++){const c=frGen(),r=await S.sb.from('levelup_public').insert({user_id:u,code:c,card:{}});if(!r.error)return c;if(!/duplicate|unique/i.test(r.error.message))throw frErr(r.error)}throw new Error('Could not make a friend code, try again')},
- async publish(card){if(!frCodeV)frCodeV=await this.code();const{error}=await S.sb.from('levelup_public').update({card,updated_at:new Date().toISOString()}).eq('user_id',S.user.id);if(error)throw frErr(error)},
+ async publish(card){if(!frCodeV)frCodeV=await this.code();const{error}=await S.sb.from('levelup_public').update({card:{...card,code:frCodeV},updated_at:new Date().toISOString()}).eq('user_id',S.user.id);if(error)throw frErr(error)},
  async list(){const{data:f,error}=await S.sb.from('levelup_friends').select('friend_id');if(error)throw frErr(error);if(!f.length)return[];const{data,error:e2}=await S.sb.from('levelup_public').select('user_id,card,updated_at').in('user_id',f.map(x=>x.friend_id));if(e2)throw frErr(e2);return data||[]},
  async add(code){const{error}=await S.sb.rpc('levelup_add_friend',{friend_code:code});if(error)throw frErr(error)},
  async remove(id){const{error}=await S.sb.rpc('levelup_remove_friend',{fid:id});if(error)throw frErr(error)}};
@@ -7041,7 +7041,7 @@ function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals
 function frPublish(st){if(!FR||!FR.on()||!S.ready)return;const c=myCard(st),j=JSON.stringify(c);if(j===frLast)return;clearTimeout(frT);frT=setTimeout(()=>{frLast=j;FR.publish(c).catch(e=>console.warn('friend card',e))},1500)}
 async function frLoad(force){if(!FR.on()||frBusy)return;if(!force&&frList&&Date.now()-frAt<60000)return;frBusy=true;
   try{if(!frCodeV)frCodeV=await FR.code();frList=await FR.list();frAt=Date.now()}catch(e){console.warn('friends',e);$('frMsg').textContent='Could not load friends: '+(e.message||e)}
-  frBusy=false;if(tab==='friends')render();else{const st=compute();paintDuelBadge(st);try{paintLobby(st)}catch(e){}}}
+  frBusy=false;if(tab==='friends'||(tab==='guild'&&frList))render();else{const st=compute();paintDuelBadge(st);try{paintLobby(st)}catch(e){}}}
 function frWeek(c,ws){return c&&c.wk&&c.wk.ws===ws?c.wk:c&&c.lw&&c.lw.ws===ws?c.lw:{xp:0,gym:0,ten:0,steps:0,eat:0,q:0}}
 function heroImg(c,cls){const L=JSON.stringify(c.look||{});return`<span class="${cls||'fhero'}" ${window.Hero3D?.ok?`data-i3d="hero|${esc(L)}|"`:''}><span class="fini">${esc((c.name||'?')[0].toUpperCase())}</span></span>`}
 function renderFriends(st){const on=FR.on();$('frOff').hidden=on;$('frOn').hidden=!on;$('frOn').classList.toggle('nofr',!!frList&&!frList.length);
@@ -7075,10 +7075,15 @@ function openFriend(id){const st=compute(),ws=weekStart(today()),me=id==='me',r=
     <h2>${esc(c.name)}${me?' (you)':''}</h2><p class="small muted" style="margin:4px 0 0">Lv ${c.level} ${esc(c.title||'')}${c.pet?` · ${esc(c.pet.name)}, ${esc(c.pet.stage)} Lv ${c.pet.lv}`:''}</p>
     <div class="fstats"><div><b>${c.level}</b><small>level</small></div><div><b>${c.streak||0}</b><small>day streak</small></div><div><b>${w.q}/4</b><small>quests this week</small></div></div>
     ${(c.badges&&c.badges.length)?`<div class="fbadges">${c.badges.map(b=>`<div class="fbad">${achMedal(b[0],b[1],'big')}<small>${esc((ACH.find(x=>x.id===b[0])||{}).n||'')}</small></div>`).join('')}</div>`:''}<div class="fq">${bar('Gym',w.gym,g.gym)}${bar('Sport',w.ten,g.ten)}${bar('Steps',w.steps,g.steps,fmtK)}${bar('Eat-well days',w.eat,g.eat)}</div>
-    ${me?'':`<button type="button" class="dbtn" data-duel="${esc(id)}">Challenge to a duel</button><div class="dpickw"></div>${isFr?'<button type="button" class="frrm" style="width:100%">Remove friend</button>':''}`}</div></div>`;
+    ${me?'':`<button type="button" class="dbtn" data-duel="${esc(id)}">Challenge to a duel</button><div class="dpickw"></div>${isFr?'<button type="button" class="frrm" style="width:100%">Remove friend</button>':frList?'<button type="button" class="frmate" style="width:100%">Add friend</button>':''}`}</div></div>`;
   let v=null;const close=()=>{v&&v.destroy();o.classList.add('out');setTimeout(()=>o.remove(),250)};
-  o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.ix'))close();if(e.target.closest('.dbtn')){duelPicker(o.querySelector('.dpickw'),id,c.name,close);e.target.closest('.dbtn').hidden=true;return}if(e.target.closest('.frrm')){if(!confirmRm(e.target.closest('.frrm')))return;try{await FR.remove(id);frList=(frList||[]).filter(x=>x.user_id!==id);close();render();toast('Friend removed')}catch(err){toast(err.message||'Could not remove')}}});
+  o.addEventListener('click',async e=>{if(e.target===o||e.target.closest('.ix'))close();if(e.target.closest('.dbtn')){duelPicker(o.querySelector('.dpickw'),id,c.name,close);e.target.closest('.dbtn').hidden=true;return}if(e.target.closest('.frmate')){if(await frAddMate(id,e.target.closest('.frmate')))close();return}if(e.target.closest('.frrm')){if(!confirmRm(e.target.closest('.frrm')))return;try{await FR.remove(id);frList=(frList||[]).filter(x=>x.user_id!==id);close();render();toast('Friend removed')}catch(err){toast(err.message||'Could not remove')}}});
   document.body.append(o);if(window.Hero3D?.ok){try{v=Hero3D.viewer(o.querySelector('.fhero2'),'hero',JSON.stringify(c.look||{}))}catch(e){}}}
+/* add someone from your guild. Their friend code travels on their hero card, so nobody has to type it */
+async function frAddMate(id,b){const r=gdOthers().find(x=>x.user_id===id),nm=r?.card?.name||'They';if(!r)return false;
+  if(!r.card.code){toast(`${nm} can't be added yet. They need to open the updated app once first.`);return false}
+  b.disabled=true;b.textContent='Adding…';try{await FR.add(r.card.code)}catch(e){b.disabled=false;b.textContent='Add friend';toast(e.message||'Could not add them, try again');return false}
+  if(!(frList||[]).some(x=>x.user_id===id))frList=[...(frList||[]),r];frAt=0;jingle('quest');toast(`You and ${nm} are now friends!`);render();return true}
 function confirmRm(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Tap again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove friend'}},3000);return false}
 
 /* ---------- duels ---------- */
@@ -7682,7 +7687,7 @@ function renderGuild(st){const on=FR.on();
   if(!others.length)$('gdDuels').insertAdjacentHTML('beforeend','<p class="small muted">Invite members to start duelling.</p>');
   const rows=g.mem.slice().sort((a,b)=>frWeek(b.card,g.ws).xp-frWeek(a.card,g.ws).xp);$('gdCount').textContent=`· ranked by XP this week`;
   $('gdMembers').innerHTML=rows.map((m,i)=>{const w=frWeek(m.card,g.ws);return`<div class="card gdmem r${i+1} ${m.me?'me':''}" data-f="${esc(m.id)}"><span class="rk">${i+1}</span>${heroImg(m.card)}<span><b>${esc(m.me?(m.card.name||'You')+' (you)':m.card.name||'Member')}</b>${m.role==='leader'?'<span class="role">LEADER</span>':''}<br><small class="muted">Lv ${m.card.level||1} · ${(w.xp||0).toLocaleString()} XP · ${(w.gym||0)+(w.ten||0)} sessions · ${fmtK(w.steps||0)} steps · ${w.q||0}/4 quests</small></span>
-    <span class="acts">${m.me?'':`<button type="button" class="${busy.has(m.id)?'':'primary'}" data-gduel="${esc(m.id)}" ${busy.has(m.id)?'disabled title="You already have a duel with them"':''}>Duel</button><button type="button" data-gview="${esc(m.id)}">View</button>${lead?`<button type="button" data-gkick="${esc(m.id)}">Remove</button>`:''}`}</span>${gdPick===m.id?'<div class="gdpick dpickw"></div>':''}</div>`}).join('');
+    <span class="acts">${m.me?'':`<button type="button" class="${busy.has(m.id)?'':'primary'}" data-gduel="${esc(m.id)}" ${busy.has(m.id)?'disabled title="You already have a duel with them"':''}>Duel</button><button type="button" data-gview="${esc(m.id)}">View</button>${frList&&!frList.some(f=>f.user_id===m.id)?`<button type="button" data-gfr="${esc(m.id)}">Add friend</button>`:''}${lead?`<button type="button" data-gkick="${esc(m.id)}">Remove</button>`:''}`}</span>${gdPick===m.id?'<div class="gdpick dpickw"></div>':''}</div>`}).join('');
   if(gdPick){const h=$('gdMembers').querySelector('.gdpick'),m=g.mem.find(x=>x.id===gdPick);if(h&&m)duelPicker(h,m.id,m.card.name,()=>{gdPick=null;render()})}
   const can=(frList||[]).filter(f=>!g.mem.some(m=>m.uid===f.user_id));
   $('gdAdd').innerHTML=!lead?`<p class="small muted" style="margin:0">Only the guild leader can invite new members.</p>`:`<h3 style="margin:0 0 8px">Invite friends to the guild</h3>${frList==null?'<p class="small muted">Loading friends…</p>':can.length?`<div class="lb">${can.map(f=>`<div class="gdmem card" style="min-height:0"><span></span>${heroImg(f.card||{})}<span><b>${esc(f.card?.name||'Friend')}</b><br><small class="muted">Lv ${f.card?.level||1}${f.card?.guild?` · in ${esc(f.card.guild.name)}`:''}</small></span><span class="acts">${(gdData.invites||[]).some(i=>i.user_id===f.user_id)?`<span class="small muted">Invite sent</span><button type="button" data-gunv="${esc(f.user_id)}">Cancel</button>`:`<button type="button" class="primary" data-gadd="${esc(f.user_id)}" ${f.card?.guild?'disabled':''}>Invite</button>`}</span></div>`).join('')}</div>`:'<p class="small muted">All your friends are in. Add more friends in Social > Friends, then add them here.</p>'}`;
@@ -7697,6 +7702,7 @@ document.querySelector('[data-tab=guild]').addEventListener('click',async e=>{co
   if(b.id==='gdCancel'){gdEditing=false;render();return}
   if(b.id==='gdRecap'){gdRecap();return}
   if(b.dataset.gduel){gdPick=gdPick===b.dataset.gduel?null:b.dataset.gduel;render();return}
+  if(b.dataset.gfr){frAddMate(b.dataset.gfr,b);return}
   if(b.dataset.gview){openFriend(b.dataset.gview);return}
   if(b.dataset.gkick){if(b.dataset.sure){try{await GD.kick(b.dataset.gkick);toast('Removed from the guild');await gdLoad(true)}catch(err){msg(err.message)}}else{b.dataset.sure=1;b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Remove'}},3000)}return}
   if(b.dataset.gadd){b.disabled=true;try{await GD.add(b.dataset.gadd);jingle('quest');toast('Invite sent. They join once they accept.');await gdLoad(true)}catch(err){msg(err.message);b.disabled=false}return}
