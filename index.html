@@ -1114,6 +1114,30 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
 /* slower laptops: see-through blur over a moving 3D picture costs as much as the picture itself */
 .lu-lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.lu-lite{--glass:rgba(12,16,34,.84)}
 /*/ui77*/
+/*uifilm*/
+/* films: the full-screen player for the intro and the chapter scenes */
+.luf{position:fixed;inset:0;z-index:90;background:#000;color:#fff;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;opacity:0;transition:opacity .35s}
+.luf.in{opacity:1}.luf-host,.luf video{position:absolute;inset:0;width:100%;height:100%}.luf video{object-fit:contain;background:#000}
+.luf-top{position:absolute;z-index:5;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));pointer-events:none}
+.luf-top button{pointer-events:auto;min-width:44px;min-height:44px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(12,14,30,.55);color:#fff;font:600 15px var(--ftx,Inter,sans-serif);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.luf-top .luf-snd{padding:0}.luf-snd svg{width:22px;height:22px}
+.luf button:focus-visible{outline:3px solid #ffd23a;outline-offset:2px}
+.luf-bar{position:absolute;z-index:4;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14);opacity:0;transition:opacity .25s}.luf-bar i{display:block;height:100%;background:#ffb84a;transform-origin:0 0;transform:scaleX(0)}.luf.paused .luf-bar{opacity:1}
+.luf-mid{position:absolute;z-index:3;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:0;background:rgba(12,14,30,.62);color:#fff;display:none;place-items:center}.luf-mid svg{width:38px;height:38px}.luf.paused .luf-mid{display:grid}
+.luf-wait{position:absolute;z-index:3;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#ffb84a;display:none;animation:lufspin 1s linear infinite}.luf.wait:not(.paused):not(.start) .luf-wait{display:block}@keyframes lufspin{to{transform:rotate(1turn)}}
+.luf-msg{position:absolute;z-index:3;left:16px;right:16px;top:calc(50% + 40px);text-align:center;font:500 15px var(--ftx,Inter,sans-serif);text-shadow:0 1px 4px #000}
+.luf-start{position:absolute;inset:0;z-index:4;display:none;background-color:#0a0b18;background-size:0 0}.luf-start::before{content:"";position:absolute;inset:0;background:inherit;background-color:transparent;background-position:center 32%;background-size:cover;background-repeat:no-repeat}.luf.start .luf-start{display:block}
+.luf-start::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,9,22,.35),rgba(8,9,22,0) 26%,rgba(8,9,22,0) 45%,rgba(8,9,22,.94) 82%)}
+.luf-card{position:absolute;z-index:1;left:0;right:0;bottom:0;margin:auto;max-width:420px;padding:0 22px calc(30px + env(safe-area-inset-bottom));display:grid;gap:12px;text-align:center}
+.luf-card b{font:700 40px/1 var(--fpx,"Pixelify Sans",sans-serif);color:#ffd27a;text-shadow:0 3px 0 #3a1c08}.luf-card p{margin:0 0 6px;font:500 16px/1.4 var(--ftx,Inter,sans-serif);color:#f3ecff}
+.luf-card button{min-height:54px;border-radius:16px;font:700 17px var(--ftx,Inter,sans-serif);border:0;background:#ffc23c;color:#241503}.luf-card .luf-no{min-height:44px;background:none;color:#fff;font-weight:600;font-size:15px}
+.luf.start .luf-top,.luf.start .luf-bar,.luf.start .luf-mid{display:none}
+@media(min-aspect-ratio:3/4){.luf-start::before{left:50%;right:auto;width:62.5vh;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
+.lufl{display:grid;gap:12px;width:min(100%,520px);margin:auto}.lufl h2{margin:0}.lufl .hd2{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lufl-i{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:88px;padding:8px 12px 8px 8px;border-radius:16px}.lufl-i img,.lufl-i>i{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#1a1d38;display:block}.lufl-i b{display:block;font-size:16px}.lufl-i small{display:block;margin-top:3px;font-size:13px;opacity:.8;white-space:normal;font-weight:500}.lufl-i svg{width:26px;height:26px}.lufl-i[disabled]{opacity:.6}
+@media(max-width:600px){.owbtns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.luf{transition:none}.luf-wait{animation-duration:3s}}
+/*/uifilm*/
 /*fish88*/
 .fsov{padding:0!important;display:block;background:#0a1420;overflow:hidden!important;z-index:60;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .fshost,.fsload,.fslog{position:absolute;inset:0;border-radius:0!important}.fscv,.fsflat{display:block;width:100%;height:100%}.fsflat{object-fit:cover;image-rendering:pixelated}
@@ -1242,7 +1266,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
       </div>
     </form>
     </details>
-    <details class="card howto"><summary>How Level Up works</summary><div id="howtoBody"></div></details>
+    <details class="card howto"><summary>How Level Up works</summary><div id="howtoBody"></div><button type="button" id="howtoFilm" style="margin-top:12px">Watch the intro</button></details>
   </section>
 
   <!-- ARMOURY -->
@@ -1419,7 +1443,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 90</p>
+      <p class="small muted" style="margin-top:16px">App version 91</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -7172,6 +7196,74 @@ function emoteList(st){let run=0,best=0,prev=null;for(const k of Object.keys(st.
   const wk=Math.max(0,...Object.values(st.weeks).map(w=>w.steps||0)),pl=Math.max(0,...Object.values(st.pets).map(p=>petLvOf(p.xp))),f=(v,g,t)=>({open:v>=g,how:`${t}. You are on ${v>9999?fmtK(v):v}`});
   return[{open:true},{open:true},f(st.workouts,10,'Unlocks at 10 gym sessions'),{open:st.prs.length>0,how:'Unlocks when you set a new gym PR'},f(wk,100000,'Unlocks when you walk 100k steps in one week'),f(st.tennis,10,'Unlocks at 10 sport sessions'),f(best,7,'Unlocks after 7 good nights in a row'),f(pl,10,'Unlocks when a pet reaches level 10')]}
 /*/uijs77*/
+/*uijsfilm*/
+/* ---------- films: intro and chapter scenes ----------
+   LUFilm.open({id,title,video:{hd,sd},poster,start,onEnd}) plays a file.
+   LUFilm.open({id,title,play(host,{end,muted}),onEnd}) plays a live scene. play returns {stop,pause,resume,mute} (all optional).
+   onEnd({skipped,failed}) is called exactly once, whatever happens.
+   LUFilm.add({id,title,sub,thumb,unlocked(),open()}) puts a film in the Story films list. */
+const LUFilm=window.LUFilm=(()=>{
+  const I={play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'};
+  const list=[];let cur=null;
+  const quiet=()=>{try{return localStorage.getItem('lu-sound')==='off'}catch(e){return false}};
+  // a slower line, or a phone told to save data, gets the smaller file
+  const small=()=>{const c=navigator.connection;return!!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<4)))};
+  function open(f){
+    if(cur){try{f.onEnd&&f.onEnd({skipped:true,failed:true})}catch(e){console.warn('film',e)}return null}
+    const o=document.createElement('div');o.className='luf';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',f.title||'Film');
+    o.innerHTML=`<div class="luf-host"></div><div class="luf-wait"></div><div class="luf-msg" role="status"></div><button type="button" class="luf-mid" aria-label="Carry on playing">${I.play}</button><div class="luf-bar"><i></i></div>
+      <div class="luf-start"><div class="luf-card"><b></b><p></p><button type="button" class="luf-go">Play the story</button><button type="button" class="luf-no">Skip</button></div></div>
+      <div class="luf-top"><button type="button" class="luf-snd"></button><button type="button" class="luf-skip">Skip</button></div>`;
+    const q=s=>o.querySelector(s),host=q('.luf-host'),was=document.activeElement,body=document.body,hadEx=body.classList.contains('exopen');let live=null,v=null,gone=false,muted=quiet(),lock=null,slow=0,held=false;
+    const inert=[...body.children].filter(e=>!e.inert&&e.tagName!=='SCRIPT');
+    const sndIcon=()=>{const b=q('.luf-snd');b.innerHTML=muted?I.off:I.on;b.setAttribute('aria-label',muted?'Turn sound on':'Turn sound off')};
+    const setMute=m=>{muted=m;sndIcon();if(v)v.muted=m;try{live?.mute?.(m)}catch(e){console.warn('film',e)}};
+    // the phone wants a tap before it plays with sound; a file that failed is dealt with by its own error handler
+    const refused=e=>{if(!gone&&e&&e.name==='NotAllowedError')pause(true)};
+    const pause=p=>{if(gone||o.classList.contains('start'))return;held=p;o.classList.toggle('paused',p);if(v){if(p)v.pause();else v.play().catch(refused)}else try{p?live?.pause?.():live?.resume?.()}catch(e){console.warn('film',e)}};
+    function end(r={}){if(gone)return;gone=true;cur=null;clearTimeout(slow);
+      try{live?.stop?.()}catch(e){console.warn('film',e)}live=null;if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}}
+      try{lock&&lock.release()}catch(e){}document.removeEventListener('keydown',key,true);document.removeEventListener('visibilitychange',vis);
+      inert.forEach(e=>e.inert=false);if(!hadEx)body.classList.remove('exopen');delete body.dataset.film;o.remove();
+      if(!hadEx&&!document.querySelector('.owov')){try{H3&&H3.start&&H3.start()}catch(e){}}
+      try{was&&was.isConnected&&was.focus({preventScroll:true})}catch(e){}
+      try{f.onEnd&&f.onEnd({skipped:!!r.skipped,failed:!!r.failed})}catch(e){console.warn('film end',e)}}
+    const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();end({skipped:true})}else if(e.key===' '&&!e.target.closest?.('button')){e.preventDefault();e.stopPropagation();pause(!held)}};
+    const vis=()=>{if(gone)return;if(document.hidden){if(v)v.pause();else try{live?.pause?.()}catch(e){}}else if(!held&&!o.classList.contains('start')){if(v)v.play().catch(refused);else try{live?.resume?.()}catch(e){}}};
+    q('.luf-skip').onclick=q('.luf-no').onclick=()=>end({skipped:true});q('.luf-snd').onclick=e=>{e.stopPropagation();setMute(!muted)};q('.luf-mid').onclick=e=>{e.stopPropagation();pause(false)};
+    host.addEventListener('click',()=>{if(f.tap!==false)pause(!held)});
+    const st=q('.luf-start');q('.luf-card b').textContent=f.title||'';q('.luf-card p').textContent=f.sub||'';if(f.poster)st.style.backgroundImage=`url(${f.poster})`;
+    function go(){o.classList.remove('start');o.classList.add('wait');v.muted=muted;
+      return v.play().then(()=>{if(gone)return;q('.luf-skip').focus({preventScroll:true})})}
+    function film(){v=document.createElement('video');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.disablePictureInPicture=true;v.setAttribute('disableremoteplayback','');v.preload='auto';v.muted=muted;
+      const lo=small()&&f.video.sd;v.src=lo?f.video.sd:f.video.hd;
+      const wait=w=>{o.classList.toggle('wait',w);clearTimeout(slow);q('.luf-msg').textContent='';if(w)slow=setTimeout(()=>{if(gone||o.classList.contains('start'))return;
+        // still waiting: drop to the small file once and carry on from the same place
+        if(f.video.sd&&!v.src.endsWith(f.video.sd)){const t=v.currentTime;v.src=f.video.sd;v.addEventListener('loadedmetadata',()=>{v.currentTime=t},{once:true});if(!held)v.play().catch(()=>{});wait(true)}else q('.luf-msg').textContent='Your connection is slow. You can skip this and watch it later from the Story map.'},7000)};
+      v.addEventListener('waiting',()=>wait(true));v.addEventListener('playing',()=>wait(false));v.addEventListener('timeupdate',()=>{q('.luf-bar i').style.transform=`scaleX(${v.duration?v.currentTime/v.duration:0})`});
+      v.addEventListener('ended',()=>end());v.addEventListener('error',()=>{if(gone||!v.getAttribute('src'))return;if(f.video.sd&&!v.src.endsWith(f.video.sd)){v.src=f.video.sd;if(!o.classList.contains('start'))v.play().catch(()=>{});return}toast('The film could not load. You can watch it later from the Story map.');end({skipped:true,failed:true})});
+      host.append(v);
+      if(f.start){o.classList.add('start');q('.luf-go').onclick=()=>go().catch(refused);q('.luf-go').focus({preventScroll:true})}
+      else go().catch(refused)}
+    cur={end};sndIcon();body.append(o);body.dataset.film='1';inert.forEach(e=>{if(e.id!=='toastHost')e.inert=true});body.classList.add('exopen');try{H3&&H3.stop&&H3.stop()}catch(e){}
+    document.addEventListener('keydown',key,true);document.addEventListener('visibilitychange',vis);requestAnimationFrame(()=>o.classList.add('in'));
+    try{navigator.wakeLock?.request('screen').then(l=>{if(gone)l.release();else lock=l}).catch(()=>{})}catch(e){}
+    try{if(f.video)film();else{live=f.play(host,{end:()=>end(),muted})||null;if(gone){try{live?.stop?.()}catch(e){}live=null}else q('.luf-skip').focus({preventScroll:true})}}
+    catch(e){console.warn('film start',e);end({failed:true})}
+    return{end:()=>end({skipped:true})}}
+  const seen=()=>{try{return!!localStorage.getItem('lu-intro')}catch(e){return true}},mark=()=>{try{localStorage.setItem('lu-intro','1')}catch(e){}};
+  const introF=x=>({id:'intro',title:'Level Up',sub:'The Ashen King put out every fire in the land. One ember is left, and it found you.',poster:'film/start.jpg',video:{hd:'film/intro.mp4',sd:'film/intro-small.mp4'},...x});
+  const intro=onEnd=>{mark();return open(introF({onEnd}))};
+  // someone brand new on this device: offer the intro first, then carry on
+  function first(then=()=>{}){if(seen()||cur||(S.profile.goals&&S.profile.goals.name)||Object.keys(S.days||{}).length)return then();open(introF({start:true,onEnd:()=>{mark();then()}}))}
+  function add(x){const i=list.findIndex(l=>l.id===x.id);if(i<0)list.push(x);else list[i]=x}
+  add({id:'intro',title:'The Ashen King',sub:'How the great flame went out, and why it needs you',thumb:'film/thumb.jpg',unlocked:()=>true,open:()=>intro()});
+  function show(){const o=document.createElement('div');o.className='overlay iosg';o.setAttribute('role','dialog');o.setAttribute('aria-label','Story films');
+    o.innerHTML=`<div class="card lufl"><div class="hd2"><h2>Story films</h2><button type="button" class="mapx" aria-label="Close"></button></div>${list.map((l,i)=>{const u=!l.unlocked||l.unlocked();return`<button type="button" class="lufl-i" data-i="${i}" ${u?'':'disabled'}>${l.thumb&&u?`<img src="${esc(l.thumb)}" alt="">`:'<i></i>'}<span><b>${esc(l.title)}</b><small>${esc(u?l.sub||'':l.how||'Keep playing the story to unlock this')}</small></span>${u?I.play:I.lock}</button>`}).join('')}</div>`;
+    const done=()=>{o.remove();document.removeEventListener('keydown',k,true)},k=e=>{if(e.key==='Escape'&&!cur){e.preventDefault();e.stopPropagation();done()}};
+    o.addEventListener('click',e=>{const b=e.target.closest('.lufl-i');if(b){list[+b.dataset.i].open();return}if(e.target===o||e.target.closest('.mapx'))done()});document.addEventListener('keydown',k,true);document.body.append(o);o.querySelector('.lufl-i').focus({preventScroll:true})}
+  return{open,add,show,intro,first,get on(){return!!cur}}})();
+/*/uijsfilm*/
 /* ---------- UI: log form ---------- */
 let curDate=today(),eatV=null,dirty=false;
 $('eatSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;eatV=eatV===b.dataset.e?null:b.dataset.e;paintMeals();dirty=true;preview();snap()});
@@ -7536,7 +7628,7 @@ function bossPic(c,eye){const cv=document.createElement('canvas');cv.width=cv.he
   R.forEach((r,yy)=>[...r].forEach((ch,xx)=>{if(ch==='.')return;x.fillStyle={a:'#141428',b:c,c:'#ffffff',d:eye||'#ff3a4a',e:'#141428',f:'#ff9aa8'}[ch];x.fillRect(xx+4,yy+6,1,1)}));return cv.toDataURL()}
 /* --- overworld screen --- */
 function openStory(){if(document.querySelector('.owov'))return;storyBegin();const st=compute(),art=owArt();const ov=document.createElement('div');ov.className='overlay owov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Story map');try{H3&&H3.stop&&H3.stop()}catch(e){}
-  ov.innerHTML=`<canvas class="owcv"></canvas><div class="owtop"><div class="owttl"><b>Story</b><span class="owch"></span></div><div class="owbtns"><button type="button" class="owexp">Explore</button><button type="button" class="owme">Find me</button><button type="button" class="mapx owx" aria-label="Close"></button></div></div><div class="owbanner" hidden></div><div class="owsheet" hidden></div>`;
+  ov.innerHTML=`<canvas class="owcv"></canvas><div class="owtop"><div class="owttl"><b>Story</b><span class="owch"></span></div><div class="owbtns"><button type="button" class="owexp">Explore</button><button type="button" class="owfilm">Films</button><button type="button" class="owme">Find me</button><button type="button" class="mapx owx" aria-label="Close"></button></div></div><div class="owbanner" hidden></div><div class="owsheet" hidden></div>`;
   document.body.append(ov);let ow3=null;const cv=ov.querySelector('.owcv'),x=cv.getContext('2d'),sheet=ov.querySelector('.owsheet'),banner=ov.querySelector('.owbanner');
   let W=0,H=0,dpr=1,z=1,cam={x:0,y:0},raf=0,t0=performance.now(),walk=null,heroImgEl=null,tw=null;
   const s=storyState(),cur=storyCur(),idx=cur?SQ.indexOf(cur):SQ.length;let heroAt=idx>0?OW_NODES[Math.min(idx,SQ.length)-1]:OW_CAMP;if(!cur)heroAt=OW_NODES[SQ.length-1];
@@ -7605,7 +7697,7 @@ function openStory(){if(document.querySelector('.owov'))return;storyBegin();cons
   const close=()=>{cancelAnimationFrame(raf);if(ow3)ow3.destroy();removeEventListener('resize',size);document.removeEventListener('keydown',key);ov.remove();try{H3&&H3.start&&H3.start()}catch(e){}render()};
   const key=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',key);
   ov.querySelector('.owx').addEventListener('click',close);ov.querySelector('.owexp').addEventListener('click',()=>{const q=storyCur();close();openExplore(q?q.ch.id:'sky')});
-  ov.querySelector('.owme').addEventListener('click',()=>ow3?ow3.focus('hero'):center(heroAt,true));
+  ov.querySelector('.owfilm').addEventListener('click',()=>LUFilm.show());ov.querySelector('.owme').addEventListener('click',()=>ow3?ow3.focus('hero'):center(heroAt,true));
   const heroIdx0=OW_NODES.indexOf(heroAt);
   if(window.Hero3D?.ok&&Hero3D.overworld){try{const host=document.createElement('div');host.className='ow3host';ov.insertBefore(host,ov.firstChild);cv.style.display='none';
     ow3=Hero3D.overworld(host,{W:OW.W,H:OW.H,cell:8,land:(px,py)=>owLand(px,py)>.02,biome:(px,py)=>owBiome(px,py)[0],lake:owLakeIn,paths:art.paths,nodes:OW_NODES.map(n=>({x:n.x,y:n.y,boss:!!n.q.boss})),camp:OW_CAMP,volcano:{x:1215,y:235},
@@ -8570,7 +8662,7 @@ function iosGuide(){const o=document.createElement('div');o.className='overlay i
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.append(o)}
 paintInst();
 let nameAsked=false;
-function askName(){if(nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.name))return;if(!$('login').hidden)return;if(S.sb&&!['synced','local'].includes(S.sync))return;if(S.sb&&S.user&&S.sync!=='synced')return;
+function askName(){if(document.body.dataset.film||nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.name))return;if(!$('login').hidden)return;if(S.sb&&!['synced','local'].includes(S.sync))return;if(S.sb&&S.user&&S.sync!=='synced')return;
   nameAsked=true;welcome()}
 function welcome(){const o=document.createElement('div');o.className='overlay iosg wlc';let step=0,nm='',sport='sports';
   const dots=()=>`<div class="dots">${[0,1,2].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>`;
@@ -8597,14 +8689,14 @@ function howtoList(){return`<ul class="small" style="margin:0;padding-left:20px;
   <li><b>Play with friends</b>: add them in Friends, challenge them to duels, and team up in a Guild for weekly targets.</li>
   <li><b>Weekly boss</b>: steps, food, sleep and training each land a hit when you reach that week's goal. The fight opens on Monday, and 3 of 4 wins it.</li>
   <li><b>Emotes</b>: tap the smile in Explore. New ones open as you train, walk and sleep.</li></ul>`}
-$('howtoBody')&&($('howtoBody').innerHTML=howtoList());
+$('howtoFilm').addEventListener('click',()=>LUFilm.intro());$('howtoBody')&&($('howtoBody').innerHTML=howtoList());
 function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
 async function boot(){
   if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){setSync('local');return}
   S.sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
   let session=null;try{session=(await S.sb.auth.getSession()).data.session}catch(e){}
   if(session)await afterSignIn(session.user);
-  else{setSync('local');if(!localStorage.getItem('levelup-skip-login')||localStorage.getItem('lu-invite'))showLogin()}
+  else{setSync('local');if(!localStorage.getItem('levelup-skip-login')||localStorage.getItem('lu-invite'))LUFilm.first(showLogin)}
   S.sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='SIGNED_OUT'){S.user=null;setSync('local')}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.user)S.flush().then(()=>S.pull())});
   addEventListener('online',()=>{if(S.user)S.flush().then(()=>S.pull())});
