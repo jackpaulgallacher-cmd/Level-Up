@@ -1147,6 +1147,26 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
 @media(max-height:480px){.fspan{gap:6px;bottom:8px}.fsgo,.fsgo:active:not(:disabled){min-height:46px}.fsbig b{font-size:60px}.fsbig{top:14%}.fscard{gap:8px;padding:12px;left:14px;right:auto;margin:0;width:340px}}
 @media(prefers-reduced-motion:reduce){.fsbig.in{animation:none}.fscard,.fsload{transition:none}}
 /*/fish88*/
+/*first5*/
+/* the camp shows behind sign-up and the welcome, without the buttons a new player can't use yet */
+body:has(#login:not([hidden]),.wlc) :is(.srail,.track,.abar,.weekq,.bossbtn,main),body:has(#login:not([hidden]),.wlc)>:is(header,.tabs){opacity:0!important;pointer-events:none}
+#login{background:linear-gradient(180deg,rgba(8,12,28,.35),rgba(8,12,28,.78));overflow-y:auto;padding:calc(16px + var(--sat)) 16px calc(16px + var(--sab))}#login .card,.wlc>.card{background:rgba(16,22,43,.95);border-radius:22px;padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#login h2,.wlc h2{margin:0;font-size:25px;line-height:1.15}#login p{margin:0}.lgpw{position:relative;display:block}.lgpw input{padding-right:70px}.lgpw button{position:absolute;right:4px;top:50%;translate:0 -50%;min-height:36px;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--gold);font-size:13.5px}
+#login .primary,.wlc .primary{min-height:52px;border-radius:16px;font-size:17px;width:100%}#lgMode{min-height:46px;border-radius:16px;width:100%}#lgSkip{min-height:44px;font-size:14px}#lgMsg:empty{display:none}#lgMsg{color:#ffd08a}
+.wlc{background:linear-gradient(180deg,rgba(8,12,28,.35),rgba(8,12,28,.78));z-index:45}.wlc>.card{width:min(440px,100%);max-width:440px;margin:auto;display:grid;gap:11px}.wlst{height:clamp(120px,22svh,250px);margin:-6px 0 -4px;position:relative;background:radial-gradient(circle at 50% 72%,rgba(255,210,90,.2),transparent 62%)}.wlst>div{position:absolute;inset:0}
+.wlc .copts{gap:5px}.wlc .copts button{min-height:44px;border-radius:12px;padding:0 6px;font-size:13.5px;flex:1 0 auto}.wlc form .primary{position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 5px #10162b,0 14px 0 5px #10162b}@media(max-width:380px){.wlc .copts button{padding:0 3px;font-size:13px}}.wlc .copts .sw{flex:0 0 44px;width:44px;border-radius:50%}.wlc .copts button[aria-pressed=true]:not(.sw){background:var(--gold);color:#10142a;border-color:var(--gold);box-shadow:none}.wlrow{display:flex;gap:7px;justify-content:space-between}
+.pace{display:grid;gap:8px}.pace button{display:grid;gap:2px;text-align:left;justify-items:start;min-height:62px;padding:9px 14px;border-radius:16px;white-space:normal}.pace b{font-size:16px}.pace small{font-size:13px;font-weight:500;color:#b9c2e4;line-height:1.35}.pace button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:rgba(255,210,90,.12)}
+.wlc details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;color:#b9c2e4;text-decoration:underline}
+/* first steps: one card at a time on Home, everything else waits */
+.fsc{display:none}[data-m=home] .fsc:not([hidden]){display:grid}.fsc{position:absolute!important;left:50%;bottom:122px;z-index:4!important;width:min(420px,calc(100% - 24px));transform:translateX(-50%);gap:9px;padding:14px;border-radius:20px;background:rgba(12,16,34,.95);border:1px solid rgba(255,210,90,.6);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.fsc[hidden]{display:none!important}.fsh{display:flex;justify-content:space-between;align-items:center;gap:10px}.fsh h2{margin:0;font-size:20px;line-height:1.15}.fsh span{display:flex;gap:5px;flex:none}.fsh span i{width:18px;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}.fsh span i.on{background:var(--gold)}
+.fsc p{margin:0;font-size:14.5px;line-height:1.4;color:#d3d9f2}.fsb{display:flex;gap:8px}.fsb button{min-height:48px;border-radius:14px;font-size:15px;padding:0 14px}.fsb .primary{flex:1}.fsb .lk{background:none;border:0;box-shadow:none;color:#b9c2e4;font-weight:600}
+body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-fs="1"] .abl i{animation:fsp 1.8s ease-in-out infinite}@keyframes fsp{50%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,210,90,.35),0 0 20px rgba(255,210,90,.45)}}
+.fsnext{position:absolute;left:50%;bottom:calc(24px + var(--sab));translate:-50% 0;z-index:6;min-height:52px;padding:0 24px;border-radius:26px;font-size:16px;white-space:nowrap}
+#fsShop{margin-bottom:18px}#fsShop p{margin:-2px 0 10px}
+.items>p{grid-column:1/-1}.gs.none small{font-size:9.5px;line-height:1;color:var(--muted);font-weight:600}.gs.none{align-content:center}.gs.none em{line-height:1}
+@media(min-width:901px){.fsc{bottom:158px}}@media(prefers-reduced-motion:reduce){body.fs .abl i{animation:none!important;border-color:var(--gold)}}
+/*/first5*/
 </style>
 </head>
 <body>
@@ -1186,6 +1206,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
       <button type="button" class="orb" id="s3explore" aria-label="Explore your world"><i><i class="uic" data-u="compass"></i></i><span>Explore</span></button>
       <button type="button" class="abl" data-s="food"></button><button type="button" class="abl" data-s="train"></button>
     </div>
+    <div class="fsc" id="fsCard" role="region" aria-label="First steps" hidden></div>
     <div class="bnr" id="bnr"><div><small id="bnrSub"></small><h1 id="bnrT"></h1></div><button type="button" class="gbtn gold" id="bnrB" hidden></button></div>
     <button type="button" class="gbtn" id="custBtn">Customise</button>
   </div>
@@ -1248,7 +1269,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
   <!-- ARMOURY -->
   <section data-tab="gym" hidden>
     <div class="card"><div class="hd"><h2>This week</h2><span id="trSum" class="gold"></span></div><div class="wkstrip" id="trWeek"></div></div>
-    <p class="muted" id="gymIntro">Every exercise, set, rep and weight from Hevy. Add your Hevy API key under More &gt; Imports and your workouts fill in here automatically.</p>
+    <p class="muted" id="gymIntro">Tap Train on Home to log a session. To see every set and your strength levels, add your lifts under Full daily log on Home, or connect Hevy with Import Hevy above.</p>
     <div id="trLast"></div>
     <div class="card"><div class="hd"><h2>Key lifts</h2><span id="strTotal"></span><button type="button" class="gbtn" id="klEdit">Choose</button></div><div class="slv" id="strLevels"></div><details class="hint"><summary>How strength levels work</summary><p class="small muted">Each key lift levels up as your estimated one-rep max climbs. Every level gained earns 40 XP and 15 gold. Ranks follow the armour tiers, Leather up to Celestial, every 4 levels.</p></details></div>
     <div class="recapgrid" id="gymStats"></div>
@@ -1274,6 +1295,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
     <div class="ptitle"><h1>Armoury</h1><span class="chip goldpill"><i class="uic" data-u="coin"></i><span id="armGold">0</span></span></div>
     <button type="button" class="forge" id="forge" hidden></button>
     <div class="fchips" id="armF" role="group" aria-label="Filter items"></div>
+<div id="fsShop" hidden></div>
 <div class="asec" data-f="yours"><div class="hd"><h2>Yours</h2></div><div class="items" id="owned"></div></div>
 <div class="asec" data-f="armour"><div class="hd"><h2>Armour forge</h2></div><p class="small muted">Each tier is made from the one before.</p><div class="tsets" id="shopArmour"></div></div>
 <div class="asec" data-f="hand"><div class="hd"><h2>Weapons and held items</h2></div><div class="items" id="shopHand"></div></div>
@@ -1419,7 +1441,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 90</p>
+      <p class="small muted" style="margin-top:16px">App version 91</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -1434,15 +1456,16 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
 </main>
 
 <div id="login" hidden>
-  <form class="card" id="loginForm">
-    <h2 style="margin:0">Sign in</h2>
-    <p id="lgInvite" class="small" hidden>You've been invited! Create an account and you'll be friends with whoever sent the link.</p>
-    <p class="small muted" style="margin:0">Sign in so your progress syncs between your phone and PC.</p>
-    <label>Email<input type="email" id="lgEmail" autocomplete="email" required></label>
-    <label>Password<input type="password" id="lgPass" autocomplete="current-password" minlength="6" required></label>
-    <div class="row"><button class="primary" type="submit" style="flex:1">Sign in</button><button type="button" id="lgCreate" style="flex:1">Create account</button></div>
-    <p class="small" id="lgMsg" style="margin:0"></p>
-    <button type="button" class="linkbtn" id="lgSkip">Skip, keep progress on this device only</button>
+  <form class="card" id="loginForm" data-mode="up">
+    <h2 id="lgT">Create your account</h2>
+    <p id="lgInvite" class="small" hidden>A friend invited you! Create an account and you'll be friends straight away.</p>
+    <p class="small muted" id="lgSub"></p>
+    <label>Email<input type="email" id="lgEmail" autocomplete="email" inputmode="email" required></label>
+    <label>Password<span class="lgpw"><input type="password" id="lgPass" autocomplete="new-password" minlength="6" required><button type="button" id="lgShow" aria-label="Show password">Show</button></span></label>
+    <p class="small" id="lgMsg" role="alert"></p>
+    <button class="primary" type="submit" id="lgGo">Create account</button>
+    <button type="button" id="lgMode">I already have an account</button>
+    <button type="button" class="linkbtn" id="lgSkip">Skip, save on this device only</button>
   </form>
 </div>
 <div class="qsheet" id="qSheet" hidden><div class="qsback"></div><div class="qlog" id="qlog" role="dialog" aria-modal="true" aria-labelledby="qlT"><i class="qgrab" aria-hidden="true"></i><div class="qhead"><div><h2 id="qlT">Quick log</h2><span class="small muted" id="qlLeft"></span></div><button type="button" class="mapx" id="qlX" aria-label="Close"></button></div><div class="qrow" id="qlRow"></div><div class="qmins" id="qlMins" hidden></div><div class="qpanel" id="qlPanel" hidden></div><p class="small muted qinfo" id="qlInfo"></p></div></div>
@@ -6265,14 +6288,16 @@ function openItem(id,from){const it=IT[id];if(!it)return;const st=compute(),own=
     <div class="ihow ${own?'own':''}">${esc(itemHow(it,st))}</div>${it.slot==='pet'&&ELDER_NAME[id]?`<div class="ievo">At pet level 20 it evolves into the <b>${esc(ELDER_NAME[id])}</b>.${ta?' <button type="button" class="ievob">See Elder form</button>':''}</div>`:''}<div class="iacts">${btns.map((b,i)=>`<button type="button" data-k="${i}" ${b.disabled?'disabled':''}>${esc(b.textContent)}</button>`).join('')}</div></div></div>`;
   document.body.append(o);let v=null;if(ta)try{v=Hero3D.viewer(o.querySelector('.iview'),ta[0],ta[1],ta[2]||undefined)}catch(e){}if(ta&&!v)o.querySelector('.iview').innerHTML=itemIcon2D(it);
   const close=()=>{if(o.classList.contains('out'))return;o.classList.add('out');setTimeout(()=>{v&&v.destroy();o.remove()},300)};
-  o.addEventListener('click',e=>{const eb=e.target.closest('.ievob');if(eb){const el=eb.dataset.on!=='1';eb.dataset.on=el?'1':'';eb.textContent=el?'See normal form':'See Elder form';const vw=o.querySelector('.iview');if(v)v.destroy();vw.innerHTML='';try{v=Hero3D.viewer(vw,ta[0],ta[1],el?'elder':undefined)}catch(err){}o.querySelector('.istage').classList.toggle('evo',el);o.querySelector('.ibody h2').textContent=el?ELDER_NAME[id]:it.name;return}const b=e.target.closest('.iacts button');if(b){const t=btns[+b.dataset.k];close();if(t&&t.isConnected)setTimeout(()=>t.click(),50);return}if(e.target===o||e.target.closest('.ix'))close()});
+  o.addEventListener('click',e=>{const eb=e.target.closest('.ievob');if(eb){const el=eb.dataset.on!=='1';eb.dataset.on=el?'1':'';eb.textContent=el?'See normal form':'See Elder form';const vw=o.querySelector('.iview');if(v)v.destroy();vw.innerHTML='';try{v=Hero3D.viewer(vw,ta[0],ta[1],el?'elder':undefined)}catch(err){}o.querySelector('.istage').classList.toggle('evo',el);o.querySelector('.ibody h2').textContent=el?ELDER_NAME[id]:it.name;return}const b=e.target.closest('.iacts button');if(b){const t=btns[+b.dataset.k];close();if(t)setTimeout(()=>{const k=['buy','equip','unequip','ench'].find(k=>t.dataset[k]);(t.isConnected?t:k&&document.querySelector(`[data-tab="${tab}"] .item[data-id="${id}"] [data-${k}="${t.dataset[k]}"]${k==='ench'?`[data-slot="${t.dataset.slot}"]`:''}`))?.click()},50);return}if(e.target===o||e.target.closest('.ix'))close()});
   o.addEventListener('keydown',e=>{if(e.key==='Escape')close()});o.querySelector('.ix').focus()}
 const rarTag=it=>`<span class="rtag" style="--rc:${it.rarCol}">${it.rarName}</span>`;
 const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const CHEST_POOL=ITEMS.filter(i=>i.chest).map(i=>i.id),BOSS_POOL=ITEMS.filter(i=>i.boss).map(i=>i.id);
 const BOSS_EPOCH=new Date(2024,0,1);
-const isBoss=ws=>Math.round((parseYmd(ws)-BOSS_EPOCH)/6048e5)%4===3;
-const weekGoals=(g,ws)=>isBoss(ws)?{...g,wSteps:Math.round(g.wSteps*1.4/1000)*1000,wGym:Math.max(g.wGym2||0,g.wGym+1),wGym2:0,wTen:Math.max(g.wTen2||0,g.wTen+1),wTen2:0,wEat:7}:g;
+const joinN=ws=>{const j=S.profile.joined;return j&&weekStart(j)===ws?7-Math.round((parseYmd(j)-parseYmd(ws))/864e5):0};
+const firstGoals=(g,n)=>n===7?g:{...g,wSteps:Math.max(1000,Math.round(g.wSteps*n/7000)*1000),wGym:Math.max(1,Math.round(g.wGym*n/7)),wGym2:0,wTen:Math.max(1,Math.round(g.wTen*n/7)),wTen2:0,wEat:Math.max(1,Math.min(n,Math.round(g.wEat*n/7)))};
+const isBoss=ws=>!joinN(ws)&&Math.round((parseYmd(ws)-BOSS_EPOCH)/6048e5)%4===3;
+const weekGoals=(g,ws)=>joinN(ws)?firstGoals(g,joinN(ws)):isBoss(ws)?{...g,wSteps:Math.round(g.wSteps*1.4/1000)*1000,wGym:Math.max(g.wGym2||0,g.wGym+1),wGym2:0,wTen:Math.max(g.wTen2||0,g.wTen+1),wTen2:0,wEat:7}:g;
 const liftKey=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
 const e1rm=(kg,r)=>kg*(1+Math.min(r||1,12)/30);
 const ENCH_SLOTS=[['head','helmet'],['body','chestplate'],['legs','leggings'],['hand','held item']];
@@ -6495,9 +6520,9 @@ function lobbyData(st){if(!FR.on()||!frList)return null;const ws=weekStart(today
   for(const f of fr){const v=xp(f.card);if(v>best){best=v;mvp=f.user_id}}if(meXp>=best&&meXp>0){mvp='me';best=meXp}
   return{fr,auto,pick,mvp,best,xp,meXp}}
 function paintLobby(st){if(!H3||!H3.lobby)return;const L=['hero','train'].includes($('stageSec').dataset.m)?null:lobbyData(st);$('s3lobby').hidden=!L||!L.fr.length;$('scene3d').classList.toggle('haslobby',!!(L&&L.pick.length));if(!L){H3.lobby([],null,null);return}
-  const shown=L.pick.map(f=>f.user_id),mvp=L.mvp==='me'||shown.includes(L.mvp)?L.mvp:null;
+  const shown=L.pick.map(f=>f.user_id),mvp=!L.fr.length?null:L.mvp==='me'||shown.includes(L.mvp)?L.mvp:null;
   H3.lobby(L.pick.map(f=>({id:f.user_id,name:f.card.name||'Friend',sub:'Lv '+(f.card.level||1),look:f.card.look||{}})),id=>openFriend(id),mvp);
-  $('s3name').textContent=(S.goals().name||'Hero')+(L.mvp==='me'?' · MVP':'')}
+  $('s3name').textContent=(S.goals().name||'Hero')+(L.mvp==='me'&&L.fr.length?' · MVP':'')}
 function openLobby(){const st=compute(),L=lobbyData(st);if(!L)return;let sel=L.auto?null:L.pick.map(f=>f.user_id);
   const ov=document.createElement('div');ov.className='overlay xpl';
   const draw=()=>{const cur=sel||L.pick.map(f=>f.user_id),rows=[...L.fr].sort((a,b)=>L.xp(b.card)-L.xp(a.card));
@@ -6669,7 +6694,7 @@ $('icsBtn').addEventListener('click',async()=>{const g=S.goals(),[hh,mm]=(g.remi
   $('remindMsg').textContent=`Downloaded a daily ${g.remind||'20:00'} reminder. Open it to add it to your calendar. On iPhone, open the file from Downloads and tap Add All.`});
 $('notifBtn').addEventListener('click',async()=>{if(!('Notification' in self)){$('remindMsg').textContent='Notifications are not supported here. Use the calendar reminder instead.';return}
   const r=await Notification.requestPermission();$('remindMsg').textContent=r==='granted'?'Done. If the app is open at your reminder time and you have not logged today, you will get a notification.':'Notifications were not allowed. The calendar reminder still works.'});
-function checkRemind(){if(!S.ready)return;const g=S.goals(),t=today(),now=new Date(),[hh,mm]=(g.remind||'20:00').split(':').map(Number);
+function checkRemind(){if(!S.ready||!S.goals().name||!$('login').hidden||(S.profile.fs&&!S.profile.fs.done))return;const g=S.goals(),t=today(),now=new Date(),[hh,mm]=(g.remind||'20:00').split(':').map(Number);
   if(now.getHours()*60+now.getMinutes()<hh*60+mm||S.days[t])return;
   let k='';try{k=localStorage.getItem('levelup-reminded')||''}catch(e){}if(k===t)return;try{localStorage.setItem('levelup-reminded',t)}catch(e){}
   {const sk=compute().streak;toast(sk>0?'Reminder: log today to keep your '+sk+' day streak going':'Reminder: log today to start a streak')}
@@ -6892,8 +6917,8 @@ function stageMode(){const g=grpOf(tab)[0],sec=$('stageSec'),m=tab==='today'?'ho
   if(m==='train'||m==='social'){const T={gym:['Strength · Sport','Training'],history:['Your journey','History'],friends:['Friends · Duels','Social'],guild:['Stronger together','Guild']}[tab]||['',''];$('bnrSub').textContent=T[0];$('bnrT').textContent=T[1];
     const b=$('bnrB');b.dataset.a=m==='social'?'lobby':tab==='gym'?'hevy':'review';b.textContent=m==='social'?'Lobby':tab==='gym'?'Import Hevy':'Week in review';b.hidden=m==='social'&&$('s3lobby').hidden}
   frameStage()}
-function frameStage(){const sec=$('stageSec'),m=sec.dataset.m;if(!H3||!H3.frame||!m)return;const W=innerWidth,k=m+(W<=900?'s':'l');if(sec._fr===k||(sec._fr==='camp'&&m==='home'))return;sec._fr=k;
-  const small=W<=900,F={home:small?{d:1.36,sy:-.11}:{d:1.18,sy:-.02},hero:small?{d:.98,sy:-.03}:{d:.98,sy:0},train:{spot:[12.4,2.6,14,small?.98:.8,.42,.3]},social:{d:small?.86:.8,sy:small?-.02:0}};
+function frameStage(){const sec=$('stageSec'),m=sec.dataset.m;if(!H3||!H3.frame||!m)return;const W=innerWidth,fs=m==='home'&&document.body.classList.contains('fs'),k=m+(W<=900?'s':'l')+(fs?'f':'');if(sec._fr===k||(sec._fr==='camp'&&m==='home'))return;sec._fr=k;
+  const small=W<=900,F={home:fs?(small?{d:1.6,sy:.13}:{d:1.3,sy:.1}):small?{d:1.36,sy:-.11}:{d:1.18,sy:-.02},hero:small?{d:.98,sy:-.03}:{d:.98,sy:0},train:{spot:[12.4,2.6,14,small?.98:.8,.42,.3]},social:{d:small?.86:.8,sy:small?-.02:0}};
   requestAnimationFrame(()=>{if(!H3)return;H3.resize();if(sec._fr===k)H3.frame(F[m])})}
 addEventListener('resize',()=>frameStage());
 $('bnrB').addEventListener('click',e=>{const a=e.currentTarget.dataset.a;if(a==='lobby')openLobby();else if(a==='review')openWeekReview();else if(S.profile.hevyKey){toast('Checking Hevy for new workouts');hevyImport(true)}else showTab('health')});
@@ -6901,8 +6926,8 @@ $('hudMe').addEventListener('click',()=>showTab('hero'));
 /* home: weekly quests, quest tracker and ability bar */
 function renderHome(st){const el=$('hRings');if(!el)return;if(!document.body.dataset.pg){document.body.dataset.pg=tab;stageMode()}
   const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),left=Math.max(0,Math.round((parseYmd(addDays(ws,6))-parseYmd(today()))/864e5));
-  const IC={steps:'steps',gym:'gym',ten:'sport',eat:'food'},C={steps:UIC.steps,gym:UIC.gym,ten:UIC.ten,eat:UIC.food},NM={steps:G=>`Walk ${fmtK(G)} steps`,gym:G=>`Gym ${G} times`,ten:G=>`Sport ${G} times`,eat:G=>`Eat well ${G} days`};
-  $('wqT').textContent=isBoss(ws)?'Challenge week':'Weekly quests';$('wqL').textContent=left?left+(left===1?' day left':' days left'):'Last day';
+  const IC={steps:'steps',gym:'gym',ten:'sport',eat:'food'},C={steps:UIC.steps,gym:UIC.gym,ten:UIC.ten,eat:UIC.food},NM={steps:G=>`Walk ${fmtK(G)} steps`,gym:G=>G===1?'Gym once':`Gym ${G} times`,ten:G=>G===1?'Sport once':`Sport ${G} times`,eat:G=>`Eat well ${G} day${G===1?'':'s'}`};
+  $('wqT').textContent=joinN(ws)?'Your first week':isBoss(ws)?'Challenge week':'Weekly quests';$('wqL').textContent=left?left+(left===1?' day left':' days left'):'Last day';
   const key=JSON.stringify([ws,WQ.map(q=>[q.val(a),q.goal(g)])]);if(el._k!==key){el._k=key;
     el.innerHTML=WQ.map(q=>{const v=q.val(a)||0,G=q.goal(g)||1,done=v>=G,f=q.id==='steps'?fmtK:String;return`<div class="wqo${done?' done':''}" style="--c:${C[q.id]}" title="${esc(q.name)}: ${q.fmt?q.fmt(v):v} of ${q.fmt?q.fmt(G):G}"><span class="wqt">${uic(IC[q.id]||'gym')}<b>${(NM[q.id]||(()=>q.name))(G)}</b><em>${done?'Done':q.id==='steps'?f(v):v+'/'+G}</em></span><div class="bar"><i style="width:${Math.min(100,v/G*100)}%"></i></div></div>`}).join('')}
   renderTrack(st);renderBoss(st);paintAbar(st)}
@@ -6940,7 +6965,7 @@ function itemTag(it,own,lock,needs,eq,ench){const on=it.slot==='ench'?Object.val
 function renderHero(st){const eq=S.profile.equipped||{},E=S.profile.ench||{},at=s=>s==='ench'?IT[E.hand||E.body||E.head||E.legs]:IT[eq[s]];
   $('hpName').textContent=S.goals().name||'Hero';$('hpMed').innerHTML=achTop(st).map(([id,t])=>achMedal(id,t,'sm')).join('');
   const all=GSLOTS.slice(0,6).map(s=>IT[eq[s]]).filter(Boolean),pow=all.reduce((a,i)=>a+gPow(i),0)+Object.entries(E).reduce((a,[s,id])=>a+(eq[s]&&IT[id]?gPow(IT[id]):0),0);$('hpPow').textContent=`Gear power ${pow.toLocaleString()}`;
-  $('gSlots').innerHTML=GSLOTS.map(s=>{const it=at(s);return`<button type="button" role="tab" class="gs${it?'':' none'}" data-s="${s}" aria-selected="${s===gSel}" aria-label="${SLOT_NAME[s]}: ${it?esc(it.name):'empty'}" style="--rc:${it?it.rarCol:'#59607a'}">${it?itemIcon(it):'<em>+</em>'}</button>`}).join('');
+  $('gSlots').innerHTML=GSLOTS.map(s=>{const it=at(s);return`<button type="button" role="tab" class="gs${it?'':' none'}" data-s="${s}" aria-selected="${s===gSel}" aria-label="${SLOT_NAME[s]}: ${it?esc(it.name):'empty'}" style="--rc:${it?it.rarCol:'#59607a'}">${it?itemIcon(it):`<em>+</em><small>${{head:'Head',body:'Chest',legs:'Legs',hand:'Hand',back:'Back',pet:'Pet',ench:'Glow'}[s]}</small>`}</button>`}).join('');
   const cur=at(gSel);$('gCap').style.setProperty('--rc',cur?cur.rarCol:'#59607a');
   $('gCap').innerHTML=cur?`<span><b>${esc(cur.name)}</b><small>${cur.rarName} ${SLOT_NAME[gSel].toLowerCase()} · +${gPow(cur)} power</small></span><button type="button" class="gbtn" data-det="${cur.id}">Details</button>`:`<span><b>Nothing equipped</b><small>${SLOT_NAME[gSel]} slot is empty</small></span>`;
   const own=ITEMS.filter(i=>i.slot===gSel&&st.owned.has(i.id));own.sort(gearSort);
@@ -7079,15 +7104,16 @@ function bossAt(){let i=0,hurt=0,last='';const r=bossRes();for(const ws of Objec
 /* each boss asks a little more than the one before, up to a limit that stays below a challenge week.
    A week is judged by the boss that stood there while the week ran, so opening a fight late never raises the bar afterwards */
 function bossLv(ws){const end=addDays(ws,6),w=Object.values(bossRes()).filter(r=>r.w&&r.d<=end).length;return Math.min(12,w)}
-function bossGoals(ws){const g=S.goals(),c=weekGoals(g,ws),L=bossLv(ws),tr=Math.max(1,(g.wGym||0)+(g.wTen||0));
+function bossGoals(ws){const g=S.goals(),c=weekGoals(g,ws),L=bossLv(ws),tr=Math.max(1,(g.wGym||0)+(g.wTen||0)),J=joinN(ws);
+  if(J&&J<7)return{L,steps:c.wSteps,eat:c.wEat,train:c.wGym+c.wTen,nights:Math.max(1,Math.round(4*J/7)),sleep:Math.max(1,(g.sleepH||8)-.5)};
   return{L,steps:Math.max(1000,c.wSteps||0,Math.round((g.wSteps||50000)*(1+.03*L)/1000)*1000),eat:Math.min(7,Math.max(1,c.wEat||6,(g.wEat||6)+(L>=6?1:0))),train:Math.max((c.wGym||0)+(c.wTen||0),tr+(L>=4?1:0)+(L>=10?1:0)),nights:L>=6?6:L>=3?5:4,sleep:Math.max(1,(g.sleepH||8)-.5)}}
 // how the four habits went in one week
 function bossWeek(ws){const G=bossGoals(ws),a=weekAgg(ws,S.days),nights=[];for(let i=0;i<7;i++){const h=S.days[addDays(ws,i)]?.sleep?.hours;if(h>0)nights.push(+h)}
   const avg=nights.length?nights.reduce((x,y)=>x+y,0)/nights.length:0,want=G.sleep,nN=G.nights,tr=a.gym+a.ten,tG=G.train,eG=G.eat,sG=G.steps;
   const w={steps:{ok:a.steps>=sG,v:fmtK(a.steps),t:`Walk ${fmtK(sG)}`,p:a.steps/sG,left:`${fmtK(Math.max(0,sG-a.steps))} steps to go`,log:'steps'},
-    food:{ok:a.eat>=eG,v:`${a.eat} of 7`,t:`Eat well ${eG} days`,p:a.eat/eG,left:`${eG-a.eat} more day${eG-a.eat===1?'':'s'}`,log:'food'},
+    food:{ok:a.eat>=eG,v:`${a.eat} of 7`,t:`Eat well ${eG} day${eG===1?'':'s'}`,p:a.eat/eG,left:`${eG-a.eat} more day${eG-a.eat===1?'':'s'}`,log:'food'},
     sleep:{ok:nights.length>=nN&&avg>=want-1e-6,v:avg?fmtH(Math.round(avg*60)/60):'None',t:`Average ${fmtH(want)}`,p:Math.min(nights.length/nN,1)*Math.min(1,avg/want),left:nights.length<nN?`${nN-nights.length} more night${nights.length===nN-1?'':'s'} to log`:'Longer nights bring it up',log:'sleep'},
-    train:{ok:tr>=tG,v:`${tr} of ${tG}`,t:`Train ${tG} times`,p:tr/tG,left:`${tG-tr} more session${tG-tr===1?'':'s'}`,log:'train'}};
+    train:{ok:tr>=tG,v:`${tr} of ${tG}`,t:tG===1?'Train once':`Train ${tG} times`,p:tr/tG,left:`${tG-tr} more session${tG-tr===1?'':'s'}`,log:'train'}};
   w.L=G.L;w.n=BH.filter(h=>w[h[0]].ok).length;w.any=Object.keys(a.days).some(k=>{const d=a.days[k];return steps(d)||d.sleep?.hours||d.diet?.eat||d.diet?.meals||d.gym?.done||d.tennis?.done});return w}
 const bossWins=(hurt,n)=>hurt+n*.25>=.75-1e-6;
 // the finished week that is waiting to be fought, oldest first. A week with nothing logged is simply skipped
@@ -7266,7 +7292,7 @@ function render(){
   if(tab==='feel')renderFeel();
   if(tab==='friends')renderFriends(st);
   if(tab==='guild')renderGuild(st);else if(FR.on())gdLoad(false);
-  frPublish(st);if(FR.on()&&tab!=='friends')frLoad(false);paintDuelBadge(st);
+  setTimeout(()=>fsPaint(compute()),0);frPublish(st);if(FR.on()&&tab!=='friends')frLoad(false);paintDuelBadge(st);
   if(tab==='today'){renderTodayReview(st);preview();renderQuick(st);renderActs(st)}
   animBars($('pillars'));const sec=document.querySelector(`[data-tab="${tab}"]`);if(sec)animBars(sec,tabFresh);tabFresh=false;
 }
@@ -8548,7 +8574,7 @@ function renderAccount(){const u=S.user;$('acctMsg').textContent=!S.sb?'Sync is 
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.days=j.days||{};S.profile=j.profile||{}}}catch(e){}
 S.ready=true;$('loadMsg').textContent='';afterLoad();
 async function afterSignIn(user){
-  S.user=user;$('login').hidden=true;setSync('busy');
+  S.user=user;$('login').hidden=true;lsSet('lu-acct','1');setSync('busy');
   const{data,error}=await S.sb.from('levelup_docs').select('key');
   if(!error){const have=new Set(data.map(r=>r.key));for(const k of Object.keys(S.days))if(!have.has(dayKey(k)))S.pending.add(dayKey(k));if(!have.has('profile')&&Object.keys(S.profile).length)S.pending.add('profile');S.savePend()}
   await S.flush();await S.pull();
@@ -8566,30 +8592,57 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;paintIns
 addEventListener('appinstalled',()=>{instEvt=null;paintInst();toast('Level Up is installed. Open it from your home screen or Start menu.')});
 $('instBtn').addEventListener('click',async()=>{if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;paintInst();return}iosGuide()});
 function iosGuide(){const o=document.createElement('div');o.className='overlay iosg';const sh='<span class="shr" aria-label="Share"><svg viewBox="0 0 8 8" width="14" height="14" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="5" fill="currentColor"/><rect x="2" y="1" width="1" height="1" fill="currentColor"/><rect x="5" y="1" width="1" height="1" fill="currentColor"/><rect x="1" y="4" width="1" height="4" fill="currentColor"/><rect x="6" y="4" width="1" height="4" fill="currentColor"/><rect x="1" y="7" width="6" height="1" fill="currentColor"/></svg></span>';
-  o.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">Add Level Up to your home screen</h2><p class="small muted" style="margin:0">It then opens like a normal app, full screen with its own icon.</p><ol><li>Tap the Share button ${sh} in Safari (bottom bar on iPhone, top bar on iPad).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Level Up from your home screen.</li></ol><button class="primary" type="button" style="width:100%">Got it</button></div>`;
+  o.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">Add Level Up to your home screen</h2><p class="small muted" style="margin:0">It then opens like a normal app, full screen with its own icon.</p><ol><li>Tap the Share button ${sh} in Safari (bottom bar on iPhone, top bar on iPad).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open Level Up from your home screen. If it asks, sign in with the same email and password.</li></ol><button class="primary" type="button" style="width:100%">Got it</button></div>`;
   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('button'))o.remove()});document.body.append(o)}
 paintInst();
+/* ---------- a new player's first five minutes: make a hero, pick a pace, then three first steps on Home ---------- */
+const PACE=[['easy','Easy start','5k steps a day, 1 gym and 1 sport session a week, eat well 4 days',{wSteps:35000,wGym:1,wGym2:2,wTen:1,wTen2:2,wEat:4}],
+ ['steady','Steady','7k steps a day, 2 gym and 2 sport sessions a week, eat well 5 days',{wSteps:50000,wGym:2,wGym2:3,wTen:2,wTen2:3,wEat:5}],
+ ['hard','Push me','10k steps a day, 3 gym and 3 sport sessions a week, eat well 6 days',{wSteps:70000,wGym:3,wGym2:4,wTen:3,wTen2:4,wEat:6}]];
 let nameAsked=false;
-function askName(){if(nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.name))return;if(!$('login').hidden)return;if(S.sb&&!['synced','local'].includes(S.sync))return;if(S.sb&&S.user&&S.sync!=='synced')return;
+function askName(){if(document.body.dataset.film||nameAsked||!S.ready||(S.profile.goals&&S.profile.goals.name))return;if(!$('login').hidden)return;if(S.sb&&!['synced','local'].includes(S.sync))return;if(S.sb&&S.user&&S.sync!=='synced')return;
   nameAsked=true;welcome()}
-function welcome(){const o=document.createElement('div');o.className='overlay iosg wlc';let step=0,nm='',sport='sports';
-  const dots=()=>`<div class="dots">${[0,1,2].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>`;
-  const draw=()=>{if(step===0)o.innerHTML=`<form class="card" style="max-width:420px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">Welcome to Level Up!</h2><p class="small muted" style="margin:0">Your real training levels up a game hero. First, name your hero. This is the name friends see on the leaderboard, and you can change it later in Goals.</p>
-    <label>Hero name<input id="nmIn" maxlength="24" required autocomplete="nickname" placeholder="Your name" value="${esc(nm)}"></label>
-    <label>Your sport<select id="nmSport"><option value="tennis">Tennis</option><option value="running">Running</option><option value="swimming">Swimming</option><option value="cycling">Cycling</option><option value="sports">Sports (any)</option></select></label>
-    <button class="primary" type="submit">Next</button></form>`;
-   else if(step===1)o.innerHTML=`<div class="card" style="max-width:460px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">How it works</h2>${howtoList()}<button class="primary" type="button" data-w="next">Next</button></div>`;
-   else o.innerHTML=`<div class="card" style="max-width:460px;margin:auto;display:grid;gap:12px">${dots()}<h2 style="margin:0">Use Hevy for workouts?</h2><p class="small" style="margin:0">If you log workouts in Hevy, Level Up can bring them in automatically: every exercise, set and PR, with XP for each session. You need Hevy Pro. In Hevy, go to Settings, then Developer, and copy your API key.</p>
-    <label>Hevy API key <span class="muted">(optional)</span><input id="wHevy" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label>
-    <div class="row"><button class="primary" type="button" data-w="hevy">Connect Hevy</button><button type="button" data-w="skip">Skip for now</button></div><p class="small muted" style="margin:0">You can add it later in More > Imports.</p></div>`;
-   if(step===0){const sel=o.querySelector('#nmSport');sel.value=sport;setTimeout(()=>{const i=$('nmIn');if(i)i.focus()},50)}};
-  const finish=()=>{o.remove();toast(`Welcome, ${nm}! Log your first day on the Today tab, then customise your hero in the Armoury.`)};
-  o.addEventListener('submit',e=>{e.preventDefault();nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;sport=$('nmSport').value;S.profile.goals={...(S.profile.goals||{}),name:nm,sport};saveProfile();step=1;draw()});
-  o.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;if(w==='next'){step=2;draw();return}if(w==='skip'){finish();return}
-    if(w==='hevy'){const k=($('wHevy').value||'').trim();if(!k){toast('Paste your Hevy key first, or tap Skip');return}lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=k;saveProfile();finish();setTimeout(()=>hevyImport(true),300);toast('Hevy connected. Importing your recent workouts…')}});
-  draw();document.body.append(o)}
+function welcome(){const o=document.createElement('div');o.className='overlay iosg wlc';const fresh=!Object.keys(S.days).some(k=>/^\d{4}-\d\d-\d\d$/.test(k)),touch=matchMedia('(pointer:coarse)').matches;
+  let step=0,nm='',pace='steady',sport='sports',v=null,L={body:'m',skin:1,hair:'short',hairC:0,base:'tee',...(S.profile.look||{})},hairSet=!!S.profile.look;const st=compute();
+  const dots=()=>`<div class="dots" aria-hidden="true">${[0,1].map(i=>`<i class="${i===step?'on':''}"></i>`).join('')}</div>`;
+  const opt=(k,list)=>`<div class="copts" data-k="${k}">${list.map(([x,n])=>`<button type="button" data-v="${x}" aria-pressed="${String(L[k])===String(x)}">${n}</button>`).join('')}</div>`;
+  const sw=(k,cols,names)=>`<div class="copts wlrow" data-k="${k}">${cols.map((c,i)=>`<button type="button" class="sw" data-v="${i}" aria-pressed="${L[k]===i}" aria-label="${names[i]}" style="background:${c}"></button>`).join('')}</div>`;
+  const show=()=>{const h=o.querySelector('.wlst>div');if(!h||!window.Hero3D?.ok)return;v&&v.destroy();v=null;const c=myLook(st);c.look=L;try{v=Hero3D.viewer(h,'hero',JSON.stringify(c))}catch(e){}};
+  const picks=()=>`<div class="crow"><label>Body</label>${opt('body',CUST.body)}</div><div class="crow"><label>Skin tone</label>${sw('skin',SKIN_SW,SKIN_NM)}</div><div class="crow"><label>Hair</label>${opt('hair',CUST.hair)}</div><div class="crow"><label>Hair colour</label>${sw('hairC',HAIR_SW,HAIR_NM)}</div>`;
+  const draw=()=>{if(v){v.destroy();v=null}
+   if(step===0){o.innerHTML=`<form class="card">${dots()}<h2>Make your hero</h2>${window.Hero3D?.ok?'<div class="wlst"><div></div></div>':''}<label>Hero name<input id="nmIn" maxlength="24" required autocomplete="nickname" placeholder="Your name" value="${esc(nm)}"></label><div class="wlpk" style="display:grid;gap:11px">${picks()}</div><button class="primary" type="submit">Next</button></form>`;show();if(!touch)setTimeout(()=>$('nmIn')?.focus(),50)}
+   else{o.innerHTML=`<div class="card" role="dialog" aria-label="Pick your pace">${dots()}<h2>Pick your pace</h2><p class="small muted" style="margin:0">These are your weekly quests. Change them any time in More > Goals.</p><div class="pace">${PACE.map(([k,n,d])=>`<button type="button" data-p="${k}" aria-pressed="${k===pace}"><b>${n}</b><small>${d}</small></button>`).join('')}</div>
+    <label>Your sport<select id="nmSport">${Object.entries(SPORTS).reverse().map(([k,s])=>`<option value="${k}">${k==='sports'?'Any sport':s.n}</option>`).join('')}</select></label>
+    <details><summary>I track workouts in Hevy</summary><p class="small muted" style="margin:0 0 8px">With Hevy Pro, your workouts can come in by themselves. In Hevy, open Settings, then Developer, and copy your API key.</p><label>Hevy API key<input id="wHevy" autocomplete="off" spellcheck="false" placeholder="Paste your key"></label></details>
+    <button class="primary" type="button" data-w="go">Enter camp</button></div>`;$('nmSport').value=sport;o.scrollTop=0}};
+  o.addEventListener('submit',e=>{e.preventDefault();nm=$('nmIn').value.trim().slice(0,24);if(!nm)return;S.profile.goals={...(S.profile.goals||{}),name:nm,sport};S.profile.look={...L};
+    if(fresh){S.profile.joined=today();S.profile.fs={done:0};storyBegin()}saveProfile();document.activeElement?.blur();step=1;draw()});
+  o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;
+    if(k){let x=b.dataset.v;if(k==='skin'||k==='hairC')x=+x;if(k==='hair')hairSet=true;if(k==='body'&&!hairSet)L.hair=x==='f'?'long':'short';L={...L,[k]:x};o.querySelector('.wlpk').innerHTML=picks();show();o.querySelector(`[data-k="${k}"] [data-v="${x}"]`)?.focus({preventScroll:true});return}
+    if(b.dataset.p){pace=b.dataset.p;o.querySelectorAll('[data-p]').forEach(q=>q.setAttribute('aria-pressed',q===b));return}
+    if(b.dataset.w==='go'){const key=($('wHevy').value||'').trim();S.profile.goals={...S.profile.goals,sport:$('nmSport').value,...PACE.find(p=>p[0]===pace)[3]};if(key){lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=key}
+      o.remove();showTab('today');scrollTo({top:0});saveProfile();if(key){setTimeout(()=>hevyImport(true),300);toast('Hevy connected. Importing your recent workouts…')}}});
+  draw();document.body.append(o);show()}
+/* the guide reads the save, so it always shows the right step, on any device */
+function fsStep(st){const f=S.profile.fs;if(!f||f.done||!S.ready)return 0;if(!Object.values(st.byDay).some(d=>d.xp>0))return 1;if(!S.profile.story?.claimed?.[SQ[0].id])return storyReady(st)?2:1;return st.purchases?4:3}
+const fsCan=st=>ITEMS.filter(i=>!st.owned.has(i.id)&&i.slot!=='ench'&&i.cost<=st.gold&&(i.lvl||1)<=st.level&&!(i.req&&!st.owned.has(i.req))).sort((a,b)=>b.cost-a.cost);
+let fsWas=0;
+function fsPaint(st){const s=$('login').hidden&&!document.querySelector('.wlc')?fsStep(st):0,el=$('fsCard'),B=document.body;B.classList.toggle('fs',!!s);B.dataset.fs=s||'';el.hidden=!s;if(!!s!==!!fsWas&&$('stageSec').dataset.m==='home')frameStage();
+  const shop=$('fsShop');shop.hidden=s!==3;if(s===3&&tab==='armoury'){const c=fsCan(st);const sh=`<div class="hd"><h2>Pick your first gear</h2></div><p class="small muted">You have ${st.gold} gold. Tap one of these to buy it and put it on.</p><div class="items">${c.map(i=>itemCard(i,st)).join('')}</div>`;if(shop._h!==sh){shop._h=sh;shop.innerHTML=sh;hydrate3D(shop)}}
+  if(s===4&&fsWas===3&&tab==='armoury')setTimeout(()=>{if(tab==='armoury'){showTab('today');scrollTo({top:0});setTimeout(()=>H3&&H3.cheer&&H3.cheer(),500)}},1100);
+  const ov=document.querySelector('.owov');if(ov&&s===3&&!ov.querySelector('.fsnext')){const n=document.createElement('button');n.type='button';n.className='primary fsnext';n.textContent='Spend your gold';n.addEventListener('click',()=>{ov.querySelector('.owx').click();fsGo(3)});ov.append(n)}
+  fsWas=s;if(!s)return;const am=new Date().getHours()<12,q=SQ[0],inst=!isStandalone()&&(instEvt||isIOS);
+  const T={1:['Log your first habit','Your real day powers your hero. Pick any glowing button, it only takes a tap.',am?"Log last night's sleep":'Log how you ate today'],
+    2:['Quest complete!','Logging just finished your first story quest. Open the map to collect your reward.',`Collect ${q.xp} XP and ${q.gold} gold`],
+    3:['Get your first gear',`You have ${st.gold} gold. Spend it on something for your hero to wear or hold.`,'Open the Armoury'],
+    4:[`You're ready, ${esc(S.goals().name||'hero')}!`,'Log a little every day. Hit 2 of these 3 to keep your streak: move, eat well, sleep well.',inst?'Add to home screen':'Explore your camp']}[s];
+  const h=`<div class="fsh"><h2>${T[0]}</h2><span role="img" aria-label="${s===4?'All 3 steps done':`Step ${s} of 3`}">${[1,2,3].map(i=>`<i class="${i<s||s===4?'on':''}"></i>`).join('')}</span></div><p>${T[1]}</p><div class="fsb"><button type="button" class="primary" data-f="${s}">${T[2]}</button><button type="button" class="lk" data-f="x">${s===4?'Done':'Skip'}</button></div>`;
+  if(el._h!==h){el._h=h;el.innerHTML=h}}
+function fsEnd(){S.profile.fs={done:1};saveProfile()}
+function fsGo(s){if(s===1)openLog(new Date().getHours()<12?'sleep':'food');else if(s===2)openStory();else if(s===3){armF='all';showTab('armoury');scrollTo({top:0})}else{const inst=!isStandalone()&&(instEvt||isIOS);fsEnd();if(inst)$('instBtn').click();else openExplore('meadow')}}
+$('fsCard').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;if(b.dataset.f==='x')fsEnd();else fsGo(+b.dataset.f)});
 function howtoList(){return`<ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px">
-  <li><b>Log your day</b> on the Today tab: gym, ${'sport'}, steps, food and sleep. Each one earns XP and gold.</li>
+  <li><b>Log your day</b> on Home: gym, sport, steps, food and sleep. Each one earns XP and gold.</li>
   <li><b>Keep your streak</b> by hitting 2 of 3 each day: move, eat well, sleep well. All 3 is a perfect day and can drop a chest.</li>
   <li><b>Weekly quests</b> run Monday to Sunday. Finish them all for a big chest and a streak shield.</li>
   <li><b>Level up</b> to unlock new ranks and grow your world. Spend gold on armour, enchantments and pets in the Armoury.</li>
@@ -8598,7 +8651,9 @@ function howtoList(){return`<ul class="small" style="margin:0;padding-left:20px;
   <li><b>Weekly boss</b>: steps, food, sleep and training each land a hit when you reach that week's goal. The fight opens on Monday, and 3 of 4 wins it.</li>
   <li><b>Emotes</b>: tap the smile in Explore. New ones open as you train, walk and sleep.</li></ul>`}
 $('howtoBody')&&($('howtoBody').innerHTML=howtoList());
-function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');$('login').hidden=false;$('lgMsg').textContent='';setTimeout(()=>$('lgEmail').focus(),50)}
+function loginMode(up){const f=$('loginForm');f.dataset.mode=up?'up':'in';$('lgT').textContent=up?'Create your account':'Welcome back';$('lgSub').textContent=up?"It's free. Log your real habits, and your hero levels up with you.":'Sign in to pick up where you left off.';$('lgGo').textContent=up?'Create account':'Sign in';$('lgMode').textContent=up?'I already have an account':'New here? Create an account';$('lgPass').autocomplete=up?'new-password':'current-password';$('lgPass').placeholder=up?'At least 6 characters':'';$('lgMsg').textContent=''}
+function showLogin(){$('lgInvite').hidden=!localStorage.getItem('lu-invite');loginMode(!localStorage.getItem('lu-acct'));$('login').hidden=false;if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('lgEmail').focus(),50)}
+const lgErr=e=>{const m=e&&e.message||String(e);return/already (registered|exists)/i.test(m)?'That email already has an account. Sign in with its password.':/invalid login/i.test(m)?"That email and password don't match. Check them and try again.":/fetch|network|load failed/i.test(m)?"Can't reach the server. Check your connection and try again.":/not confirmed/i.test(m)?'Check your email for a link to confirm your account, then sign in here.':m};
 async function boot(){
   if(!CFG.supabaseUrl||!CFG.supabaseKey||!window.supabase){setSync('local');return}
   S.sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
@@ -8610,16 +8665,15 @@ async function boot(){
   addEventListener('online',()=>{if(S.user)S.flush().then(()=>S.pull())});
   setInterval(()=>{if(document.visibilityState==='visible'&&S.user)S.flush().then(()=>S.pull())},60000);
 }
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('lgMsg').textContent='Signing in…';
-  const{data,error}=await S.sb.auth.signInWithPassword({email:$('lgEmail').value.trim(),password:$('lgPass').value});
-  if(error){$('lgMsg').textContent=error.message;return}$('lgPass').value='';await afterSignIn(data.user)});
-$('lgCreate').addEventListener('click',async()=>{const email=$('lgEmail').value.trim(),password=$('lgPass').value;
-  if(!email||password.length<6){$('lgMsg').textContent='Enter your email and a password of at least 6 characters.';return}
-  $('lgMsg').textContent='Creating your account…';
-  const{data,error}=await S.sb.auth.signUp({email,password});
-  if(error){$('lgMsg').textContent=error.message;return}
-  if(data.session){$('lgPass').value='';await afterSignIn(data.user)}else $('lgMsg').textContent='Account created. Check your email to confirm it, then sign in here.'});
-$('lgSkip').addEventListener('click',()=>{try{localStorage.setItem('levelup-skip-login','1')}catch(e){}$('login').hidden=true});
+$('lgMode').addEventListener('click',()=>loginMode($('loginForm').dataset.mode!=='up'));
+$('lgShow').addEventListener('click',()=>{const p=$('lgPass'),on=p.type==='password';p.type=on?'text':'password';$('lgShow').textContent=on?'Hide':'Show';$('lgShow').setAttribute('aria-label',on?'Hide password':'Show password')});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const up=$('loginForm').dataset.mode==='up',go=$('lgGo'),msg=$('lgMsg'),email=$('lgEmail').value.trim(),password=$('lgPass').value;if(go.disabled)return;
+  go.disabled=true;msg.textContent='';go.textContent=up?'Creating your account…':'Signing in…';const back=()=>{go.disabled=false;go.textContent=$('loginForm').dataset.mode==='up'?'Create account':'Sign in'};
+  try{const{data,error}=up?await S.sb.auth.signUp({email,password}):await S.sb.auth.signInWithPassword({email,password});
+    if(error)throw error;if(up&&!data.session){if(data.user?.identities&&!data.user.identities.length)throw new Error('already registered');loginMode(false);msg.textContent='Account created. Check your email for a link to confirm it, then sign in here.';return}
+    $('lgPass').value='';await afterSignIn(data.user);askName()}
+  catch(err){const t=lgErr(err);if(up&&/already has an account/.test(t))loginMode(false);msg.textContent=t}finally{back()}});
+$('lgSkip').addEventListener('click',()=>{try{localStorage.setItem('levelup-skip-login','1')}catch(e){}$('login').hidden=true;render();askName()});
 $('acctIn').addEventListener('click',showLogin);
 $('acctOut').addEventListener('click',async()=>{await S.sb.auth.signOut();S.user=null;setSync('local')});
 $('syncNow').addEventListener('click',async()=>{setSync('busy');await S.flush();await S.pull()});
