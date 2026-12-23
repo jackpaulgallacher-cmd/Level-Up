@@ -1419,7 +1419,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div>
-      <p class="small muted" style="margin-top:16px">App version 88</p>
+      <p class="small muted" style="margin-top:16px">App version 90</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6420,21 +6420,22 @@ function compute(){
 /* ---------- storage ---------- */
 const LS='levelup-save-v1';
 const PEND='levelup-pending',CFG=window.LEVELUP_CONFIG||{};
-const S={days:{},profile:{},ready:false,sb:null,user:null,queue:{},pending:new Set((()=>{try{return JSON.parse(localStorage.getItem(PEND)||'[]')}catch(e){return[]}})()),
+const S={days:{},profile:{},ready:false,sb:null,user:null,queue:{},ver:{},pulled:null,pending:new Set((()=>{try{return JSON.parse(localStorage.getItem(PEND)||'[]')}catch(e){return[]}})()),
   goals(){const g={...DEFAULT_GOALS,...(this.profile.goals||{})};if(g.name==='Hero')g.name='';return g},
   cache(){try{localStorage.setItem(LS,JSON.stringify({days:this.days,profile:this.profile}))}catch(e){}},
   savePend(){try{localStorage.setItem(PEND,JSON.stringify([...this.pending]))}catch(e){}},
-  async save(key){this.cache();if(!this.sb||!this.user)return;this.pending.add(key);this.savePend();
+  async save(key){this.ver[key]=(this.ver[key]||0)+1;this.cache();if(!this.sb||!this.user)return;this.pending.add(key);this.savePend();
     const p=(this.queue[key]||Promise.resolve()).catch(()=>{}).then(()=>this.push(key));this.queue[key]=p.catch(()=>{});return p.catch(()=>{})},
   async push(key){const dk=key.slice(1),obj=key==='profile'?this.profile:(this.days[dk]?{...this.days[dk],date:dk}:null);if(!obj){this.pending.delete(key);return}
     const{error}=await this.sb.from('levelup_docs').upsert({user_id:this.user.id,key,data:obj,updated_at:new Date().toISOString()});
     if(error){setSync('offline');throw error}
     this.pending.delete(key);this.savePend();if(!this.pending.size)setSync('synced')},
   async flush(){for(const k of[...this.pending]){try{await this.push(k)}catch(e){return false}}return true},
-  async pull(){if(!this.sb||!this.user)return;const{data,error}=await this.sb.from('levelup_docs').select('key,data').not('key','like','bk%');
+  async pull(){if(!this.sb||!this.user)return;const uid=this.user.id,held=new Set(this.pending),ver={...this.ver};const{data,error}=await this.sb.from('levelup_docs').select('key,data').not('key','like','bk%');
     if(error){setSync('offline');return null}
-    for(const r of data){if(this.pending.has(r.key))continue;ingest(r.key,r.data)}
-    this.cache();afterLoad();setSync(this.pending.size?'offline':'synced');return data}
+    // anything saved while this download was on its way is newer than what it brought back
+    for(const r of data){if(this.pending.has(r.key)||held.has(r.key)||ver[r.key]!==this.ver[r.key])continue;ingest(r.key,r.data)}
+    this.pulled=uid;this.cache();afterLoad();setSync(this.pending.size?'offline':'synced');return data}
 };
 const dayKey=d=>'d'+d, isDayKey=k=>/^d\d{4}-\d\d-\d\d$/.test(k);
 async function saveDay(date,obj){S.days[date]=obj;render();await S.save(dayKey(date))}
@@ -7350,8 +7351,11 @@ function duelScore(d,st){if(!d.start)return 0;let v=0;const T=today();for(let i=
   if(d.metric==='steps')v+=steps(x);else if(d.metric==='sessions')v+=(x.gym?.done?1:0)+(x.tennis?.done?1:0);else if(d.metric==='eat')v+=eatWell(x)?1:0;else if(d.metric==='xp')v+=st.byDay[k]?.xp||0}return v}
 function cardDuels(st){const T=today();return(S.profile.duels||[]).filter(d=>d.status!=='done'||(d.start&&addDays(duelEnd(d),21)>=T)).map(d=>({id:d.id,opp:d.opp,metric:d.metric,stake:d.stake,start:d.start||null,status:d.status,score:d.start?duelScore(d,st):null,final:!!(d.start&&T>duelEnd(d))}))}
 function duelSet(id,patch){S.profile.duels=(S.profile.duels||[]).map(d=>d.id===id?{...d,...patch}:d)}
-function duelSync(st,all){if(!S.ready||!FR.uid)return;const uid=FR.uid(),T=today();let ch=false,won=null,lost=null;
-  for(const m of all){if(m.me)continue;for(const e of m.card.duels||[]){if(e.opp!==uid)continue;const mine=(S.profile.duels||[]).find(x=>x.id===e.id);if(!mine)continue;
+function duelSync(st,all){if(!S.ready||!FR.uid)return;const uid=FR.uid(),T=today();if(!uid||S.pulled!==uid)return;let ch=false,won=null,lost=null;
+  for(const m of all){if(m.me)continue;for(const e of m.card.duels||[]){if(e.opp!==uid)continue;const mine=(S.profile.duels||[]).find(x=>x.id===e.id);
+    // their phone has a running duel with us that our save has lost: put it back
+    if(!mine){if(e.status==='active'&&e.start&&DUEL_M[e.metric]&&addDays(duelEnd(e),21)>=T){S.profile.duels=[...(S.profile.duels||[]),{id:e.id,opp:m.id,metric:e.metric,stake:e.stake||0,role:'in',status:'active',start:e.start,at:Date.now()}];ch=true}continue}
+    if(mine.role==='in'&&mine.status==='active'&&e.status==='cancelled'){duelSet(e.id,{status:'cancelled'});ch=true;toast(`${m.card.name||'Your friend'} cancelled your duel`);continue}
     if(mine.role==='out'&&mine.status==='pending'&&e.status==='active'&&e.start){duelSet(e.id,{status:'active',start:e.start});ch=true}
     else if(mine.role==='out'&&mine.status==='pending'&&e.status==='declined'){duelSet(e.id,{status:'declined'});ch=true;toast(`${m.card.name||'Your friend'} turned down your duel`)}
     else if(mine.role==='in'&&mine.status==='active'&&!mine.start&&e.start){duelSet(e.id,{start:e.start});ch=true}
