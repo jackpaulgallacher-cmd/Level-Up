@@ -379,7 +379,7 @@ html.lu-day .hero{background:linear-gradient(#4b3f78,#9a7a92)}
 @media (prefers-reduced-motion:reduce){.icard,.iglow,.istage::before{animation:none!important}}
 .bic{display:inline-block;flex:none;vertical-align:middle}.bic>svg,.bic>img{width:100%;height:100%;display:block}.ic3{object-fit:contain;filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}
 nav.tabs button{display:inline-flex;align-items:center;gap:6px}.tabic{width:20px;height:20px}nav.tabs button:not([aria-selected=true]) .tabic{opacity:.85}
-.badge.hasic{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}.bdg{width:44px;height:44px}.badge:not(.got) .bdg{filter:grayscale(1) brightness(.75);opacity:.7}
+
 .pill .px{display:inline-flex;align-items:center;gap:6px}.pic{width:18px;height:18px}
 .day .mk .bic{width:12px;height:12px}.wsum .bic{width:22px;height:22px}.calleg .bic{width:16px;height:16px;margin-right:4px}
 .ievo{font-size:14px;color:#ffe9a8;background:rgba(255,210,58,.08);border:1px dashed rgba(255,210,58,.4);padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ievob{min-height:34px;padding:2px 10px;font-size:13px}
@@ -1141,7 +1141,7 @@ section[data-tab=settings]>.fold{max-width:640px;width:100%}.wbtns button{flex:1
 .day.l3::after{display:none}.day.today{animation:none;outline-width:2px}.day .ic{border:0;background:rgba(10,14,28,.62);border-radius:5px}.day .ic svg.off{visibility:hidden}.day.l3{border-color:#e6b43c}
 @media(max-width:640px){.day .mk{top:auto;right:2px;bottom:13px;gap:1px}.day .mk .bic{width:13px;height:13px}.day .mk .bic:not(:last-child){display:none}.day .dn{font-size:11px;left:4px;top:2px}.day .ic{grid-template-columns:repeat(4,8px);gap:1px;left:2px;right:2px}.day .ic svg{width:8px}}
 /* badges fit two to a row on a phone */
-@media(max-width:560px){.achg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ach{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px 22px}.achb{width:100%}.acht{justify-content:center}.acht em{display:none}.achn{font-size:11px!important}.achpips{left:0;right:0;bottom:8px!important;justify-content:center}}
+@media(max-width:560px){.achg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ach{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px 22px}.ach:last-child:nth-child(odd){grid-column:1/-1}.achb{width:100%}.acht{justify-content:center}.acht em{display:none}.achn{font-size:11px!important}.achpips{left:0;right:0;bottom:8px!important;justify-content:center}}
 /* older pop-ups in the same colours as the rest */
 .actov .acard{border:1px solid rgba(255,210,90,.4);border-radius:22px;background:linear-gradient(180deg,#1b2240,#10162a)}.advd,.advbox,.relic{border-width:1px;border-radius:14px}.advd{border-color:rgba(255,255,255,.12);padding-right:14px;background:rgba(255,255,255,.05)}.advbox{border-color:var(--line);background:#10162a}.advd .sw{border:0;border-radius:10px}.advd .go{font-family:var(--ftx);font-weight:600}.relic{background:#10162a}
 .ccard{border:1px solid rgba(255,210,90,.4);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#1b2240,#10162a);box-shadow:0 24px 60px #0009}.cstage{background:radial-gradient(circle at 50% 70%,rgba(255,210,90,.14),transparent 65%)}.copts button{border-radius:12px}.copts .sw{border-radius:50%}.copts button[aria-pressed=true]:not(.sw){background:var(--gold);color:#10142a;border-color:var(--gold);box-shadow:none}
@@ -1366,7 +1366,6 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
   <section data-tab="rewards" hidden>
     <div class="ptitle"><h1>Badges</h1><span class="chip goldpill" id="achSum"></span></div>
     <div class="achg" id="achGrid"></div>
-    <details class="fold" data-fold="miles"><summary><b>Milestones</b><small id="fs_miles"></small></summary><div class="fbd"><div class="badges" id="badges"></div></div></details>
     <details class="fold" data-fold="world"><summary><b>Your world</b><small id="fs_world"></small></summary><div class="fbd"><div class="row wbtns"><button type="button" id="achCamp">Camp upgrades</button><button type="button" class="primary" id="achMap">Explore your camp</button></div><div class="badges" id="worldList"></div></div></details>
     <details class="fold" data-fold="spent"><summary><b>Recent purchases</b><small id="fs_spent"></small></summary><div class="fbd"><div id="spentList" class="small"></div></div></details>
   </section>
@@ -1494,7 +1493,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 104</p>
+      <p class="small muted" style="margin-top:16px">App version 105</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6545,27 +6544,6 @@ const WQ=[
  {id:'ten',name:'Sport sessions',val:a=>a.ten,goal:g=>g.wTen,stretch:g=>g.wTen2>g.wTen?g.wTen2:null},
  {id:'eat',name:'Eat-well days',val:a=>a.eat,goal:g=>g.wEat,stretch:()=>null},
 ];
-const BADGES=[
- {id:'first',n:'First steps',d:'Log your first day',ok:s=>s.logged>=1},
- {id:'s7',n:'Week warrior',d:'7-day streak',ok:s=>s.best>=7},
- {id:'s30',n:'Unbreakable',d:'30-day streak',ok:s=>s.best>=30},
- {id:'p1',n:'Flawless',d:'First perfect day',ok:s=>s.perfect>=1},
- {id:'wk1',n:'Quest master',d:'Finish every weekly quest',ok:s=>s.fullWeeks>=1},
- {id:'wk4',n:'Month of grit',d:'4 full weeks in a row',ok:s=>s.bestWeeks>=4},
- {id:'l5',n:'Squire',d:'Reach level 5',ok:s=>s.level>=5},
- {id:'l10',n:'Double digits',d:'Reach level 10',ok:s=>s.level>=10},
- {id:'l25',n:'Legendary',d:'Reach level 25',ok:s=>s.level>=25},
- {id:'g25',n:'Iron regular',d:'25 gym sessions',ok:s=>s.workouts>=25},
- {id:'t25',n:'Sport regular',get d(){return'25 '+SPL()+' sessions'},ok:s=>s.tennis>=25},
- {id:'m1',n:'Million steps',d:'1,000,000 steps logged',ok:s=>s.steps>=1e6},
- {id:'e30',n:'Clean eater',d:'30 eat-well days',ok:s=>s.eatDays>=30},
- {id:'r30',n:'Well rested',d:'30 nights on target',ok:s=>s.restHits>=30},
- {id:'shield',n:'Safety net',d:'Earn a streak shield',ok:s=>s.shieldsEarned>=1},
- {id:'boss',n:'Boss slayer',d:'Beat a weekly boss or a challenge week',ok:s=>s.bossWins>=1||s.raid>=1},
- {id:'pr1',n:'New best',d:'Set your first gym PR',ok:s=>s.prs.length>=1},
- {id:'pr10',n:'Record breaker',d:'Set 10 gym PRs',ok:s=>s.prs.length>=10},
- {id:'buy',n:'Treat yourself',d:'Buy something in the Armoury',ok:s=>s.purchases>=1},
-];
 const lvlNeed=L=>50*L*(L-1), pNeed=L=>20*L*(L-1);
 const levelOf=(xp,f)=>{let L=1;while(f(L+1)<=xp)L++;return L};
 
@@ -7134,7 +7112,6 @@ $('gymMore').addEventListener('click',()=>{gymShow+=10;renderGym(compute())});
 
 /* ---------- UI: tabs ---------- */
 const TAB_IC={today:'today',gym:'gym',armoury:'armoury',rewards:'trophy',friends:'pals',guild:'shield',history:'history',health:'health',settings:'settings',feel:'feel'};
-const BADGE_IC={get t25(){return SP().ic},first:'boot',s7:'flame',s30:'flame',p1:'star',wk1:'flag',wk4:'flag',l5:'crown',l10:'crown',l25:'crown',g25:'gym',m1:'boot',e30:'fuel',r30:'rest',shield:'shield',boss:'skull',pr1:'medal',pr10:'medal',buy:'coins'};
 const TABS=[['today','Today'],['gym','Gym'],['history','History'],['hero','Hero'],['armoury','Armoury'],['rewards','Badges'],['friends','Friends'],['guild','Guild'],['settings','Goals'],['health','Imports'],['feel','Feeling']];
 const GROUPS=[['home','Home','today',['today']],['train','Train','gym',['gym','history']],['hero','Hero','armoury',['hero','armoury','rewards']],['social','Social','pals',['friends','guild']],['more','More','settings',['settings','health','feel']]],grpOf=k=>GROUPS.find(g=>g[3].includes(k))||GROUPS[0],lastSub={};
 let tab='today';
@@ -8101,14 +8078,17 @@ function openExplore(zone,at){if(document.querySelector('.exov'))return;
 const ACH_T=['','Bronze','Silver','Gold'],ACH_C=['#59607a','#d0874a','#cfd8ea','#ffd23a'],ACH_G=[0,25,75,200];
 const ACH=[
  {id:'gym',n:'Iron Will',ic:'gym',d:'Gym sessions',t:[10,50,150],v:s=>s.workouts||0},
+ {id:'prs',n:'Record Breaker',ic:'trophy',d:'Gym personal bests',t:[1,10,50],v:s=>s.prs.length},
  {id:'sport',n:'Game On',ic:()=>SP().ic,d:()=>SPN()+' sessions',t:[10,50,150],v:s=>s.tennis||0},
  {id:'steps',n:'Wanderer',ic:'boot',d:'Steps walked',t:[250000,1000000,3000000],v:()=>Object.values(S.days).reduce((a,d)=>a+steps(d),0),f:n=>n>=1e6?(Math.round(n/1e5)/10)+'M':fmtK(n)},
  {id:'eat',n:'Clean Plate',ic:'fuel',d:'Eat-well days',t:[10,50,150],v:()=>Object.values(S.days).filter(d=>eatWell(d)).length},
  {id:'sleep',n:'Dream Keeper',ic:'rest',d:'Nights at your sleep goal',t:[10,50,150],v:s=>Object.values(s.byDay||{}).filter(b=>b.hit&&b.hit.rest).length},
  {id:'perfect',n:'Flawless',ic:'star',d:'Perfect days',t:[5,25,75],v:s=>s.perfect||0},
  {id:'streak',n:'Unbreakable',ic:'flame',d:'Best day streak',t:[7,30,100],v:s=>s.best||0},
+ {id:'shield',n:'Safety Net',ic:'shield',d:'Streak shields earned',t:[1,5,15],v:s=>s.shieldsEarned||0},
  {id:'level',n:'Ascendant',ic:'crown',d:'Hero level',t:[10,25,50],v:s=>s.level||1},
  {id:'weeks',n:'Quest Master',ic:'medal',d:'Weeks with every quest done',t:[1,8,26],v:s=>s.fullWeeks||0},
+ {id:'grit',n:'Long Haul',ic:'flag',d:'Full quest weeks in a row',t:[2,4,12],v:s=>s.bestWeeks||0},
  {id:'story',n:'Ember Bearer',ic:'skull',d:'Story quests completed',t:[4,12,24],v:()=>Object.keys((storyState()||{}).claimed||{}).length},
  {id:'chests',n:'Treasure Hunter',ic:'chest',d:'Hidden chests found',t:[10,50,150],v:()=>(S.profile.explore||{}).chests||0},
  {id:'disc',n:'Explorer',ic:'compass',d:'Places discovered',t:[5,12,20],v:()=>((S.profile.explore||{}).disc||[]).length},
@@ -8120,11 +8100,12 @@ const achIc=a=>typeof a.ic==='function'?a.ic():a.ic,achD=a=>typeof a.d==='functi
 function achApply(st){let g=0;st.ach=ACH.map(a=>{let v=0;try{v=a.v(st)}catch(e){}const tier=a.t.filter(x=>v>=x).length;g+=ACH_G.slice(1,tier+1).reduce((x,y)=>x+y,0);return{id:a.id,v,tier}});st.achGold=g;st.gold+=g}
 let achBusy=false;
 function achCheck(st){if(!S.ready||!st.ach||achBusy||awHold())return;const p=S.profile;
-  if(!p.achSeen){p.achSeen=Object.fromEntries(st.ach.map(a=>[a.id,a.tier]));const n=st.ach.reduce((x,a)=>x+a.tier,0);S.save('profile');if(n)setTimeout(()=>toast(`New: tiered badges! You already have ${n} tier${n>1?'s':''}. See Hero > Achievements.`),1500);return}
+  if(!p.achSeen){p.achSeen=Object.fromEntries(st.ach.map(a=>[a.id,a.tier]));const n=st.ach.reduce((x,a)=>x+a.tier,0);S.save('profile');if(n)setTimeout(()=>toast(`New: tiered badges! You already have ${n} tier${n>1?'s':''}. See Hero > Badges.`),1500);return}
   const up=st.ach.filter(a=>a.tier>(p.achSeen[a.id]||0));if(!up.length)return;achBusy=true;
+  const all=up.reduce((t,a)=>t+ACH_G.slice((p.achSeen[a.id]||0)+1,a.tier+1).reduce((x,y)=>x+y,0),0),more=up.length>1?` and ${up.length-1} more`:'';
   for(const a of up)p.achSeen[a.id]=a.tier;S.save('profile');
-  const best=up.sort((x,y)=>y.tier-x.tier)[0],A=ACH.find(x=>x.id===best.id),gold=ACH_G[best.tier],solo=()=>{achBusy=false;if(document.querySelector('.exov'))toast(`${ACH_T[best.tier]} badge: ${A.n} · +${gold} gold`);else if(best.tier>=3&&typeof celebrate==='function')celebrate(`${A.n}`,`Gold badge · ${achD(A)} · +${gold} gold`);else toast(`${ACH_T[best.tier]} badge: ${A.n} · +${gold} gold`)};
-  if(!awWin()){setTimeout(solo,600);return}achBusy=false;const nm=a=>ACH.find(x=>x.id===a.id).n,all=up.reduce((t,a)=>t+ACH_G[a.tier],0);
+  const best=up.sort((x,y)=>y.tier-x.tier)[0],A=ACH.find(x=>x.id===best.id),gold=all.toLocaleString(),solo=()=>{achBusy=false;if(document.querySelector('.exov'))toast(`${ACH_T[best.tier]} badge: ${A.n}${more} · +${gold} gold`);else if(best.tier>=3&&typeof celebrate==='function')celebrate(`${A.n}`,`Gold badge · ${achD(A)}${more&&` · plus ${up.length-1} more badge${up.length>2?'s':''}`} · +${gold} gold`);else toast(`${ACH_T[best.tier]} badge: ${A.n}${more} · +${gold} gold`)};
+  if(!awWin()){setTimeout(solo,600);return}achBusy=false;const nm=a=>ACH.find(x=>x.id===a.id).n;
   away({k:'badge'+best.id,ic:achMedal(best.id,best.tier),t:up.length>1?`${up.length} new badges`:`${ACH_T[best.tier]} badge: ${A.n}`,s:(up.length>1?up.slice(0,3).map(nm).join(', ')+(up.length>3?` and ${up.length-3} more`:'')+' · ':'')+`+${all.toLocaleString()} gold`,solo,go:()=>showTab('rewards')})}
 function achMedal(id,tier,size=''){const A=ACH.find(x=>x.id===id);if(!A)return'';return`<span class="achm ${size}" style="--tc:${ACH_C[tier]}" data-t="${tier}" title="${esc(A.n)}${tier?' · '+ACH_T[tier]:''}">${bicon(achIc(A),'achi')}</span>`}
 function renderAch(st){const el=$('achGrid');if(!el||!st.ach)return;const tot=ACH.length*3,got=st.ach.reduce((x,a)=>x+a.tier,0);
@@ -8787,8 +8768,7 @@ function renderRewards(st){
   const sp=(S.profile.spent||[]).slice(-8).reverse();
   $('spentList').innerHTML=sp.length?sp.map(s=>`<div>${esc(s.name)} · ${s.cost} gold · ${new Date(s.at).toLocaleDateString()}</div>`).join(''):'<span class="muted">Nothing bought yet.</span>';
   $('worldList').innerHTML=WORLD_BUILDS.map(([lv,n,d])=>`<div class="badge ${st.level>=lv?'got':''}"><b>${esc(n)}</b><span class="small">${st.level>=lv?esc(d):'Unlocks at level '+lv}</span></div>`).join('');
-  renderAch(st);foldEl('spent').hidden=!sp.length;$('fs_world').textContent=`${WORLD_BUILDS.filter(b=>st.level>=b[0]).length} of ${WORLD_BUILDS.length} places built`;$('fs_miles').textContent=`${BADGES.filter(b=>b.ok(st)).length} of ${BADGES.length}`;$('fs_spent').textContent=sp.length?'Last: '+sp[0].name:'';
-  $('badges').innerHTML=BADGES.map(b=>`<div class="badge hasic ${b.ok(st)?'got':''}">${bicon(BADGE_IC[b.id]||'star','bdg')}<div><b>${esc(b.n)}</b><span class="small">${esc(b.d)}</span></div></div>`).join('');
+  renderAch(st);foldEl('spent').hidden=!sp.length;$('fs_world').textContent=`${WORLD_BUILDS.filter(b=>st.level>=b[0]).length} of ${WORLD_BUILDS.length} places built`;$('fs_spent').textContent=sp.length?'Last: '+sp[0].name:'';
 }
 const PXI={
  gym:R(0,2,1,4,'currentColor')+R(1,1,1,6,'currentColor')+R(2,3,4,2,'currentColor')+R(6,1,1,6,'currentColor')+R(7,2,1,4,'currentColor'),
