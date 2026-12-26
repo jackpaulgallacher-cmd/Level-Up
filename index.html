@@ -1164,7 +1164,7 @@ section[data-tab=settings]>.fold{max-width:640px;width:100%}.wbtns button{flex:1
 .luf-card b{font:700 40px/1 var(--fpx,"Pixelify Sans",sans-serif);color:#ffd27a;text-shadow:0 3px 0 #3a1c08}.luf-card p{margin:0 0 6px;font:500 16px/1.4 var(--ftx,Inter,sans-serif);color:#f3ecff}
 .luf-card button{min-height:54px;border-radius:16px;font:700 17px var(--ftx,Inter,sans-serif);border:0;background:#ffc23c;color:#241503}.luf-card .luf-no{min-height:44px;background:none;color:#fff;font-weight:600;font-size:15px}
 .luf.start .luf-top,.luf.start .luf-bar,.luf.start .luf-mid{display:none}
-@media(min-aspect-ratio:3/4){.luf-start::before{left:50%;right:auto;width:62.5vh;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
+@media(min-aspect-ratio:3/4){.luf:not(.wide) .luf-start::before{left:50%;right:auto;width:62.5vh;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}}
 .lufl{display:grid;gap:12px;width:min(100%,520px);margin:auto}.lufl h2{margin:0}.lufl .hd2{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lufl-i{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;min-height:88px;padding:8px 12px 8px 8px;border-radius:16px}.lufl-i img,.lufl-i>i{width:72px;height:72px;border-radius:12px;object-fit:cover;background:#1a1d38;display:block}.lufl-i b{display:block;font-size:16px}.lufl-i small{display:block;margin-top:3px;font-size:13px;opacity:.8;white-space:normal;font-weight:500}.lufl-i svg{width:26px;height:26px}.lufl-i[disabled]{opacity:.6}
 @media(max-width:600px){.owbtns{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1494,7 +1494,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 100</p>
+      <p class="small muted" style="margin-top:16px">App version 101</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -7514,6 +7514,7 @@ function emoteList(st){let run=0,best=0,prev=null;for(const k of Object.keys(st.
 /* ---------- films: intro and chapter scenes ----------
    LUFilm.open({id,title,video:{hd,sd},poster,start,onEnd}) plays a file.
    LUFilm.open({id,title,play(host,{end,muted}),onEnd}) plays a live scene. play returns {stop,pause,resume,mute} (all optional).
+   video and poster may come with wide:{video:{hd,sd},poster}, used when the screen is wider than it is tall.
    onEnd({skipped,failed}) is called exactly once, whatever happens.
    LUFilm.add({id,title,sub,thumb,unlocked(),open()}) puts a film in the Story films list. */
 const LUFilm=window.LUFilm=(()=>{
@@ -7522,9 +7523,11 @@ const LUFilm=window.LUFilm=(()=>{
   const quiet=()=>{try{return localStorage.getItem('lu-sound')==='off'}catch(e){return false}};
   // a slower line, or a phone told to save data, gets the smaller file
   const small=()=>{const c=navigator.connection;return!!(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')||(c.downlink&&c.downlink<4)))};
+  const wide=()=>matchMedia('(min-aspect-ratio:1/1)').matches;
   function open(f){
+    const isWide=!!f.wide&&wide();if(isWide)f={...f,...f.wide};
     if(cur){try{f.onEnd&&f.onEnd({skipped:true,failed:true})}catch(e){console.warn('film',e)}return null}
-    const o=document.createElement('div');o.className='luf';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',f.title||'Film');
+    const o=document.createElement('div');o.className='luf'+(isWide?' wide':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',f.title||'Film');
     o.innerHTML=`<div class="luf-host"></div><div class="luf-wait"></div><div class="luf-msg" role="status"></div><button type="button" class="luf-mid" aria-label="Carry on playing">${I.play}</button><div class="luf-bar"><i></i></div>
       <div class="luf-start"><div class="luf-card"><b></b><p></p><button type="button" class="luf-go">Play the story</button><button type="button" class="luf-no">Skip</button></div></div>
       <div class="luf-top"><button type="button" class="luf-snd"></button><button type="button" class="luf-skip">Skip</button></div>`;
@@ -7566,7 +7569,7 @@ const LUFilm=window.LUFilm=(()=>{
     catch(e){console.warn('film start',e);end({failed:true})}
     return{end:()=>end({skipped:true})}}
   const seen=()=>{try{return!!localStorage.getItem('lu-intro')}catch(e){return true}},mark=()=>{try{localStorage.setItem('lu-intro','1')}catch(e){}};
-  const introF=x=>({id:'intro',title:'Level Up',sub:'The Ashen King put out every fire in the land. One ember is left, and it found you.',poster:'film/start.jpg',video:{hd:'film/intro.mp4',sd:'film/intro-small.mp4'},...x});
+  const introF=x=>({id:'intro',title:'Level Up',sub:'The Ashen King put out every fire in the land. One ember is left, and it found you.',poster:'film/start.jpg',video:{hd:'film/intro.mp4',sd:'film/intro-small.mp4'},wide:{poster:'film/start-wide.jpg',video:{hd:'film/intro-wide.mp4',sd:'film/intro-wide-small.mp4'}},...x});
   const intro=onEnd=>{mark();return open(introF({onEnd}))};
   // someone brand new on this device: offer the intro first, then carry on
   function first(then=()=>{}){if(seen()||cur||localStorage.getItem('lu-acct')||(S.profile.goals&&S.profile.goals.name)||Object.keys(S.days||{}).length)return then();open(introF({start:true,onEnd:()=>{mark();then()}}))}
