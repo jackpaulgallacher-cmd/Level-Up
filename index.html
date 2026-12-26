@@ -190,7 +190,7 @@ details.lifts summary{cursor:pointer;font-weight:700;min-height:32px}
 .slc{border:3px solid var(--line);padding:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--panel)}
 .slb{width:54px;height:54px;display:grid;place-items:center;border:4px solid;font-family:'Pixelify Sans',monospace;font-size:24px;font-weight:700;grid-row:span 3;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.25)}
 .slc .bar{height:10px}.slc .small{line-height:1.3}
-.wrv{border-color:var(--gold)}.wrv h3{margin:0}.wrq{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:10px 0}
+.wrq{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:10px 0}
 .wrq div{border:3px solid var(--line);padding:6px 8px;font-size:14px}.wrq div.ok{border-color:var(--ten)}.wrq b{font-family:var(--fpx);font-size:13px}
 .prtag{font-family:var(--fpx);font-size:12px;background:var(--gold);color:#1b1d3a;padding:2px 6px}
 .exbars{display:flex;align-items:flex-end;gap:4px;height:120px;border-bottom:3px solid var(--ink)}.exbars>div{flex:1;max-width:44px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
@@ -693,7 +693,7 @@ body[data-grp]:not([data-grp=home]) section.hero{display:none}
 .wrqr span{font-weight:600}.wrqr em{font-style:normal;color:#cfc8ff;font-size:13px}.wrqr.ok span::before{content:'✓ ';color:#ffd23a}
 .wrbar{grid-column:1/-1;height:8px;background:#ffffff18;overflow:hidden}.wrbar i{display:block;height:100%;width:var(--p);background:#5fe0d0;transform-origin:left;transform:scaleX(0);animation:wrbar 1s .3s ease forwards}.wrqr.ok .wrbar i{background:#ffd23a}
 @keyframes wrbar{to{transform:none}}
-.wrhl{display:flex;flex-direction:column;gap:8px}
+.wrhl{display:flex;flex-direction:column;gap:8px}.wrhl.tight{gap:5px}.wrhl.tight .wrhr{padding:6px 12px;font-size:14px}.wrhl.tight .bic{width:22px;height:22px}.wrfoc{margin-bottom:8px}.wrfoc b{color:#ffd23a}.wrslide.s0 .wrk{margin-top:auto}.wrtiles>:nth-child(5){grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;padding:10px 12px}.wrtiles>:nth-child(5) b{font-size:26px}.wrtiles>:nth-child(5)>*{white-space:nowrap}.wrtiles>:nth-child(5) small{margin-left:auto}@media(max-height:720px){.wrt{padding:10px 12px}.wrt b{font-size:27px;line-height:1.15}}
 .wrhr{display:flex;align-items:center;gap:12px;padding:12px;background:#ffffff0c;border:2px solid #3b3670}.wrhr .bic{width:28px;height:28px;flex:none}.wrhr span{flex:1;font-weight:600}.wrhr b{font-family:'Pixelify Sans',sans-serif;color:#ffd23a;white-space:nowrap}
 .wrbtns{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
 .wrbtn{width:100%;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -978,10 +978,10 @@ body[data-grp]:not([data-grp=home]) section.hero:not([hidden]){display:block}
 .loot .rtag,.icard .rtag{border:0;background:color-mix(in srgb,var(--rc) 20%,transparent);border-radius:999px;font-family:var(--ftx);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 12px}.overlay.cele .rays{opacity:.45}.loot .i3d{background:none!important}
 /* week in review and weekly card */
 .wrst .wrx{position:absolute;top:8px;right:14px;left:auto;margin:0}.wrst{border-radius:22px}.wrlv span,.wrtiles>*{border-radius:12px}
-.wrv .wrq{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.wrv .row{flex-wrap:nowrap}.wrv .row h3{font-size:16px}.wrv .row button{white-space:nowrap}.wrq div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:rgba(169,180,255,.05)}.wrq div.ok{border-color:rgba(255,210,90,.45);background:rgba(255,210,90,.08)}
+.wrq div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:rgba(169,180,255,.05)}.wrq div.ok{border-color:rgba(255,210,90,.45);background:rgba(255,210,90,.08)}
 /* home cards */
 .acts .actg{gap:10px}.actt{border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}.actt.ready{border-color:rgba(255,210,90,.4);box-shadow:none}.actt b{font-family:var(--ftx);font-weight:600;font-size:14px}.actt .ai{border-radius:12px;border:0;overflow:hidden}
-.instbtn{align-self:stretch;border-color:rgba(255,210,90,.45);color:var(--gold)}.dlog{margin:0!important}.dlog>summary{padding:14px 16px}#loadMsg:empty{display:none}#weekReview:empty,#trLast:empty,#petCard:empty{display:none}
+.instbtn{align-self:stretch;border-color:rgba(255,210,90,.45);color:var(--gold)}.dlog{margin:0!important}.dlog>summary{padding:14px 16px}#loadMsg:empty{display:none}#trLast:empty,#petCard:empty{display:none}
 .exb,.exchest,.exact,.extag{font-family:var(--ftx);font-weight:600}.exact{font-weight:700;border:0;background:var(--gold);font-size:16px}
 /* ---------- phones and tablets: bottom bar ---------- */
 @media(max-width:480px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1132,7 +1132,7 @@ body:has(.cele,.bfcard) .toast{top:calc(16px + var(--sat));bottom:auto}
 .fbd{padding:4px 16px 16px;display:grid;gap:12px;animation:foldin .22s ease-out}.fbd>*{margin:0;min-width:0}.fbd>button{justify-self:start}.fbd>ul{padding-left:20px}@keyframes foldin{from{opacity:0;transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.fbd{animation:none}}
 .fbd .card{background:var(--panel2);border-color:var(--line)}.fbd .card.lc{padding:12px}.fbd #gymSessions{display:grid;gap:8px}.fbd #gymSessions .card{margin:0}
 .fnav{display:flex;align-items:center;justify-content:space-between;gap:10px}.fnav b{font-size:14.5px;font-weight:600;text-align:center}.fnav button{min-width:44px;min-height:40px;padding:0}
-#revBody .wrq{display:grid;margin:10px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#revBody .recapgrid,#recapBody .recapgrid,#gymStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wkrow{display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:2px 12px;width:100%;min-height:58px;padding:9px 12px;margin:0 0 8px;text-align:left;border:1px solid var(--line);border-radius:12px;background:rgba(169,180,255,.05);font-weight:500}.wkrow.full{border-color:rgba(255,210,90,.45);background:rgba(255,210,90,.08)}.wkrow b{font-weight:600}.wkrow small{grid-row:2;color:var(--muted);font-size:13px}.wkrow em{grid-row:1/3;grid-column:2;font-style:normal;font-weight:600;color:var(--gold);white-space:nowrap}.wkrow i{grid-row:1/3;grid-column:3;width:0;height:0;justify-self:center;border-left:10px solid var(--gold);border-top:7px solid transparent;border-bottom:7px solid transparent}#revMore{width:100%}#recapBody .recapgrid,#gymStats{grid-template-columns:repeat(3,minmax(0,1fr))}
 .rangeseg{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rangeseg button{padding:0 2px;min-height:40px;font-size:13px;white-space:nowrap}
 .lrow.go{cursor:pointer;border-radius:10px}@media(hover:hover){.lrow.go:hover{background:rgba(255,255,255,.03)}}
 section[data-tab=settings]>.fold{max-width:640px;width:100%}.wbtns button{flex:1;min-height:44px}
@@ -1279,7 +1279,6 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
   <section data-tab="today">
     <p class="small muted" id="loadMsg" style="margin:0">Loading your save…</p>
     <button class="instbtn gbtn" id="instBtn" type="button" hidden>Install Level Up on this device</button>
-    <div id="weekReview"></div>
     <div class="card acts" id="acts"><div class="hd"><h2>Adventures</h2></div><div class="actg" id="actRow"></div></div>
     <details class="dlog" id="dlog"><summary><span><b>Full daily log</b><small>Lifts, notes, quests and other days</small></span></summary>
     <div class="row" style="justify-content:space-between;margin:14px 0">
@@ -1377,7 +1376,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
     <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Quest map</h2><div class="row"><span class="small muted" id="calRange"></span><button id="calPrev" type="button" aria-label="Earlier weeks">‹</button><button id="calNext" type="button" aria-label="Later weeks">›</button></div></div>
     <div class="cal" id="cal"></div>
     <details class="hint"><summary>What the colours and icons mean</summary><div class="calleg" id="calLeg"></div></details>
-    <details class="fold" data-fold="rev"><summary><b>Weekly review</b><small id="fs_rev"></small></summary><div class="fbd"><div class="fnav"><button id="revPrev" type="button" aria-label="Previous week">‹</button><b id="revName"></b><button id="revNext" type="button" aria-label="Next week">›</button></div><div id="revBody"></div></div></details>
+    <details class="fold" data-fold="rev"><summary><b>Week in review</b><small id="fs_rev"></small></summary><div class="fbd"><div id="revBody"></div><button type="button" id="revMore" hidden>Show older weeks</button></div></details>
     <details class="fold" data-fold="rec"><summary><b>Monthly recap</b><small id="fs_rec"></small></summary><div class="fbd"><div class="fnav"><button id="recapPrev" type="button" aria-label="Previous month">‹</button><b id="recapName"></b><button id="recapNext" type="button" aria-label="Next month">›</button></div><div id="recapBody"></div></div></details>
     <details class="fold" data-fold="trend"><summary><b>Steps and sleep</b><small id="fs_trend"></small></summary><div class="fbd"><h3>Weekly steps</h3><div class="hbars" id="stepBars"></div><h3>Last 14 nights</h3><div class="hbars" id="sleepBars"></div></div></details>
     <details class="fold" data-fold="tot"><summary><b>Totals</b><small id="fs_tot"></small></summary><div class="fbd"><div id="totals"></div></div></details>
@@ -1495,7 +1494,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 103</p>
+      <p class="small muted" style="margin-top:16px">App version 104</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -7044,38 +7043,14 @@ function renderStrength(st){
     const t=lvTier(l),[c,d]=TIER[t],a=liftLvNeed(i,l),b=liftLvNeed(i,l+1),pc=l>=LV_MAX?100:Math.min(100,(e-a)/(b-a)*100),up=Math.max(0.1,Math.round((b-e)*10)/10);
     const nextRank=l<LV_MAX&&Math.ceil(l/4)*4+1<=LV_MAX&&lvTier(Math.ceil(l/4)*4+1)!==t?TIER_NAME[lvTier(Math.ceil(l/4)*4+1)]+' at Lv '+(Math.ceil(l/4)*4+1):'';
     return liftRow(K,l,t,e,pc,up,nextRank)}).join('')}
-/* ---------- weekly review ---------- */
-function weekReview(st,ws){
-  const we=addDays(ws,6),acc=st.weeks[ws],ks=Object.keys(st.byDay).filter(k=>k>=ws&&k<=we).sort();
-  if(!acc||!ks.length)return'<p class="muted">Nothing logged that week.</p>';
-  const wg=wkGoals(ws),D=k=>S.days[k]||{},sum=f=>ks.reduce((a,k)=>a+f(k),0);
-  const xp=sum(k=>st.byDay[k].xp),gold=sum(k=>st.byDay[k].gold),pws=addDays(ws,-7),pxp=[...Array(7)].reduce((a,_,i)=>a+(st.byDay[addDays(pws,i)]?.xp||0),0);
-  const sl=ks.map(k=>+D(k).sleep?.hours).filter(h=>h>0),slAvg=sl.length?Math.round(sl.reduce((a,b)=>a+b,0)/sl.length*10)/10:null;
-  const qs=WQ.map(q=>({q,v:q.val(acc),g:q.goal(wg),ok:!!acc.done[q.id]})),nDone=qs.filter(x=>x.ok).length;
-  const f=(q,v)=>q.fmt?q.fmt(v):v;
-  const sess=gymSessions().filter(x=>x.k>=ws&&x.k<=we),lifts=keyLifts().map(K=>{const p=liftSeries(K.test,sess);if(!p.length)return null;const b=p.reduce((m,x)=>x.kg>m.kg||(x.kg===m.kg&&x.r>m.r)?x:m,p[0]);return`${esc(K.short)} ${b.kg}kg × ${b.r}`}).filter(Boolean);
-  const prs=st.prs.filter(p=>p.date>=ws&&p.date<=we),ups=st.liftUps.filter(u=>u.date>=ws&&u.date<=we),drops=st.drops.filter(d=>d.date>=ws&&d.date<=we),shielded=st.shielded.filter(k=>k>=ws&&k<=we);
-  const weak=qs.filter(x=>!x.ok).sort((a,b)=>a.v/a.g-b.v/b.g)[0];
-  const tile=(a,b)=>`<div class="rt"><b class="px">${a}</b><span>${b}</span></div>`;
-  const verdict=acc.full?(acc.boss?'Challenge week beaten. Legendary.':'All four quests done. Brilliant week.'):nDone===3?'3 of 4 quests done. So close.':nDone?nDone+' of 4 quests done.':'No quests finished that week. Fresh start now.';
-  return`<p style="margin:0 0 4px"><b>${verdict}</b>${acc.boss?' (challenge week)':''} ${pxp?`<span class="small muted">${xp>=pxp?'+':''}${(xp-pxp).toLocaleString()} XP vs the week before.</span>`:''}</p>
-  <div class="wrq">${qs.map(x=>`<div class="${x.ok?'ok':''}"><b>${x.ok?'✔':'✘'} ${esc(x.q.name)}</b><br>${f(x.q,x.v)} / ${f(x.q,x.g)}</div>`).join('')}</div>
-  <div class="recapgrid">${tile(ks.length+'/7','days logged')}${tile(xp.toLocaleString(),'XP earned')}${tile(gold.toLocaleString(),'gold earned')}${tile(slAvg==null?'–':slAvg+'h','average sleep')}${tile(fmtK(sum(k=>steps(D(k)))),'steps')}${tile(sum(k=>st.byDay[k].hits===3?1:0),'perfect days')}</div>
-  ${lifts.length?`<p><b>Key lifts:</b> ${lifts.join(' · ')}</p>`:''}
-  ${ups.length?`<p><b>Strength levels:</b> ${ups.map(u=>esc(liftDef(u.i).short)+' reached Lv '+u.lv).join(', ')}.</p>`:''}
-  ${prs.length?`<p><b>PRs:</b> ${prs.slice(-5).map(p=>esc(p.n)+' '+p.kg+'kg × '+p.reps).join(', ')}.</p>`:''}
-  ${drops.length?`<p><b>Loot:</b> ${drops.map(d=>esc(IT[d.item].name)).join(', ')}.</p>`:''}
-  ${shielded.length?`<p class="small muted">A streak shield saved ${shielded.length} missed day${shielded.length>1?'s':''}.</p>`:''}
-  <p style="margin-bottom:0"><b>Focus this week:</b> ${weak?`${esc(weak.q.name)}. You got ${f(weak.q,weak.v)} of ${f(weak.q,weak.g)} last time.`:'Same again. Keep the run going.'}</p>`}
-const wkLabel=ws=>parseYmd(ws).toLocaleDateString(undefined,{day:'numeric',month:'short'})+' to '+parseYmd(addDays(ws,6)).toLocaleDateString(undefined,{day:'numeric',month:'short'});
-function renderTodayReview(st){const ws=addDays(weekStart(today()),-7),el=$('weekReview');
-  if(!st.weeks[ws]||S.profile.reviewSeen===ws){el.innerHTML='';return}
-  el.innerHTML=`<div class="card wrv" style="margin-bottom:16px"><div class="row" style="justify-content:space-between"><h3>Weekly review: ${wkLabel(ws)}</h3><button type="button" id="revDone">Got it</button></div><div style="margin-top:10px">${weekReview(st,ws)}</div></div>`}
-$('weekReview').addEventListener('click',e=>{if(e.target.id!=='revDone'||!S.ready)return;S.profile.reviewSeen=addDays(weekStart(today()),-7);saveProfile()});
-let revWs=null;
-function renderReview(st){if(!revWs)revWs=addDays(weekStart(today()),-7);$('revName').textContent=wkLabel(revWs);$('revNext').disabled=revWs>=weekStart(today());$('revBody').innerHTML=weekReview(st,revWs)}
-$('revPrev').addEventListener('click',()=>{revWs=addDays(revWs,-7);renderReview(compute())});
-$('revNext').addEventListener('click',()=>{revWs=addDays(revWs,7);renderReview(compute())});
+/* ---------- past weeks, on the History page: each one replays its Week in review ---------- */
+let revN=6;
+function renderReview(st){const T=weekStart(today()),X={},N={};for(const k in st.byDay){const w=weekStart(k);X[w]=(X[w]||0)+st.byDay[k].xp;N[w]=(N[w]||0)+1}
+  const ws=Object.keys(N).filter(w=>w<=T).sort().reverse();
+  $('revBody').innerHTML=ws.slice(0,revN).map(w=>{const a=st.weeks[w],q=WQ.filter(x=>a?.done[x.id]).length;return`<button type="button" class="wkrow${q===4?' full':''}" data-wk="${w}"><b>${w===T?'This week so far':`${wrMon(w)} to ${wrMon(addDays(w,6))}`}</b><small>${N[w]} of 7 days · ${q} of 4 quests</small><em>+${X[w].toLocaleString()} XP</em><i aria-hidden="true"></i></button>`}).join('')||'<p class="muted">Your weeks show up here once you start logging.</p>';
+  $('revMore').hidden=ws.length<=revN}
+$('revBody').addEventListener('click',e=>{const b=e.target.closest('[data-wk]');if(b)openWeekReview(b.dataset.wk,true)});
+$('revMore').addEventListener('click',()=>{revN+=12;renderReview(compute())});
 function liftSeries(test,sess){const by={};for(const ss of sess)for(const ex of ss.ex||[]){if(!test(liftKey(ex.n)))continue;
   for(const x of ex.sets){if(x.t==='warmup'||!(x.kg>0&&x.r>0))continue;const cur=by[ss.k];if(!cur||x.kg>cur.kg||(x.kg===cur.kg&&x.r>cur.r))by[ss.k]={k:ss.k,kg:x.kg,r:x.r,n:ex.n}}}
   return Object.values(by).sort((a,b)=>a.k<b.k?-1:1)}
@@ -7694,7 +7669,7 @@ function render(){
   if(tab==='hero')renderHero(st);
   if(tab==='rewards')renderRewards(st);
   if(tab==='gym'){renderGym(st);renderTrain(st)}
-  if(tab==='history'){renderHistory(st);$('fs_rev').textContent='Your weeks, quest by quest';$('fs_rec').textContent='The month in numbers';$('fs_trend').textContent='Weeks and nights';$('fs_tot').textContent=st.logged.toLocaleString()+' days logged';$('fs_prs').textContent=st.prs.length+' so far';if(foldOn('rev'))renderReview(st);if(foldOn('rec'))renderRecap(st);if(foldOn('prs'))renderPRs(st)}
+  if(tab==='history'){renderHistory(st);$('fs_rev').textContent='Replay any week';$('fs_rec').textContent='The month in numbers';$('fs_trend').textContent='Weeks and nights';$('fs_tot').textContent=st.logged.toLocaleString()+' days logged';$('fs_prs').textContent=st.prs.length+' so far';if(foldOn('rev'))renderReview(st);if(foldOn('rec'))renderRecap(st);if(foldOn('prs'))renderPRs(st)}
   if(tab==='settings'){fillGoals();paint3D();bkPaint()}
   setTimeout(askName,800);
   applySport();
@@ -7702,7 +7677,7 @@ function render(){
   if(tab==='friends')renderFriends(st);
   if(tab==='guild')renderGuild(st);else if(FR.on())gdLoad(false);
   setTimeout(()=>fsPaint(compute()),0);frPublish(st);if(FR.on()&&tab!=='friends')frLoad(false);paintDuelBadge(st);
-  if(tab==='today'){renderTodayReview(st);preview();renderQuick(st);renderActs(st)}
+  if(tab==='today'){preview();renderQuick(st);renderActs(st)}
   animBars($('pillars'));const sec=document.querySelector(`[data-tab="${tab}"]`);if(sec)animBars(sec,tabFresh);tabFresh=false;
 }
 function countUp(el,to,fmt,key){if(!el)return;const from=el._cv;if(from==null||key!==el._ck||from===to||matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(el._cr);el._cv=to;el._ck=key;el.textContent=fmt(to);return}
@@ -8171,39 +8146,47 @@ function weekRecap(ws){const st=compute(),wg=wkGoals(ws),we=addDays(ws,6),T=toda
   const quests=WQ.map(q=>({id:q.id,name:q.id==='ten'?SPN()+' sessions':q.name,v:q.val(a),goal:q.goal(wg),done:!!acc.done[q.id],fmt:q.fmt||String}));
   const inW=d=>d>=ws&&d<=we;
   const prs=st.prs.filter(p=>inW(p.date)),petUps=st.petUps.filter(p=>inW(p.date)),drops=st.drops.filter(p=>inW(p.date)).map(p=>IT[p.item]?.name).filter(Boolean);
+  const sl=keys.map(k=>+S.days[k]?.sleep?.hours).filter(h=>h>0),sleep=sl.length?Math.round(sl.reduce((x,y)=>x+y,0)/sl.length*10)/10:null;
+  const sess=gymSessions().filter(x=>inW(x.k)),ups=st.liftUps.filter(u=>inW(u.date));
+  const lifts=keyLifts().map(K=>{const p=liftSeries(K.test,sess);if(!p.length)return null;const b=p.reduce((m,x)=>x.kg>m.kg||(x.kg===m.kg&&x.r>m.r)?x:m,p[0]);return{n:K.name,kg:b.kg,r:b.r}}).filter(Boolean);
+  const shields=st.shielded.filter(inW).length,weak=quests.filter(q=>!q.done).sort((x,y)=>x.v/x.goal-y.v/y.goal)[0];
   let dW=0,dL=0;for(const d of S.profile.duels||[]){if(d.status!=='done'||!d.result||!d.start)continue;const end=duelEnd(d);if(!inW(end))continue;if(d.result.r==='win')dW++;else if(d.result.r==='loss')dL++}
-  return{ws,we,xp,gold,active,perfect,best,days,lv0,lv1,prevXp,a,wg,quests,qDone:quests.filter(q=>q.done).length,full:!!acc.full,boss:!!acc.boss,prs,petUps,drops,dW,dL,streak:st.streak,done:T>we}}
+  return{ws,we,xp,gold,active,perfect,best,days,lv0,lv1,prevXp,a,wg,quests,qDone:quests.filter(q=>q.done).length,full:!!acc.full,boss:!!acc.boss,prs,petUps,drops,dW,dL,sleep,lifts,ups,shields,weak,streak:st.streak,done:T>we,old:ws<addDays(weekStart(T),-7)}}
 const wrMon=d=>parseYmd(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const wrDay=d=>parseYmd(d).toLocaleDateString('en-GB',{weekday:'long'});
 function wrLine(R){if(R.full)return R.boss?'Challenge week beaten. Legendary stuff.':'Every quest done. That is how heroes are made.';
   if(R.qDone>=2||R.active>=5)return'Solid week. Keep the momentum going.';if(R.active>=1)return'Every logged day counts. This week is a fresh start.';return'New week, new quests. Let\'s go.'}
 function wrSlides(R){const sl=[],pct=R.prevXp?Math.round((R.xp-R.prevXp)/R.prevXp*100):null;
-  sl.push(`<div class="wrk">Week in review</div><div class="wrd">${wrMon(R.ws)} to ${wrMon(R.we)}</div>
+  sl.push(`<div class="wrk">${R.done?'Week in review':'Your week so far'}</div><div class="wrd">${wrMon(R.ws)} to ${wrMon(R.we)}</div>
     <div class="wrbig" data-cu="${R.xp}">+${R.xp.toLocaleString()}</div><div class="wrsub">XP earned</div>
     ${R.lv1>R.lv0?`<div class="wrlv"><span>Lv ${R.lv0}</span><b>→</b><span class="up">Lv ${R.lv1}</span></div>`:`<div class="wrlv"><span class="up">Level ${R.lv1}</span></div>`}
     ${pct!=null?`<div class="wrcmp ${pct>=0?'up':'dn'}">${pct>=0?'▲':'▼'} ${Math.abs(pct)}% on the week before</div>`:''}
     <div class="wrhint">Tap to continue</div>`);
   sl.push(`<div class="wrk">You showed up</div><h3 class="wrh">${R.active} of 7 days logged</h3>
     <div class="wrdays">${R.days.map(({k,b})=>`<div class="wrdd" data-h="${b?b.hits:-1}"><i>${wrDay(k).slice(0,3)}</i><b>${b?b.hits===3?'★':b.hits:'·'}</b><small>${b?b.xp+' XP':'none'}</small></div>`).join('')}</div>
-    <div class="wrstats"><div><b data-cu="${R.perfect}">${R.perfect}</b><span>perfect days</span></div><div><b data-cu="${R.streak}">${R.streak}</b><span>day streak now</span></div><div><b data-cu="${R.gold}">${R.gold.toLocaleString()}</b><span>gold earned</span></div></div>`);
+    <div class="wrstats"><div><b data-cu="${R.perfect}">${R.perfect}</b><span>perfect days</span></div>${R.old?`<div><b data-cu="${Math.round(R.xp/7)}">${Math.round(R.xp/7)}</b><span>XP a day</span></div>`:`<div><b data-cu="${R.streak}">${R.streak}</b><span>day streak now</span></div>`}<div><b data-cu="${R.gold}">${R.gold.toLocaleString()}</b><span>gold earned</span></div></div>
+    ${R.shields?`<p class="wrnote">A streak shield saved ${R.shields} missed day${R.shields>1?'s':''}.</p>`:''}`);
   const tile=(ic,v,l,goal,ok)=>`<div class="wrt${ok?' ok':''}">${bicon(ic)}<b>${v}</b><span>${l}</span>${goal!=null?`<small>${ok?'✓ ':''}goal ${goal}</small>`:''}</div>`;
-  sl.push(`<div class="wrk">The numbers</div><h3 class="wrh">Your habits this week</h3><div class="wrtiles">
+  sl.push(`<div class="wrk">The numbers</div><h3 class="wrh">Your habits${R.old?'':' this week'}</h3><div class="wrtiles">
     ${tile('boot',fmtK(R.a.steps),'steps',fmtK(R.wg.wSteps),R.a.steps>=R.wg.wSteps)}${tile('gym',R.a.gym,'gym sessions',R.wg.wGym,R.a.gym>=R.wg.wGym)}
-    ${tile(SP().ic||'ten',R.a.ten,SPL()+' sessions',R.wg.wTen,R.a.ten>=R.wg.wTen)}${tile('fuel',R.a.eat,'eat-well days',R.wg.wEat,R.a.eat>=R.wg.wEat)}</div>
-    <p class="wrnote">That's about ${fmtK(Math.round(R.a.steps/7))} steps a day.</p>`);
+    ${tile(SP().ic||'ten',R.a.ten,SPL()+' sessions',R.wg.wTen,R.a.ten>=R.wg.wTen)}${tile('fuel',R.a.eat,'eat-well days',R.wg.wEat,R.a.eat>=R.wg.wEat)}
+    ${R.sleep==null?'':tile('rest',fmtH(R.sleep),'average sleep',R.wg.sleepH+'h',R.sleep>=R.wg.sleepH-.5)}</div>
+    <p class="wrnote">That's about ${fmtK(Math.round(R.a.steps/(R.done?7:Math.max(1,R.days.filter(d=>d.k<=today()).length))))} steps a day.</p>`);
   sl.push(`<div class="wrk">Weekly quests</div><h3 class="wrh">${R.qDone} of 4 complete</h3><div class="wrq">${R.quests.map(q=>`<div class="wrqr${q.done?' ok':''}"><span>${esc(q.name)}</span><em>${q.fmt(q.v)} / ${q.fmt(q.goal)}</em><div class="wrbar"><i style="--p:${Math.min(100,Math.round(q.v/Math.max(1,q.goal)*100))}%"></i></div></div>`).join('')}</div>
-    <p class="wrnote">${R.full?(R.boss?'Challenge week beaten! Boss loot and a streak shield earned.':'All quests done! Bonus chest and a streak shield earned.'):R.qDone?'Finish all 4 next week for a bonus chest and a streak shield.':'Quests reset every Monday. Fresh start!'}</p>`);
+    <p class="wrnote">${R.full?(R.boss?'Challenge week beaten! Boss loot and a streak shield earned.':'All quests done! Bonus chest and a streak shield earned.'):R.qDone?'Finish all 4 '+(R.old?'in a week':R.done?'this week':'by Sunday')+' for a bonus chest and a streak shield.':'Quests reset every Monday. Fresh start!'}</p>`);
+  {const rows=[...R.lifts.map(l=>['gym',esc(l.n),`${l.kg} kg × ${l.r}`]),...R.ups.map(u=>['star',`${esc(liftDef(u.i).short)} strength went up`,`Lv ${u.lv}`]),...R.prs.slice(-5).map(p=>['medal',`New PR: ${esc(p.n)}`,`${p.kg} kg × ${p.reps}`])];
+    if(rows.length)sl.push(`<div class="wrk">Strength</div><h3 class="wrh">${R.prs.length?`${R.prs.length} new PR${R.prs.length>1?'s':''}`:'Your best sets'}</h3><div class="wrhl${rows.length>6?' tight':''}">${rows.map(([ic,t,v])=>`<div class="wrhr">${bicon(ic)}<span>${t}</span><b>${v}</b></div>`).join('')}</div>`)}
   const hl=[];if(R.best)hl.push(['star',`${wrDay(R.best.k)} was your best day`,`${R.best.xp} XP`]);
-  for(const p of R.prs.slice(0,3))hl.push(['medal',`New PR: ${esc(p.n)}`,`${p.kg} kg × ${p.reps}`]);
   for(const p of R.petUps.slice(-2))hl.push(['crown',`${esc(IT[p.id]?.name||'Your pet')} grew`,`Lv ${p.lv}`]);
   if(R.dW||R.dL)hl.push(['trophy',`Duels: ${R.dW} won${R.dL?`, ${R.dL} lost`:''}`,R.dW?'+'+R.dW*50+' XP':'']);
-  for(const n of R.drops.slice(0,2))hl.push(['chest',`Found: ${esc(n)}`,'loot']);
+  for(const n of R.drops.slice(0,4))hl.push(['chest',`Found: ${esc(n)}`,'loot']);
   if(hl.length>1)sl.push(`<div class="wrk">Highlights</div><h3 class="wrh">The best bits</h3><div class="wrhl">${hl.map(([ic,t,v])=>`<div class="wrhr">${bicon(ic)}<span>${t}</span><b>${v}</b></div>`).join('')}</div>`);
-  sl.push(`<div class="wrk">That's a wrap</div><h3 class="wrh">${esc(wrLine(R))}</h3>
-    <div class="wrsum"><div><b>+${R.xp.toLocaleString()}</b><span>XP</span></div><div><b>${R.active}/7</b><span>days</span></div><div><b>${R.qDone}/4</b><span>quests</span></div><div><b>${R.streak}</b><span>streak</span></div></div>
+  sl.push(`<div class="wrk">${R.done?"That's a wrap":'So far'}</div><h3 class="wrh">${esc(wrLine(R))}</h3>
+    <div class="wrsum"><div><b>+${R.xp.toLocaleString()}</b><span>XP</span></div><div><b>${R.active}/7</b><span>days</span></div><div><b>${R.qDone}/4</b><span>quests</span></div><div><b>${R.old?R.perfect:R.streak}</b><span>${R.old?'perfect':'streak'}</span></div></div>
+    ${R.old?'':`<p class="wrnote wrfoc"><b>Focus this week:</b> ${R.weak?`${esc(R.weak.name)}. ${R.done?'You got':'You have'} ${R.weak.fmt(R.weak.v)} of ${R.weak.fmt(R.weak.goal)} ${R.done?'last time':'so far'}.`:'Same again. Keep the run going.'}</p>`}
     <div class="row wrbtns"><button type="button" class="primary wr-share">Share my week</button><button type="button" class="wr-done">Done</button></div>`);
   return sl}
-function openWeekReview(ws){if(document.querySelector('.wrov'))return;ws=ws||addDays(weekStart(today()),-7);const R=weekRecap(ws),sl=wrSlides(R);let i=0,t0=0,raf=0,paused=false,el=0;const DUR=6500;
+function openWeekReview(ws,still){if(document.querySelector('.wrov'))return;ws=ws||addDays(weekStart(today()),-7);const R=weekRecap(ws),sl=wrSlides(R);let i=0,t0=0,raf=0,paused=false,el=0,held=0;const DUR=6500;
   const ov=document.createElement('div');ov.className='overlay wrov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Week in review');
   ov.innerHTML=`<div class="wrst"><div class="wrprog">${sl.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="mapx wrx" aria-label="Close"></button><div class="wrslide"></div><div class="wrnav"><button type="button" class="wrp" aria-label="Previous"></button><button type="button" class="wrn" aria-label="Next"></button></div></div>`;
   const box=ov.querySelector('.wrslide'),bars=[...ov.querySelectorAll('.wrprog b')];
@@ -8211,12 +8194,12 @@ function openWeekReview(ws){if(document.querySelector('.wrov'))return;ws=ws||add
   const cu=()=>box.querySelectorAll('[data-cu]').forEach(e=>{const to=+e.dataset.cu,pre=e.textContent.startsWith('+')?'+':'',s=performance.now();if(!(to>0))return;const f=n=>{const k=Math.min(1,(n-s)/900),v=Math.round(to*(1-Math.pow(1-k,3)));e.textContent=pre+v.toLocaleString();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
   const show=n=>{i=Math.max(0,Math.min(sl.length-1,n));box.className='wrslide s'+i;box.innerHTML=sl[i];void box.offsetWidth;box.classList.add('in');el=0;t0=performance.now();bars.forEach((b,j)=>b.style.width=j<i?'100%':'0%');hydrate3D&&hydrate3D(box);cu();
     ov.querySelector('.wrn').hidden=i===sl.length-1};
-  const tick=n=>{if(!ov.isConnected)return;if(!paused&&i<sl.length-1){el+=n-t0;if(el>=DUR)show(i+1)}t0=n;bars[i].style.width=(i===sl.length-1?100:Math.min(100,el/DUR*100))+'%';raf=requestAnimationFrame(tick)};
+  const tick=n=>{if(!ov.isConnected)return;if(!still&&!paused&&i<sl.length-1){el+=n-t0;if(el>=DUR)show(i+1)}t0=n;bars[i].style.width=(still||i===sl.length-1?100:Math.min(100,el/DUR*100))+'%';raf=requestAnimationFrame(tick)};
   const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1)};
-  ov.addEventListener('click',async e=>{if(e.target.closest('.wrx')||e.target===ov)return close();if(e.target.closest('.wr-done'))return close();
+  ov.addEventListener('click',async e=>{const long=held>450&&e.target.closest('.wrnav');held=0;if(long)return;if(e.target.closest('.wrx')||e.target===ov)return close();if(e.target.closest('.wr-done'))return close();
     if(e.target.closest('.wr-share')){const b=e.target.closest('.wr-share');b.disabled=true;try{showShareImage(await makeWeekCard(R),'level-up-week.png',`My week on Level Up: +${R.xp.toLocaleString()} XP, ${R.qDone}/4 quests.`)}catch(err){console.warn(err);toast('Could not make the picture')}b.disabled=false;return}
     if(e.target.closest('.wrp'))return show(i-1);if(e.target.closest('.wrn'))return show(i+1)});
-  const hold=v=>e=>{if(e.target.closest('button'))return;paused=v};ov.addEventListener('pointerdown',hold(true));ov.addEventListener('pointerup',hold(false));ov.addEventListener('pointercancel',hold(false));
+  let dn=0;const hold=v=>e=>{if(v){if(e.target.closest('button')&&!e.target.closest('.wrnav'))return;dn=performance.now()}else held=dn?performance.now()-dn:0,dn=0;paused=v};ov.addEventListener('pointerdown',hold(true));ov.addEventListener('pointerup',hold(false));ov.addEventListener('pointercancel',hold(false));
   document.addEventListener('keydown',key);document.body.append(ov);show(0);t0=performance.now();raf=requestAnimationFrame(tick)}
 async function makeWeekCard(R){const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{await Promise.all(['700 40px "Pixelify Sans"','400 40px Silkscreen','700 40px Inter','500 40px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
@@ -8229,7 +8212,7 @@ async function makeWeekCard(R){const W=1080,H=1920,cv=document.createElement('ca
   let y=pic?840:560;x.fillStyle='#5fe0d0';x.font='700 44px "Pixelify Sans"';x.fillText('WEEK IN REVIEW',72,y);y+=56;x.fillStyle='#cfc8ff';x.font='600 38px Inter';x.fillText(`${wrMon(R.ws)} to ${wrMon(R.we)} · ${S.goals().name||'Hero'}`,72,y);
   y+=170;x.fillStyle='#ffd23a';x.font='400 150px Silkscreen';x.fillText('+'+R.xp.toLocaleString(),64,y);y+=60;x.fillStyle='#fff';x.font='700 48px "Pixelify Sans"';x.fillText(R.lv1>R.lv0?`XP  ·  Level ${R.lv0} → ${R.lv1}`:`XP  ·  Level ${R.lv1}`,72,y);
   y+=70;const dw=(W-144-6*14)/7;R.days.forEach(({k,b},j)=>{const tx=72+j*(dw+14),h=b?b.hits:-1;x.fillStyle=h===3?'#ffd23a':h===2?'#5fe0d0':h>=0?'#6a63a8':'#2a2850';x.fillRect(tx,y,dw,110);x.fillStyle=h>=2?'#141235':'#e6e2ff';x.font='700 30px Inter';x.textAlign='center';x.fillText(wrDay(k).slice(0,1),tx+dw/2,y+46);x.font='700 34px "Pixelify Sans"';x.fillText(b?(h===3?'★':String(h)):'·',tx+dw/2,y+92);x.textAlign='left'});
-  y+=170;const tiles=[[fmtK(R.a.steps),'steps'],[R.a.gym,'gym'],[R.a.ten,SPL()],[R.a.eat,'eat-well days'],[`${R.qDone}/4`,'quests'],[R.streak,'day streak']];const tw=(W-144-2*24)/3;
+  y+=170;const tiles=[[fmtK(R.a.steps),'steps'],[R.a.gym,'gym'],[R.a.ten,SPL()],[R.a.eat,'eat-well days'],[`${R.qDone}/4`,'quests'],R.old?[R.perfect,'perfect days']:[R.streak,'day streak']];const tw=(W-144-2*24)/3;
   tiles.forEach(([v,l],j)=>{const tx=72+(j%3)*(tw+24),ty=y+Math.floor(j/3)*190;x.fillStyle='#ffffff12';x.fillRect(tx,ty,tw,166);x.strokeStyle=j===4&&R.full?'#ffd23a':'#5fe0d0';x.lineWidth=4;x.strokeRect(tx+2,ty+2,tw-4,162);x.fillStyle='#fff';x.font='700 64px "Pixelify Sans"';x.fillText(String(v),tx+26,ty+86);x.fillStyle='#b9b4d8';x.font='500 30px Inter';x.fillText(l,tx+26,ty+134)});
   y+=420;x.fillStyle='#fff';x.font='600 40px Inter';const line=wrLine(R);x.fillText(line,72,y);
   x.fillStyle='#8f89b8';x.font='500 30px Inter';x.fillText('Train, eat, sleep, level up. Join me on Level Up',72,H-72);return cv}
