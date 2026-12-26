@@ -1493,11 +1493,10 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 105</p>
+      <p class="small muted" style="margin-top:16px">App version 106</p>
   </section>
   <section data-tab="feel" hidden>
-    <h2>How you're feeling</h2>
-    <p class="muted">An estimate from your last 7 days of sleep, food, gym and <span class="spl">sport</span>. It's a guide, not a diagnosis, so trust how you actually feel.</p>
+    <p class="muted">An estimate of how you're feeling, from your sleep, food, gym and <span class="spl">sport</span>. It's a guide, not a diagnosis, so trust how you actually feel.</p>
     <div class="card feelhead" id="feelHead"></div>
     <div class="grid" style="margin-top:16px">
       <div class="card"><h3>Your levels</h3><div id="feelMeters"></div></div>
@@ -7112,8 +7111,8 @@ $('gymMore').addEventListener('click',()=>{gymShow+=10;renderGym(compute())});
 
 /* ---------- UI: tabs ---------- */
 const TAB_IC={today:'today',gym:'gym',armoury:'armoury',rewards:'trophy',friends:'pals',guild:'shield',history:'history',health:'health',settings:'settings',feel:'feel'};
-const TABS=[['today','Today'],['gym','Gym'],['history','History'],['hero','Hero'],['armoury','Armoury'],['rewards','Badges'],['friends','Friends'],['guild','Guild'],['settings','Goals'],['health','Imports'],['feel','Feeling']];
-const GROUPS=[['home','Home','today',['today']],['train','Train','gym',['gym','history']],['hero','Hero','armoury',['hero','armoury','rewards']],['social','Social','pals',['friends','guild']],['more','More','settings',['settings','health','feel']]],grpOf=k=>GROUPS.find(g=>g[3].includes(k))||GROUPS[0],lastSub={};
+const TABS=[['today','Today'],['gym','Gym'],['history','History'],['feel','Feeling'],['hero','Hero'],['armoury','Armoury'],['rewards','Badges'],['friends','Friends'],['guild','Guild'],['settings','Goals'],['health','Imports']];
+const GROUPS=[['home','Home','today',['today']],['train','Train','gym',['gym','history','feel']],['hero','Hero','armoury',['hero','armoury','rewards']],['social','Social','pals',['friends','guild']],['more','More','settings',['settings','health']]],grpOf=k=>GROUPS.find(g=>g[3].includes(k))||GROUPS[0],lastSub={};
 let tab='today';
 /* sections that stay folded until you want them. What you leave open stays open on this device, and a closed one isn't drawn at all */
 const foldEl=k=>document.querySelector(`.fold[data-fold="${k}"]`),foldOn=k=>!!foldEl(k)?.open;
@@ -7155,8 +7154,8 @@ function stageMode(){const g=grpOf(tab)[0],sec=$('stageSec'),m=tab==='today'?'ho
   if(sec.dataset.m!==m){sec.dataset.m=m;sec.hidden=!m;sec._fr=null}
   const solo=m==='hero'||m==='train';if(m&&solo!==stgSolo){stgSolo=solo;try{paintLobby(compute())}catch(e){}}
   document.body.classList.toggle('stg',!!m);
-  if(m==='train'||m==='social'){const T={gym:['Strength · Sport','Training'],history:['Your journey','History'],friends:['Friends · Duels','Social'],guild:['Stronger together','Guild']}[tab]||['',''];$('bnrSub').textContent=T[0];$('bnrT').textContent=T[1];
-    const b=$('bnrB');b.dataset.a=m==='social'?'lobby':tab==='gym'?'hevy':'review';b.textContent=m==='social'?'Lobby':tab==='gym'?'Import Hevy':'Week in review';b.hidden=m==='social'&&$('s3lobby').hidden}
+  if(m==='train'||m==='social'){const T={gym:['Strength · Sport','Training'],history:['Your journey','History'],feel:['Your last 7 days','Feeling'],friends:['Friends · Duels','Social'],guild:['Stronger together','Guild']}[tab]||['',''];$('bnrSub').textContent=T[0];$('bnrT').textContent=T[1];
+    const b=$('bnrB');b.dataset.a=m==='social'?'lobby':tab==='gym'?'hevy':'review';b.textContent=m==='social'?'Lobby':tab==='gym'?'Import Hevy':'Week in review';b.hidden=tab==='feel'||m==='social'&&$('s3lobby').hidden}
   frameStage()}
 function frameStage(){const sec=$('stageSec'),m=sec.dataset.m;if(!H3||!H3.frame||!m)return;const W=innerWidth,fs=m==='home'&&document.body.classList.contains('fs'),k=m+(W<=900?'s':'l')+(fs?'f':'');if(sec._fr===k||(sec._fr==='camp'&&m==='home'))return;sec._fr=k;
   const small=W<=900,F={home:fs?(small?{d:1.6,sy:.13}:{d:1.3,sy:.1}):small?{d:1.36,sy:-.11}:{d:1.18,sy:-.02},hero:small?{d:.98,sy:-.03}:{d:.98,sy:0},train:{spot:[12.4,2.6,14,small?.98:.8,.42,.3]},social:{d:small?.86:.8,sy:small?-.02:0}};
