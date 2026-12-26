@@ -1495,7 +1495,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 102</p>
+      <p class="small muted" style="margin-top:16px">App version 103</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -7399,7 +7399,8 @@ $('s3camp').addEventListener('click',e=>{e.stopPropagation();openCamp()});$('ach
 /* ---------- the weekly boss (v84) ----------
    Four habits, four hits. Monday to Sunday decides the fight; it opens on Monday and plays as a cutscene. 3 of 4 wins.
    A boss that gets away comes back the next week with the damage still on it. Nothing is ever taken away.
-   profile.boss = {from: first week that counts, res: {weekStart: {b,n,w,h,k,v,x,g,i,d}}} */
+   The Ashen King stays out of it until the story reaches the Sky Citadel (boss.king = the day it did), then he is next.
+   profile.boss = {from: first week that counts, king, res: {weekStart: {b,n,w,h,k,v,x,g,i,d}}} */
 const BOSSES=[
  {id:'sprout',n:'Gloomthorn',s:'Rooted by the old well',c:'#cdf04a'},
  {id:'stag',n:'Thornveil',s:'Keeper of the tangled woods',c:'#6affcc'},
@@ -7407,13 +7408,19 @@ const BOSSES=[
  {id:'ashgolem',n:'Emberhulk',s:'Every excuse ever made',c:'#ff8a4a'},
  {id:'frostwyrm',n:'Icevein',s:'Asleep under the peaks no longer',c:'#8fd4ff'},
  {id:'slump',n:'The Ashen King',s:'Every tomorrow ever said',c:'#ffb07a'},
- {id:'frostking',n:'Grimfrost',s:'King of the frozen peaks',c:'#6fd8ff'},
+ {id:'frostking',n:'Grimfrost',s:'King of the Frost Peaks',c:'#6fd8ff'},
  {id:'drake',n:'Cinderjaw',s:'The fire under the hills',c:'#ff7a5a'}];
 const bossMid=b=>b.n.replace(/^The /,'the '),bossPicU=b=>`boss/${b.id}.jpg`;
 const BH=[['steps','Steps',UIC.steps],['food','Food',UIC.food],['sleep','Sleep',UIC.sleep],['train','Training',UIC.gym]];
 const bossRes=()=>S.profile.boss?.res||{};
 // where the story stands: how many are beaten, and the damage the current one still carries
-function bossAt(){let i=0,hurt=0,last='';const r=bossRes();for(const ws of Object.keys(r).sort()){last=ws;if(r[ws].w){i++;hurt=0}else hurt=Math.min(.5,hurt+r[ws].n*.25)}return{wins:i,b:BOSSES[i%BOSSES.length],hurt,last}}
+function bossAt(){const r=bossRes(),beat={};let i=0,hurt=0,last='';for(const ws of Object.keys(r).sort()){last=ws;if(r[ws].w){beat[r[ws].b]=++i;hurt=0}else hurt=Math.min(.5,hurt+r[ws].n*.25)}
+  // one that got away stands its ground. Otherwise it is the first never beaten, then the one beaten longest ago
+  const away=last&&!r[last].w&&BOSSES.find(b=>b.id===r[last].b),king=!!S.profile.boss?.king||!!beat.slump;
+  const b=away||BOSSES.filter(b=>king||b.id!=='slump').reduce((x,y)=>(beat[y.id]||0)<(beat[x.id]||0)?y:x);
+  return{wins:i,beat,king:king||b.id==='slump',b,hurt,last}}
+// the story has reached the Sky Citadel: the land before it is freed and the hero is strong enough to go in
+const kingDue=st=>chapterOpen(CHAPTERS.length-1,st);
 /* each boss asks a little more than the one before, up to a limit that stays below a challenge week.
    A week is judged by the boss that stood there while the week ran, so opening a fight late never raises the bar afterwards */
 function bossLv(ws){const end=addDays(ws,6),w=Object.values(bossRes()).filter(r=>r.w&&r.d<=end).length;return Math.min(12,w)}
@@ -7435,19 +7442,19 @@ function bossInit(){if(!S.ready||S.profile.boss)return;const p=addDays(weekStart
 const BOSS_PAY=(n,w,L=0)=>w?(n===4?[400,250]:[250,120]).map(v=>Math.round(v*(1+.1*L)/10)*10):[n?60*n:30,0];
 const bossBar=(b,hurt,n,cls='')=>{const left=Math.max(0,1-hurt-n*.25);return`<div class="bsbar ${cls}" role="img" aria-label="${Math.round(left*100)}% health"><i style="width:${left*100}%"></i><u style="left:${left*100}%;width:${Math.min(1-hurt,n*.25)*100}%"></u><s></s><s></s><s></s></div>`};
 /* the small button on Home: the boss's face and how many hits are lined up */
-function renderBoss(st){const el=$('bossBtn');if(!el)return;bossInit();if(!S.profile.boss){el.hidden=true;return}const A=bossAt(),rd=bossReady(),w=bossWeek(rd||weekStart(today())),h=`<img src="${bossPicU(A.b)}" alt=""><span><b>${rd?'Fight!':'Boss'}</b><small>${rd?'Ready':w.n+'/4 hits'}</small></span>`;
+function renderBoss(st){const el=$('bossBtn');if(!el)return;bossInit();if(!S.profile.boss){el.hidden=true;return}if(st&&!S.profile.boss.king&&kingDue(st)){S.profile.boss.king=today();S.save('profile')}const A=bossAt(),rd=bossReady(),w=bossWeek(rd||weekStart(today())),h=`<img src="${bossPicU(A.b)}" alt=""><span><b>${rd?'Fight!':'Boss'}</b><small>${rd?'Ready':w.n+'/4 hits'}</small></span>`;
   el.hidden=false;el.classList.toggle('rd',!!rd);el.style.setProperty('--bc',A.b.c);el.setAttribute('aria-label',rd?`${A.b.n}: the fight is ready`:`Weekly boss, ${A.b.n}: ${w.n} of 4 hits lined up`);if(el._h!==h){el._h=h;el.innerHTML=h}}
 /* the boss sheet */
 function openBoss(){if(!S.ready){toast('Still loading your save, try again in a moment');return}bossInit();document.querySelector('.bosh')?.remove();const from=document.activeElement,ov=document.createElement('div');ov.className='skysh bosh';
   const A=bossAt(),rd=bossReady(),ws=rd||weekStart(today()),w=bossWeek(ws),b=A.b,need=Math.max(1,Math.round(3-A.hurt*4)),days=Math.round((parseYmd(addDays(ws,7))-parseYmd(today()))/864e5),win=bossWins(A.hurt,w.n),res=bossRes(),lastR=A.last&&res[A.last],loggable=addDays(ws,6);
   const line=rd?`Your week from ${wrMon(ws)} to ${wrMon(loggable)} decides this one: ${w.n} of 4 habits landed.`:A.hurt?`Still hurt from last time. ${need===1?'One habit':need+' habits'} this week will finish it.`:'Each habit you finish this week lands a hit. Three of four win. If it gets away, the damage stays on it.';
-  ov.innerHTML=`<div class="skyc boshc" role="dialog" aria-label="Weekly boss" style="--bc:${b.c}"><div class="bspic" style="background-image:url(${bossPicU(b)})"><button type="button" class="mapx skyx" aria-label="Close"></button><div><small>Boss ${A.wins%8+1} of 8${A.wins>7?`, round ${Math.floor(A.wins/8)+1}`:''}${rd?' · Ready to fight':''}</small><b>${esc(b.n)}</b><span>${esc(b.s)}</span></div></div>
+  ov.innerHTML=`<div class="skyc boshc" role="dialog" aria-label="Weekly boss" style="--bc:${b.c}"><div class="bspic" style="background-image:url(${bossPicU(b)})"><button type="button" class="mapx skyx" aria-label="Close"></button><div><small>Weekly boss ${A.wins+1}${rd?' · Ready to fight':''}</small><b>${esc(b.n)}</b><span>${esc(b.s)}</span></div></div>
     ${bossBar(b,A.hurt,w.n)}<p class="bsl">${line}</p>
     <div class="bsr">${BH.map(([k,n,c])=>{const q=w[k];return`<${rd?'div':'button type="button"'} class="bsh${q.ok?' ok':''}" style="--c:${c}" ${rd?'':`data-log="${q.log}"`}>${uic(k==='train'?'gym':k)}<span><b>${n}<em>${q.v}</em></b><i class="bsp"><i style="width:${Math.min(100,q.p*100)}%"></i></i><small>${q.ok?(rd?'Hit landed':'Hit lined up'):rd?`${q.t}: missed`:`${q.t}. ${q.left}`}</small></span></${rd?'div':'button'}>`}).join('')}</div>
     ${rd?`<button type="button" class="primary" data-go="1">Start the fight</button><p class="bsn">Missing something from that week? <button type="button" class="lk" data-fix="1">Log it first</button></p>`:`<p class="bsn">The fight opens ${days<=1?'tomorrow':`on Monday, in ${days} days`}. ${A.wins<12?'The next boss is a little tougher and pays more.':''}</p>`}
     <p class="bspay">${[[3,'Win'],[4,'All four hits']].map(([n,t])=>{const q=BOSS_PAY(n,1,w.L);return`<span>${t}<b>${q[0]} XP, ${q[1]} gold</b></span>`}).join('')}</p>
     ${lastR?`<button type="button" class="bsag" data-again="1">Watch your last fight again</button>`:''}
-    <div class="bstro"><b>Beaten</b><span>${Math.min(A.wins,99)}</span><div>${BOSSES.map((x,i)=>`<i class="${A.wins>i?'got':''}" title="${A.wins>i?esc(x.n):'Not beaten yet'}" style="background-image:url(${bossPicU(x)})"></i>`).join('')}</div></div></div>`;
+    <div class="bstro"><b>Beaten</b><span>${Math.min(A.wins,99)}</span><div>${BOSSES.map(x=>`<i class="${A.beat[x.id]?'got':''}" title="${A.beat[x.id]?esc(x.n):'Not beaten yet'}" style="background-image:url(${bossPicU(x)})"></i>`).join('')}</div></div>${A.king?'':`<p class="bsn bskg">The Ashen King waits at the Sky Citadel.</p>`}</div>`;
   const close=()=>{ov.remove();removeEventListener('keydown',key,true);from&&from.isConnected&&from.focus({preventScroll:true})},key=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};addEventListener('keydown',key,true);
   ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.skyx'))return close();const t=e.target.closest('button');if(!t)return;
     if(t.dataset.log){close();showTab('today');openLog(t.dataset.log)}
