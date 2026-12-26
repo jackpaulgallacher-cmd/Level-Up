@@ -1448,6 +1448,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <label>Hero name<input id="gName" maxlength="24"></label>
       <label hidden>Daily reminder time<input type="time" id="gRemind"></label>
       <div style="align-self:end"><button class="primary" type="submit" style="width:100%">Save goals</button></div>
+      <p class="small muted" style="grid-column:1/-1;margin:0">New goals only count from when you change them. Everything you have already earned stays.</p>
     </form>
     <div class="card" style="max-width:640px;margin-top:16px" hidden>
       <h3>Daily reminder</h3>
@@ -1486,7 +1487,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 97</p>
+      <p class="small muted" style="margin-top:16px">App version 98</p>
   </section>
   <section data-tab="feel" hidden>
     <h2>How you're feeling</h2>
@@ -6510,6 +6511,18 @@ const joinN=ws=>{const j=S.profile.joined;return j&&weekStart(j)===ws?7-Math.rou
 const firstGoals=(g,n)=>n===7?g:{...g,wSteps:Math.max(1000,Math.round(g.wSteps*n/7000)*1000),wGym:Math.max(1,Math.round(g.wGym*n/7)),wGym2:0,wTen:Math.max(1,Math.round(g.wTen*n/7)),wTen2:0,wEat:Math.max(1,Math.min(n,Math.round(g.wEat*n/7)))};
 const isBoss=ws=>!joinN(ws)&&Math.round((parseYmd(ws)-BOSS_EPOCH)/6048e5)%4===3;
 const weekGoals=(g,ws)=>joinN(ws)?firstGoals(g,joinN(ws)):isBoss(ws)?{...g,wSteps:Math.round(g.wSteps*1.4/1000)*1000,wGym:Math.max(g.wGym2||0,g.wGym+1),wGym2:0,wTen:Math.max(g.wTen2||0,g.wTen+1),wTen2:0,wEat:7}:g;
+// the goals a week is judged by: the ones in force on its last day, or today if it is still going
+const wkGoals=ws=>{const e=addDays(ws,6),t=today();return weekGoals(S.goalsOn(e<t?e:t),ws)};
+const GOAL_KEYS=['sleepH','bed','wSteps','wGym','wGym2','wTen','wTen2','wEat'];
+// saves new goals from today, or from tomorrow if they would take back something earned today. Returns which
+function setGoals(n){const old=S.goals(),same=GOAL_KEYS.every(k=>old[k]===({...old,...n})[k]),log=S.profile.goalLog||[],T=today();
+  const put=to=>{S.profile.goalLog=log.some(e=>e.to>=to)?log:[...log,{to,g:Object.fromEntries(GOAL_KEYS.map(k=>[k,old[k]]))}]};
+  if(same){S.profile.goals=n;return'same'}
+  const played=Object.keys(S.days).some(k=>k<=T);if(!played){S.profile.goals=n;return'today'}
+  if(log.some(e=>e.to>=T)){S.profile.goals=n;return'tomorrow'}
+  const b=compute();put(addDays(T,-1));S.profile.goals=n;const a=compute();
+  if(a.xp>=b.xp&&a.gold>=b.gold&&a.streak>=b.streak&&a.owned.size>=b.owned.size)return'today';
+  put(T);return'tomorrow'}
 const liftKey=n=>String(n||'').trim().toLowerCase().replace(/\s+/g,' ');
 const e1rm=(kg,r)=>kg*(1+Math.min(r||1,12)/30);
 const ENCH_SLOTS=[['head','helmet'],['body','chestplate'],['legs','leggings'],['hand','held item']];
@@ -6565,7 +6578,7 @@ function scoreDay(d,g){
 }
 function weekAgg(ws,days){const a={steps:0,gym:0,ten:0,eat:0,days:{}};for(let i=0;i<7;i++){const k=addDays(ws,i),d=days[k];if(!d)continue;a.steps+=steps(d);if(d.gym?.done)a.gym++;if(d.tennis?.done)a.ten++;if(eatWell(d))a.eat++;a.days[k]=d}return a}
 function restScore(date){
-  const d=S.days[date];if(!d?.sleep?.hours)return null;const g=S.goals();
+  const d=S.days[date];if(!d?.sleep?.hours)return null;const g=S.goalsOn(date);
   let s=Math.min(d.sleep.hours/g.sleepH,1)*60;const b=bedMin(d.sleep.bed);
   if(b!=null){const off=Math.max(0,b-bedMin(g.bed));s+=Math.max(0,25-off/2);
     const prev=[];for(let i=1;i<=7;i++){const p=bedMin(S.days[addDays(date,-i)]?.sleep?.bed);if(p!=null)prev.push(p)}
@@ -6594,11 +6607,11 @@ const ELDER_NAME={bee:'Royal bee',redpanda:'Flametail panda',axolotl:'Tide axolo
 function checkEvolve(st){if(!S.ready||awHold())return;const pv=petView(st);if(!pv||!pv.elder)return;const ev=S.profile.evolved||(S.profile.evolved=[]);if(ev.includes(pv.id))return;evoPending=pv.id;ev.push(pv.id);saveProfile();const el=ELDER_NAME[pv.id]||'Elder '+pv.name,show=()=>celebrate('Evolution!',`${pv.name} evolved into the ${el}. It looks different in your world now.`,IT[pv.id],'evolve');away({k:'pet',ic:itemIcon(IT[pv.id]),t:'Your pet evolved',s:`${pv.name} is now the ${el}`,go:show,d:600,skip:()=>{evoPending=null}})}
 const MOOD_TXT={happy:'Happy and bouncing',okay:'Doing fine',sleepy:'Sleepy. Log a good day to wake them up'};
 function compute(){
-  const g=S.goals(),xf=xpStart(),allKeys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),keys=allKeys.filter(k=>k>=xf);
+  const xf=xpStart(),allKeys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),keys=allKeys.filter(k=>k>=xf);
   const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{},liftE:{},liftUps:[],pets:{},petUps:[]};
   const owned=new Set((S.profile.owned||[]).filter(i=>IT[i]));
   const drop=(seed,chance,k)=>{const r=rng(hash(seed));let gold=0,item=null;if(r()<chance){const left=CHEST_POOL.filter(i=>!owned.has(i));if(left.length){item=left[Math.floor(r()*left.length)];owned.add(item);st.drops.push({date:k,item})}else gold+=60}return{gold,item}};
-  let run=0,prev=null,wk=null,acc=null,wg=g;const T=today();st.xpFrom=xf;
+  let run=0,prev=null,wk=null,acc=null,wg=null;const T=today();st.xpFrom=xf;
   const LI=liftIdsAll();for(const k of allKeys){if(k>=xf||k>T)break;const e=dayKeyLiftE(S.days[k],LI);for(const i in e)if(e[i]>(st.liftE[i]||0))st.liftE[i]=e[i]}
   for(const k of allKeys){if(k>=xf)break;for(const l of S.days[k]?.gym?.done?(S.days[k].gym.lifts||[]):[]){const n=liftKey(l.n),kg=+l.kg,r=+l.reps||1;if(!n||!(kg>0))continue;const e=e1rm(kg,r);if(!st.lifts[n]||e>st.lifts[n].e)st.lifts[n]={n:l.n.trim(),kg,reps:r,e,date:k}}}
   const miss=m=>{if(run>0&&st.shields>0){st.shields--;st.shielded.push(m)}else run=0};
@@ -6608,8 +6621,8 @@ function compute(){
   const raidTo=k=>{for(;rI<raids.length&&(k==null||raids[rI].d<k);rI++){const q=raids[rI];st.raidXp+=q.x||0;st.xp+=q.x||0;st.gold+=q.g||0;if(q.w)st.raid++;if(q.i&&IT[q.i]){if(owned.has(q.i))st.gold+=60;else{owned.add(q.i);st.drops.push({date:q.d,item:q.i})}}}};
   for(const k of keys){
     if(k>T)continue;raidTo(k);
-    const d=S.days[k],sc=scoreDay(d,g),ws=weekStart(k);
-    if(ws!==wk){wk=ws;wg=weekGoals(g,ws);acc={steps:0,gym:0,ten:0,eat:0,done:{},bonus:{},full:false,boss:isBoss(ws)};st.weeks[ws]=acc}
+    const d=S.days[k],g=S.goalsOn(k),sc=scoreDay(d,g),ws=weekStart(k);wg=weekGoals(g,ws);
+    if(ws!==wk){wk=ws;acc={steps:0,gym:0,ten:0,eat:0,done:{},bonus:{},full:false,boss:isBoss(ws)};st.weeks[ws]=acc}
     if(prev)for(let m=addDays(prev,1);m<k;m=addDays(m,1))miss(m);
     const mult=1+Math.min(run,10)*0.05;
     let xp=Math.round(sc.base*mult),gold=0;const items=[],wq=[];
@@ -6671,11 +6684,29 @@ function mergeDoc(b,l,r,deep=0){b=b||{};const out={};for(const k of new Set([...
     if(v!==undefined)out[k]=v}return out}
 const LS='levelup-save-v1';
 const PEND='levelup-pending',CFG=window.LEVELUP_CONFIG||{};
+/* One day logged on two devices: keep both, habit by habit. b = the day before this device changed it (undefined when unknown).
+   If both changed the same thing, the later log wins. An answer left blank never wipes one that was given */
+function mergeDay(b,l,r){const mine=(l.at||0)>=(r.at||0),blank=v=>v==null||v===false||v===''||(typeof v==='object'&&Object.values(v).every(blank));
+  const go=(B,L,R)=>{if(sameV(L,R))return L;if(B!==undefined){if(sameV(R,B))return L;if(sameV(L,B))return R}else{if(blank(R))return L;if(blank(L))return R}
+    if(isObj(L)&&isObj(R)){const o={};for(const k of new Set([...Object.keys(R),...Object.keys(L)])){const v=go(isObj(B)?B[k]:undefined,L[k],R[k]);if(v!==undefined)o[k]=v}return o}
+    return mine?L:R};
+  const {at:_a,...B}=b||{},{at:la,...X}=l,{at:ra,...Y}=r,m=go(B,X,Y),at=Math.max(la||0,ra||0);if(at)m.at=at;return m}
 const S={days:{},profile:{},ready:false,sb:null,user:null,queue:{},ver:{},pulled:null,late:false,pending:new Set((()=>{try{return JSON.parse(localStorage.getItem(PEND)||'[]')}catch(e){return[]}})()),
   goals(){const g={...DEFAULT_GOALS,...(this.profile.goals||{})};if(g.name==='Hero')g.name='';return g},
+  // Changing a goal never re-judges days already played. goalLog keeps the old goals with the last day they counted for
+  goalsOn(k){let e=null;for(const x of this.profile.goalLog||[])if(x&&x.g&&x.to>=k&&(!e||x.to<e.to))e=x;return e?{...this.goals(),...e.g}:this.goals()},
   cache(){try{localStorage.setItem(LS,JSON.stringify({days:this.days,profile:this.profile}))}catch(e){}},
   savePend(){try{localStorage.setItem(PEND,JSON.stringify([...this.pending]))}catch(e){}},
-  async save(key){this.ver[key]=(this.ver[key]||0)+1;this.cache();if(!this.sb||!this.user)return;this.pending.add(key);this.savePend();
+  // for each day waiting to upload, what it looked like before this device changed it. '*' = replace the account's copy (a restored backup)
+  was:{},dbase:{u:null,d:{}},redo:new Set(),
+  dbInit(){this.was={...this.days};this.redo=new Set(this.pending);try{const j=JSON.parse(localStorage.getItem(LS+'-dbase')||'null');if(j&&j.d)this.dbase=j}catch(e){}},
+  dbSave(){try{localStorage.setItem(LS+'-dbase',JSON.stringify(this.dbase))}catch(e){}},
+  dbNote(key){const dk=key.slice(1);if(!isDayKey(key))return;if(!(dk in this.dbase.d)&&!this.pending.has(key)){this.dbase.d[dk]=this.was[dk]||{};this.dbSave()}this.was[dk]=this.days[dk]},
+  force(ds){for(const dk of ds){this.dbase.d[dk]='*';this.pending.add(dayKey(dk));this.was[dk]=this.days[dk]}this.dbSave()},
+  async save(key){this.ver[key]=(this.ver[key]||0)+1;this.cache();this.dbNote(key);
+    // still signing in, or signed out for now: remember the log so signing in adds it instead of dropping it
+    if(!this.sb||!this.user){if(CFG.supabaseUrl&&isDayKey(key)&&localStorage.getItem('lu-acct')){this.pending.add(key);this.redo.add(key);this.savePend()}return}
+    this.pending.add(key);this.savePend();
     const p=(this.queue[key]||Promise.resolve()).catch(()=>{}).then(()=>this.push(key));this.queue[key]=p.catch(()=>{});return p.catch(()=>{})},
   base(){try{const j=JSON.parse(localStorage.getItem(LS+'-base')||'null');return j&&j.u===this.user.id?j.p:null}catch(e){return null}},
   setBase(p){try{localStorage.setItem(LS+'-base',JSON.stringify({u:this.user.id,p}))}catch(e){}},
@@ -6683,10 +6714,16 @@ const S={days:{},profile:{},ready:false,sb:null,user:null,queue:{},ver:{},pulled
   async mergeProfile(){const uid=this.user.id,{data,error}=await this.sb.from('levelup_docs').select('data').eq('user_id',uid).eq('key','profile').maybeSingle();if(error){setSync('offline');throw error}
     const r=data&&data.data;if(!isObj(r)||!Object.keys(r).length)return;const b=this.base();if(!b&&this.late&&this.profile.goals)return;
     const m=mergeDoc(b,this.profile,r);if(sameV(m,this.profile))return;for(const k of Object.keys(this.profile))if(!(k in m))delete this.profile[k];Object.assign(this.profile,m);this.cache();setTimeout(render,0)},
-  async push(key){if(key==='profile')await this.mergeProfile();const dk=key.slice(1),obj=key==='profile'?this.profile:(this.days[dk]?{...this.days[dk],date:dk}:null);if(!obj){this.pending.delete(key);return}const sent=key==='profile'?JSON.stringify(obj):null;
+  async mergeDayIn(key){const dk=key.slice(1),b=this.dbase.d[dk];if(b==='*'||!this.days[dk])return;
+    // bulk imports of old days skip the extra check: this device has just seen the account's copy
+    if(this.pulled===this.user.id&&!this.redo.has(key)&&dk<addDays(today(),-7))return;
+    const{data,error}=await this.sb.from('levelup_docs').select('data').eq('user_id',this.user.id).eq('key',key).maybeSingle();if(error){this.redo.add(key);setSync('offline');throw error}
+    const r=data&&data.data,l=this.days[dk];if(!isObj(r)||!l)return;const m=mergeDay(this.dbase.d[dk],{...l,date:dk},{...r,date:dk});if(sameV(m,{...l,date:dk}))return;
+    this.days[dk]=this.was[dk]=m;this.cache();setTimeout(()=>{render();if(dk===curDate&&!dirty)fillForm(this.days[dk])},0)},
+  async push(key){if(key==='profile')await this.mergeProfile();else if(isDayKey(key))await this.mergeDayIn(key);const v0=this.ver[key];const dk=key.slice(1),obj=key==='profile'?this.profile:(this.days[dk]?{...this.days[dk],date:dk}:null);if(!obj){this.pending.delete(key);return}const sent=key==='profile'?JSON.stringify(obj):null;
     const{error}=await this.sb.from('levelup_docs').upsert({user_id:this.user.id,key,data:sent?JSON.parse(sent):obj,updated_at:new Date().toISOString()});
-    if(error){setSync('offline');throw error}
-    if(sent)this.setBase(JSON.parse(sent));
+    if(error){this.redo.add(key);setSync('offline');throw error}
+    if(sent)this.setBase(JSON.parse(sent));else{this.redo.delete(key);if(this.ver[key]===v0)delete this.dbase.d[dk];else this.dbase.d[dk]=obj;this.dbSave();if(this.ver[key]!==v0)return}
     this.pending.delete(key);this.savePend();if(!this.pending.size)setSync('synced')},
   async flush(){for(const k of[...this.pending]){try{await this.push(k)}catch(e){return false}}return true},
   async pull(){if(!this.sb||!this.user)return;const uid=this.user.id,held=new Set(this.pending),ver={...this.ver};const{data,error}=await this.sb.from('levelup_docs').select('key,data').not('key','like','bk%');
@@ -6820,7 +6857,7 @@ function drawScene(st){
 
 /* ---------- how you're feeling (7-day estimate) ---------- */
 function feelData(endAt){
-  const g=S.goals(),t=endAt||today(),end=endAt||(S.days[t]?t:addDays(t,-1)),keys=[...Array(7)].map((_,i)=>addDays(end,i-6));
+  const t=endAt||today(),end=endAt||(S.days[t]?t:addDays(t,-1)),g=S.goalsOn(end),keys=[...Array(7)].map((_,i)=>addDays(end,i-6));
   const D=keys.map(k=>({k,d:S.days[k]}));const logged=D.filter(x=>x.d);
   const nights=D.filter(x=>x.d?.sleep?.hours).map(x=>({k:x.k,h:+x.d.sleep.hours,q:x.d.sleep.quality?+x.d.sleep.quality:null,sc:x.d.sleep.score!=null&&x.d.sleep.score!==''?+x.d.sleep.score:null}));
   const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
@@ -7003,7 +7040,7 @@ function renderStrength(st){
 function weekReview(st,ws){
   const we=addDays(ws,6),acc=st.weeks[ws],ks=Object.keys(st.byDay).filter(k=>k>=ws&&k<=we).sort();
   if(!acc||!ks.length)return'<p class="muted">Nothing logged that week.</p>';
-  const wg=weekGoals(S.goals(),ws),D=k=>S.days[k]||{},sum=f=>ks.reduce((a,k)=>a+f(k),0);
+  const wg=wkGoals(ws),D=k=>S.days[k]||{},sum=f=>ks.reduce((a,k)=>a+f(k),0);
   const xp=sum(k=>st.byDay[k].xp),gold=sum(k=>st.byDay[k].gold),pws=addDays(ws,-7),pxp=[...Array(7)].reduce((a,_,i)=>a+(st.byDay[addDays(pws,i)]?.xp||0),0);
   const sl=ks.map(k=>+D(k).sleep?.hours).filter(h=>h>0),slAvg=sl.length?Math.round(sl.reduce((a,b)=>a+b,0)/sl.length*10)/10:null;
   const qs=WQ.map(q=>({q,v:q.val(acc),g:q.goal(wg),ok:!!acc.done[q.id]})),nDone=qs.filter(x=>x.ok).length;
@@ -7169,11 +7206,11 @@ $('bnrB').addEventListener('click',e=>{const a=e.currentTarget.dataset.a;if(a===
 $('hudMe').addEventListener('click',()=>showTab('hero'));
 /* home: weekly quests, quest tracker and ability bar */
 function renderHome(st){const el=$('hRings');if(!el)return;if(!document.body.dataset.pg){document.body.dataset.pg=tab;stageMode()}
-  const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),left=Math.max(0,Math.round((parseYmd(addDays(ws,6))-parseYmd(today()))/864e5));
+  const ws=weekStart(today()),a=weekAgg(ws,S.days),g=wkGoals(ws),dn=st.weeks[ws]?.done||{},left=Math.max(0,Math.round((parseYmd(addDays(ws,6))-parseYmd(today()))/864e5));
   const IC={steps:'steps',gym:'gym',ten:'sport',eat:'food'},C={steps:UIC.steps,gym:UIC.gym,ten:UIC.ten,eat:UIC.food},NM={steps:G=>`Walk ${fmtK(G)} steps`,gym:G=>G===1?'Gym once':`Gym ${G} times`,ten:G=>G===1?'Sport once':`Sport ${G} times`,eat:G=>`Eat well ${G} day${G===1?'':'s'}`};
   $('wqT').textContent=joinN(ws)?'Your first week':isBoss(ws)?'Challenge week':'Weekly quests';$('wqL').textContent=left?left+(left===1?' day left':' days left'):'Last day';
-  const key=JSON.stringify([ws,WQ.map(q=>[q.val(a),q.goal(g)])]);if(el._k!==key){el._k=key;
-    el.innerHTML=WQ.map(q=>{const v=q.val(a)||0,G=q.goal(g)||1,done=v>=G,f=q.id==='steps'?fmtK:String;return`<div class="wqo${done?' done':''}" style="--c:${C[q.id]}" title="${esc(q.name)}: ${q.fmt?q.fmt(v):v} of ${q.fmt?q.fmt(G):G}"><span class="wqt">${uic(IC[q.id]||'gym')}<b>${(NM[q.id]||(()=>q.name))(G)}</b><em>${done?'Done':q.id==='steps'?f(v):v+'/'+G}</em></span><div class="bar"><i style="width:${Math.min(100,v/G*100)}%"></i></div></div>`}).join('')}
+  const key=JSON.stringify([ws,WQ.map(q=>[q.val(a),q.goal(g),dn[q.id]])]);if(el._k!==key){el._k=key;
+    el.innerHTML=WQ.map(q=>{const v=q.val(a)||0,G=q.goal(g)||1,done=v>=G||!!dn[q.id],f=q.id==='steps'?fmtK:String;return`<div class="wqo${done?' done':''}" style="--c:${C[q.id]}" title="${esc(q.name)}: ${q.fmt?q.fmt(v):v} of ${q.fmt?q.fmt(G):G}"><span class="wqt">${uic(IC[q.id]||'gym')}<b>${(NM[q.id]||(()=>q.name))(G)}</b><em>${done?'Done':q.id==='steps'?f(v):v+'/'+G}</em></span><div class="bar"><i style="width:${done?100:Math.min(100,v/G*100)}%"></i></div></div>`}).join('')}
   renderTrack(st);renderBoss(st);paintAbar(st)}
 let trOpen=false;
 function trToggle(v){trOpen=v;const el=$('track');el.classList.toggle('open',v);el.querySelector('.trh')?.setAttribute('aria-expanded',v);if($('trL'))$('trL').inert=!v;el._h=null}
@@ -7267,7 +7304,7 @@ const CAMP=[
   tx:()=>'Every step you log adds up. A quiet day never takes anything away, and a finished building stays for good.',
   d:['','A paved trail with lanterns to light the way.','A timber gate, a tent and a map table.','A hot air balloon, tied up and ready to fly.']}];
 const campOf=k=>CAMP.find(c=>c.k===k),campNum=(c,n)=>c.k==='steps'&&n>=1e4?(n>=1e6?Math.floor(n/1e4)/100+'M':Math.floor(n/1e3)+'k'):n.toLocaleString(),campU=(c,n)=>c.u[n===1?0:1],aAn=n=>(/^[aeiou]/i.test(n)?'an ':'a ')+n;
-function campCount(){const o={sleep:0,food:0,gym:0,steps:0},g=S.goals().sleepH-.5,T=today();for(const k in S.days){if(k>T||!/^\d{4}-\d\d-\d\d$/.test(k))continue;const d=S.days[k];if(!d)continue;if((d.sleep?.hours||0)>=g)o.sleep++;if(eatWell(d))o.food++;if(d.gym?.done)o.gym++;if(d.tennis?.done)o.gym++;o.steps+=steps(d)}return o}
+function campCount(){const o={sleep:0,food:0,gym:0,steps:0},T=today();for(const k in S.days){if(k>T||!/^\d{4}-\d\d-\d\d$/.test(k))continue;const d=S.days[k];if(!d)continue;if((d.sleep?.hours||0)>=S.goalsOn(k).sleepH-.5)o.sleep++;if(eatWell(d))o.food++;if(d.gym?.done)o.gym++;if(d.tennis?.done)o.gym++;o.steps+=steps(d)}return o}
 const campStage=(c,n)=>c.at.filter(x=>n>=x).length;
 // the stages you have already been shown. They are saved, so nothing is ever taken down again, even if a log or your sleep goal changes
 const campSeen=()=>{const p=S.profile.camp||{};return Object.fromEntries(CAMP.map(c=>[c.k,Math.max(1,Math.min(4,p[c.k]||1))]))};
@@ -7372,7 +7409,7 @@ function bossAt(){let i=0,hurt=0,last='';const r=bossRes();for(const ws of Objec
 /* each boss asks a little more than the one before, up to a limit that stays below a challenge week.
    A week is judged by the boss that stood there while the week ran, so opening a fight late never raises the bar afterwards */
 function bossLv(ws){const end=addDays(ws,6),w=Object.values(bossRes()).filter(r=>r.w&&r.d<=end).length;return Math.min(12,w)}
-function bossGoals(ws){const g=S.goals(),c=weekGoals(g,ws),L=bossLv(ws),tr=Math.max(1,(g.wGym||0)+(g.wTen||0)),J=joinN(ws);
+function bossGoals(ws){const e=addDays(ws,6),g=S.goalsOn(e<today()?e:today()),c=weekGoals(g,ws),L=bossLv(ws),tr=Math.max(1,(g.wGym||0)+(g.wTen||0)),J=joinN(ws);
   if(J&&J<7)return{L,steps:c.wSteps,eat:c.wEat,train:c.wGym+c.wTen,nights:Math.max(1,Math.round(4*J/7)),sleep:Math.max(1,(g.sleepH||8)-.5)};
   return{L,steps:Math.max(1000,c.wSteps||0,Math.round((g.wSteps||50000)*(1+.03*L)/1000)*1000),eat:Math.min(7,Math.max(1,c.wEat||6,(g.wEat||6)+(L>=6?1:0))),train:Math.max((c.wGym||0)+(c.wTen||0),tr+(L>=4?1:0)+(L>=10?1:0)),nights:L>=6?6:L>=3?5:4,sleep:Math.max(1,(g.sleepH||8)-.5)}}
 // how the four habits went in one week
@@ -7575,7 +7612,7 @@ $('prevDay').addEventListener('click',()=>loadDate(addDays(curDate,-1)));
 $('nextDay').addEventListener('click',()=>{if(curDate<today())loadDate(addDays(curDate,1))});
 $('logForm').addEventListener('input',()=>{dirty=true;preview();snap()});
 function preview(){
-  const g0=S.goals(),d=readForm(),sc=scoreDay(d,g0),ws=weekStart(curDate),g=weekGoals(g0,ws),boss=isBoss(ws);
+  const g0=S.goalsOn(curDate),d=readForm(),sc=scoreDay(d,g0),ws=weekStart(curDate),g=wkGoals(ws),boss=isBoss(ws);
   const a=weekAgg(ws,{...S.days,[curDate]:d});
   $('weekLabel').textContent=(boss?'Challenge week · ':'')+`${parseYmd(ws).toLocaleDateString(undefined,{day:'numeric',month:'short'})} to ${parseYmd(addDays(ws,6)).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`;
   $('weekStrip').innerHTML=[...Array(7)].map((_,i)=>{const k=addDays(ws,i),dd=a.days[k];return`<div style="${k===curDate?'color:var(--ink)':''}">${'MTWTFSS'[i]}<i class="${dd?.gym?.done?'on':''}" style="--c:var(--str)"></i><i class="${dd?.tennis?.done?'on':''}" style="--c:var(--ten)"></i><i class="${dd&&eatWell(dd)?'on':''}" style="--c:var(--fuel)"></i></div>`}).join('');
@@ -7670,10 +7707,10 @@ function frGen(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomVa
 function frErr(e){const m=e&&e.message||String(e);return new Error(/does not exist|schema cache|Could not find/i.test(m)?'Friends need a one-time setup in Supabase first (the SQL in SETUP.md).':m)}
 var frList=null,frAt=0,frBusy=false,frSort='wk',frLast='',frT=0,frCodeV=null,SQUAD_PER=4;
 function myLook(st){const h=heroState(st);return{look:h.look,outfit:h.outfit,headTier:h.headTier,headItem:h.headItem,bodyTier:h.bodyTier,legsTier:h.legsTier,hand:h.hand,back:h.back,pet:h.pet?{id:h.pet.id,elder:!!h.pet.elder}:null}}
-function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=weekGoals(S.goals(),ws),wxp=[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(ws,i)]?.xp||0),0),pv=petView(st);
+function myCard(st){const ws=weekStart(today()),a=weekAgg(ws,S.days),g=wkGoals(ws),qn=(w,x,y)=>WQ.filter(q=>q.val(x)>=q.goal(y)||st.weeks[w]?.done[q.id]).length,wxp=[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(ws,i)]?.xp||0),0),pv=petView(st);
   return{v:1,name:S.goals().name||'Hero',level:st.level,title:titleOf(st.level),xp:st.xp,streak:st.streak,best:st.best,wkStreak:st.weekStreak||0,
-    wk:{ws,xp:wxp,gym:a.gym,ten:a.ten,steps:a.steps,eat:a.eat,q:WQ.filter(q=>q.val(a)>=q.goal(g)).length,g:{gym:g.wGym,ten:g.wTen,steps:g.wSteps,eat:g.wEat}},
-    lw:(()=>{const lw=addDays(ws,-7),b=weekAgg(lw,S.days),g2=weekGoals(S.goals(),lw);return{ws:lw,xp:[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(lw,i)]?.xp||0),0),gym:b.gym,ten:b.ten,steps:b.steps,eat:b.eat,q:WQ.filter(q=>q.val(b)>=q.goal(g2)).length}})(),
+    wk:{ws,xp:wxp,gym:a.gym,ten:a.ten,steps:a.steps,eat:a.eat,q:qn(ws,a,g),g:{gym:g.wGym,ten:g.wTen,steps:g.wSteps,eat:g.wEat}},
+    lw:(()=>{const lw=addDays(ws,-7),b=weekAgg(lw,S.days),g2=wkGoals(lw);return{ws:lw,xp:[...Array(7)].reduce((t,_,i)=>t+(st.byDay[addDays(lw,i)]?.xp||0),0),gym:b.gym,ten:b.ten,steps:b.steps,eat:b.eat,q:qn(lw,b,g2)}})(),
     look:myLook(st),badges:achTop(st),pet:pv?{name:pv.name,stage:pv.stg.n,lv:pv.lv}:null,squad:(S.profile.squad||[]).length,guild:gdData?{name:gdData.name,crest:gdData.crest,color:gdData.color}:null,duels:cardDuels(st),sport:S.goals().sport||'tennis'}}
 function frPublish(st){if(!FR||!FR.on()||!S.ready)return;const c=myCard(st),j=JSON.stringify(c);if(j===frLast)return;clearTimeout(frT);frT=setTimeout(()=>{frLast=j;FR.publish(c).catch(e=>console.warn('friend card',e))},1500)}
 async function frLoad(force){if(!FR.on()||frBusy)return;if(!force&&frList&&Date.now()-frAt<60000)return;frBusy=true;
@@ -8107,7 +8144,7 @@ function achTop(st){return(st.ach||[]).filter(a=>a.tier).sort((a,b)=>b.tier-a.ti
 /* ---------- /explore (v74) ---------- */
 
 /* ---------- week in review (v69) ---------- */
-function weekRecap(ws){const st=compute(),g=S.goals(),wg=weekGoals(g,ws),we=addDays(ws,6),T=today();
+function weekRecap(ws){const st=compute(),wg=wkGoals(ws),we=addDays(ws,6),T=today();
   const keys=[...Array(7)].map((_,i)=>addDays(ws,i));let xp=0,gold=0,active=0,perfect=0,best=null;
   const days=keys.map(k=>{const b=st.byDay[k];if(b){xp+=b.xp;gold+=b.gold;active++;if(b.hits===3)perfect++;if(!best||b.xp>best.xp)best={k,xp:b.xp}}return{k,b}});
   let cumBefore=0,cumAll=0,prevXp=0;const pws=addDays(ws,-7);for(const [k,b] of Object.entries(st.byDay)){cumAll+=b.xp;if(k<ws)cumBefore+=b.xp;if(k>=pws&&k<ws)prevXp+=b.xp}
@@ -8395,7 +8432,7 @@ $('bkList').addEventListener('click',async e=>{const b=e.target.closest('[data-b
   $('bkMsg').textContent='Restoring…';try{const{data,error}=await S.sb.from('levelup_docs').select('data').eq('key',key).single();if(error)throw error;const bk=data.data;
     if(key!=='bkundo')await S.sb.from('levelup_docs').upsert({user_id:S.user.id,key:'bkundo',data:{at:Date.now(),days:S.days,profile:S.profile},updated_at:new Date().toISOString()});
     const gone=Object.keys(S.days).filter(k=>!(k in (bk.days||{}))).map(dayKey);if(gone.length)await S.sb.from('levelup_docs').delete().in('key',gone);
-    S.days=bk.days||{};S.profile=bk.profile||{};await S.sb.from('levelup_docs').upsert({user_id:S.user.id,key:'profile',data:S.profile,updated_at:new Date().toISOString()});S.setBase(S.profile);for(const k of Object.keys(S.days))S.pending.add(dayKey(k));S.pending.add('profile');S.savePend();S.cache();await S.flush();bkCache=null;render();$('bkMsg').textContent='Restored.';toast('Backup restored')}
+    S.days=bk.days||{};S.profile=bk.profile||{};await S.sb.from('levelup_docs').upsert({user_id:S.user.id,key:'profile',data:S.profile,updated_at:new Date().toISOString()});S.setBase(S.profile);S.force(Object.keys(S.days));S.pending.add('profile');S.savePend();S.cache();await S.flush();bkCache=null;render();$('bkMsg').textContent='Restored.';toast('Backup restored')}
   catch(err){$('bkMsg').textContent='Could not restore: '+(err.message||err)}});
 setInterval(()=>{if(S.sync==='synced')cloudBackup(false)},5*60e3);setTimeout(()=>{if(S.sync==='synced')cloudBackup(false)},8000);
 
@@ -8489,7 +8526,7 @@ function advResult(cur){const D=ADV.find(a=>a.id===cur.dest),r=rng(hash('adv'+cu
   if(r()<(cur.boost?.5:.35)){const w=[1,.6,.35],t=r()*2.0;let a=0;for(let i=0;i<3;i++){a+=w[i];if(t<a||i===2){relic=D.rel[i];break}}}
   const story=D.s[Math.floor(r()*D.s.length)]+' '+ADV_END[Math.floor(r()*ADV_END.length)];
   return{D,gold,xp,relic,story}}
-function todayHits(){const d=S.days[today()];return d?scoreDay(d,S.goals()).hits:0}
+function todayHits(){const d=S.days[today()];return d?scoreDay(d,S.goalsOn(today())).hits:0}
 function fmtLeft(ms){if(ms<=0)return'back now';const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?`${h}h ${m%60}m left`:`${m}m left`}
 function openAdventure(){const o=document.createElement('div');o.className='overlay actov';let v=null;
   const paint=()=>{const st=compute(),pv=petView(st),cur=advCur(),A=S.profile.adv||{},rel=A.rel||{};
@@ -8658,7 +8695,7 @@ setInterval(()=>{if(document.visibilityState==='visible'&&$('actRow')&&!$('actRo
 /* ---------- quick log ---------- */
 let qlMinsOpen=false,qlOpen=null;
 function qlDay(){const k=today();return curDate===k&&dirty?readForm():(S.days[k]||{})}
-function renderQuick(st){const el=$('qlRow');if(!el)return;const d=qlDay(),sh=d.sleep?.hours||0,stp=steps(d),g=S.goals(),ev=d.diet?.eat||null,ten=!!d.tennis?.done,gym=!!d.gym?.done,hev=!!d.gym?.hevy,tm=d.tennis?.min||0;
+function renderQuick(st){const el=$('qlRow');if(!el)return;const d=qlDay(),sh=d.sleep?.hours||0,stp=steps(d),g=S.goalsOn(today()),ev=d.diet?.eat||null,ten=!!d.tennis?.done,gym=!!d.gym?.done,hev=!!d.gym?.hevy,tm=d.tennis?.min||0;
   const pip=n=>`<span class="pips">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
   el.innerHTML=`<button type="button" class="qb" data-q="food" aria-pressed="${!!ev}" aria-expanded="${qlOpen==='food'}" style="--c:var(--fuel)"><span class="tick">✓</span><span class="ql">${bicon('fuel','pic')}Food</span><span class="qs">${ev?EAT[ev][0]+' · tap to change':eatWell(d)?'Ate well · tap to change':'How did you eat?'}</span></button>`+
   `<button type="button" class="qb" data-q="ten" aria-pressed="${ten}" style="--c:var(--ten)"><span class="tick">✓</span><span class="ql">${bicon(SP().ic,'pic')}${esc(SPN())}</span><span class="qs">${ten?tm+' min · tap to undo':'Played today?'}</span></button>`+
@@ -8776,7 +8813,7 @@ function renderHistory(st){
     const a=st.weeks[ws],n=a?WQ.filter(q=>a.done[q.id]).length:0,boss=isBoss(ws);
     cells.push(`<div class="wsum ${a?.full?'full':''} ${boss?'boss':''}" title="${boss?'Challenge week. ':''}${n} of 4 quests">${a?.full?bicon(boss?'skull':'trophy'):boss?bicon('skull','','opacity:.5'):''}<span>${ws>t?'–':n+'/4'}</span>${boss?'<small>hard</small>':''}</div>`)}
   $('cal').innerHTML=cells.join('');
-  const g=S.goals(),rows=[];for(let i=13;i>=0;i--){const k=addDays(t,-i),h=S.days[k]?.sleep?.hours;rows.push(`<div class="hb"><span>${parseYmd(k).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</span><div class="b"><i style="width:${Math.min(100,(h||0)/10*100)}%;${h&&h>=g.sleepH-0.5?'':'opacity:.5'}"></i></div><span>${h?fmtH(h):'–'}</span></div>`)}
+  const g=S.goals(),rows=[];for(let i=13;i>=0;i--){const k=addDays(t,-i),h=S.days[k]?.sleep?.hours;rows.push(`<div class="hb"><span>${parseYmd(k).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</span><div class="b"><i style="width:${Math.min(100,(h||0)/10*100)}%;${h&&h>=S.goalsOn(k).sleepH-0.5?'':'opacity:.5'}"></i></div><span>${h?fmtH(h):'–'}</span></div>`)}
   $('sleepBars').innerHTML=rows.join('')+`<p class="small muted">Faded bars are under your ${g.sleepH}h target.</p>`;
   const wr=[];for(let i=5;i>=0;i--){const ws=addDays(weekStart(t),-7*i),a=weekAgg(ws,S.days);wr.push(`<div class="hb" style="--c:var(--str)"><span>${parseYmd(ws).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span><div class="b"><i style="width:${Math.min(100,a.steps/(g.wSteps*1.4)*100)}%;${a.steps>=g.wSteps?'':'opacity:.5'}"></i></div><span>${fmtK(a.steps)}</span></div>`)}
   $('stepBars').innerHTML=wr.join('')+`<p class="small muted">Weeks start on Monday. Faded bars missed ${fmtK(g.wSteps)}.</p>`;
@@ -8789,8 +8826,8 @@ $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)
 function fillGoals(){if(document.activeElement?.closest('#goalForm'))return;const g=S.goals();
   $('gSleep').value=g.sleepH;$('gBed').value=g.bed;$('gSteps').value=g.wSteps;$('gGym').value=g.wGym;$('gGym2').value=g.wGym2;$('gTen').value=g.wTen;$('gTen2').value=g.wTen2;$('gSport').value=g.sport||'tennis';$('gEat').value=g.wEat;$('gName').value=g.name;$('gRemind').value=g.remind||'20:00'}
 $('goalForm').addEventListener('submit',e=>{e.preventDefault();if(!S.ready)return;const n=(id,d)=>num($(id).value)||d;
-  S.profile.goals={sleepH:n('gSleep',8),bed:$('gBed').value||'23:00',wSteps:n('gSteps',50000),wGym:n('gGym',2),wGym2:n('gGym2',3),wTen:n('gTen',2),wTen2:n('gTen2',3),sport:$('gSport').value||'tennis',wEat:n('gEat',6),name:$('gName').value.trim().slice(0,24)||(S.profile.goals&&S.profile.goals.name)||'',remind:$('gRemind').value||'20:00'};
-  document.activeElement?.blur();saveProfile();toast('Goals saved')});
+  const when=setGoals({sleepH:n('gSleep',8),bed:$('gBed').value||'23:00',wSteps:n('gSteps',50000),wGym:n('gGym',2),wGym2:n('gGym2',3),wTen:n('gTen',2),wTen2:n('gTen2',3),sport:$('gSport').value||'tennis',wEat:n('gEat',6),name:$('gName').value.trim().slice(0,24)||(S.profile.goals&&S.profile.goals.name)||'',remind:$('gRemind').value||'20:00'});
+  document.activeElement?.blur();saveProfile();toast(when==='tomorrow'?'Goals saved. They start tomorrow, so you keep everything you earned today':when==='today'?'Goals saved. They count from today, and past days stay as they were':'Saved')});
 $('copyBackup').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify({days:S.days,profile:S.profile}));$('backupMsg').textContent='Copied to clipboard.'}catch(e){$('backupMsg').textContent='Copy was blocked by the browser.'}});
 
 /* ---------- Health: paste ---------- */
@@ -8933,15 +8970,15 @@ function start(data){data=data||{};if(data.tab&&TABS.some(t=>t[0]===data.tab))sh
 hot?.ready?hot.ready(start):start(hot?.data??{});
 
 /* ---------- boot storage ---------- */
-function ingest(id,data){if(id==='profile')S.profile=data||{};else if(isDayKey(id))S.days[id.slice(1)]=data}
+function ingest(id,data){if(id==='profile')S.profile=data||{};else if(isDayKey(id)){const dk=id.slice(1);S.days[dk]=S.was[dk]=data;if(dk in S.dbase.d){delete S.dbase.d[dk];S.dbSave()}}}
 function afterLoad(){render();if(!dirty)fillForm(S.days[curDate]);setTimeout(()=>wrMaybe(),1800);if(frList)frSettle()}
 function setSync(st){const was=S.sync;S.sync=st;syncNote(was,st);$('chipSync').textContent={synced:'Synced',offline:'Offline, saved here',local:'This device only',busy:'Syncing…'}[st]||st;$('syncDot').dataset.st=st;$('syncDot').title=$('syncDot').ariaLabel=$('chipSync').textContent;renderAccount()}
 function renderAccount(){const u=S.user;$('acctMsg').textContent=!S.sb?'Sync is not set up yet (config.js is empty), so progress stays on this device.':u?`Signed in as ${u.email}. ${S.pending.size?S.pending.size+' change(s) waiting to sync.':'Everything is synced.'}`:'Not signed in. Progress stays on this device until you sign in.';
   $('fs_acct').textContent=u?'Signed in':'Not signed in';$('acctIn').hidden=!S.sb||!!u;$('acctOut').hidden=!u;$('syncNow').hidden=!u}
 try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){S.days=j.days||{};S.profile=j.profile||{}}}catch(e){}
-S.late=S.pending.has('profile');S.ready=true;$('loadMsg').textContent='';afterLoad();
+S.late=S.pending.has('profile');S.dbInit();S.ready=true;$('loadMsg').textContent='';afterLoad();
 async function afterSignIn(user){
-  S.user=user;$('login').hidden=true;lsSet('lu-acct','1');setSync('busy');
+  S.user=user;$('login').hidden=true;if(S.dbase.u&&S.dbase.u!==user.id){for(const k of[...S.pending])if(isDayKey(k))S.pending.delete(k);S.dbase.d={}}S.dbase.u=user.id;S.dbSave();lsSet('lu-acct','1');setSync('busy');
   const{data,error}=await S.sb.from('levelup_docs').select('key');
   if(!error){const have=new Set(data.map(r=>r.key));for(const k of Object.keys(S.days))if(!have.has(dayKey(k)))S.pending.add(dayKey(k));if(!have.has('profile')&&Object.keys(S.profile).length)S.pending.add('profile');S.savePend()}
   await S.flush();await S.pull();
@@ -8987,7 +9024,7 @@ function welcome(){const o=document.createElement('div');o.className='overlay io
   o.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;
     if(k){let x=b.dataset.v;if(k==='skin'||k==='hairC')x=+x;if(k==='hair')hairSet=true;if(k==='body'&&!hairSet)L.hair=x==='f'?'long':'short';L={...L,[k]:x};o.querySelector('.wlpk').innerHTML=picks();show();o.querySelector(`[data-k="${k}"] [data-v="${x}"]`)?.focus({preventScroll:true});return}
     if(b.dataset.p){pace=b.dataset.p;o.querySelectorAll('[data-p]').forEach(q=>q.setAttribute('aria-pressed',q===b));return}
-    if(b.dataset.w==='go'){const key=($('wHevy').value||'').trim();S.profile.goals={...S.profile.goals,sport:$('nmSport').value,...PACE.find(p=>p[0]===pace)[3]};if(key){lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=key}
+    if(b.dataset.w==='go'){const key=($('wHevy').value||'').trim();setGoals({...S.goals(),sport:$('nmSport').value,...PACE.find(p=>p[0]===pace)[3]});if(key){lsSet(HEVY_KEY,null);lsSet(HEVY_LAST,null);S.profile.hevyKey=key}
       o.remove();showTab('today');scrollTo({top:0});saveProfile();if(key){setTimeout(()=>hevyImport(true),300);toast('Hevy connected. Importing your recent workouts…')}}});
   draw();document.body.append(o);show()}
 /* the guide reads the save, so it always shows the right step, on any device */
@@ -9049,7 +9086,7 @@ $('importBtn').addEventListener('click',async()=>{let j;try{j=JSON.parse($('impo
   let n=0;for(const[k,v]of Object.entries(j.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object'){S.days[k]=v;n++}
   if(j.profile&&typeof j.profile==='object')S.profile=j.profile;
   S.cache();afterLoad();$('importMsg').textContent=`Imported ${n} days.`;$('importBox').value='';
-  if(S.user){for(const k of Object.keys(j.days))S.pending.add(dayKey(k));S.pending.add('profile');S.savePend();setSync('busy');await S.flush();setSync(S.pending.size?'offline':'synced')}});
+  if(S.user){S.force(Object.keys(j.days).filter(k=>S.days[k]));S.pending.add('profile');S.savePend();setSync('busy');await S.flush();setSync(S.pending.size?'offline':'synced')}});
 $('clipBtn').addEventListener('click',async()=>{try{$('pasteBox').value=await navigator.clipboard.readText();$('pasteBtn').click()}catch(e){$('pasteMsg').textContent='Your browser blocked the clipboard. Paste into the box and tap Import text.'}});
 if('serviceWorker' in navigator&&location.protocol==='https:'){let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}})}try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}).catch(()=>{})}catch(e){}
 boot();
