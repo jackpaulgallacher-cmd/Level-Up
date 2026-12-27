@@ -907,6 +907,8 @@ body[data-grp]:not([data-grp=home]) section.hero:not([hidden]){display:block}
 .orb{width:82px;margin-top:-10px}.orb>i{width:78px;height:78px;border-radius:50%;border:2px solid #fff0b0;background:radial-gradient(circle at 50% 35%,#ffe28a,#e0a23a 70%);box-shadow:0 0 0 4px rgba(10,14,28,.6),0 0 24px rgba(255,210,90,.55);display:grid;place-items:center;color:#2a1a00;margin-bottom:6px}.orb .ui{width:38px;height:38px}.orb span{font-family:var(--fpx);font-size:14px;color:var(--gold)}
 .petsay{border-radius:12px 12px 12px 3px;border:0;background:rgba(255,250,235,.95);color:#2b2210;box-shadow:0 4px 12px rgba(0,0,0,.3);top:38%;left:52%}.petsay::after{display:none}
 .s3ft{border-radius:10px;border:1px solid rgba(255,210,90,.35);background:var(--glass)}
+.weekq .gdc{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin-top:8px;padding:4px 10px 4px 6px;border-radius:12px;background:rgba(255,210,90,.08);border:1px solid rgba(255,210,90,.28);box-shadow:none;color:var(--ink);font-size:12px;text-align:left}.gdc .bic{width:26px;height:26px;flex:none}.gdc b{font-weight:600;white-space:nowrap}.gdc em{font-style:normal;font-weight:600;color:var(--gold)}
+.gdp{display:flex;gap:4px;flex:1;min-width:0}.gdp i{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.14)}.gdp i.on{background:var(--gold)}.gdsh .gdp{flex:none}.gdsh .gdp i{height:12px;border-radius:6px}.gdsh .skyh .bic{width:52px;height:52px;flex:none}.gdsh p{margin:0;font-size:13.5px;line-height:1.5;color:#c9d0ee}.gdsh ul{list-style:none;margin:0;padding:0;display:flex;gap:8px}.gdsh li{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13px;color:#c9d0ee;white-space:nowrap}.gdsh li.on{background:rgba(127,224,127,.14);color:#9be88a}.gdsh li .ui{width:15px;height:15px}.gdsh li i{width:11px;height:11px;border:2px solid #7f89b5;border-radius:50%}.gdsh .primary{min-height:50px;border-radius:16px;font-size:15.5px}.gdn .bic{width:52px;height:52px;flex:none}.gdn .gdp{margin:5px 0}
 .weekq .hd{margin-bottom:8px}.wqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 16px}
 .wqo{display:flex;flex-direction:column;gap:6px}.wqt{display:flex;align-items:center;gap:6px;font-size:12px}.wqt .ui{width:15px;height:15px;color:var(--c)}.wqt b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wqt em{font-style:normal;color:var(--gold);font-weight:600}.wqo.done em{color:#9be88a}
 /* banners and titles */
@@ -992,7 +994,7 @@ body[data-grp]:not([data-grp=home]) section.hero:not([hidden]){display:block}
  header.top{position:absolute;left:0;right:0;top:0}body:not(.stg) header.top{display:none}
  body.stg:not([data-grp=home]) header.top{display:none}body:not(.stg) .subtabs{padding-top:calc(14px + var(--sat));margin-top:0}
  header.top .chips{flex-direction:column;align-items:flex-end}.shieldchip{display:none!important}
- [data-m=home] .stagebox{height:calc(100svh - 66px - var(--sab) - 146px);min-height:520px;max-height:780px}
+ [data-m=home] .stagebox{height:calc(100svh - 66px - var(--sab) - 194px);min-height:520px;max-height:780px}
  [data-m=hero] .stagebox{height:min(46svh,430px)}[data-m=train] .stagebox,[data-m=social] .stagebox{height:calc(196px + var(--sat))}
  [data-m=train] .sfade,[data-m=social] .sfade{background:linear-gradient(180deg,rgba(10,14,28,.35),rgba(10,14,28,.1) 40%,#0a0e1c)}
  .srail,.track{top:calc(84px + var(--sat))}.abar{bottom:8px}
@@ -1011,7 +1013,7 @@ body[data-grp]:not([data-grp=home]) section.hero:not([hidden]){display:block}
  [data-m=home] .stagebox{height:max(560px,calc(100vh - 69px))}[data-m=hero] .stagebox{height:clamp(420px,58vh,620px)}[data-m=train] .stagebox,[data-m=social] .stagebox{height:300px}
  .srail{left:22px;top:22px}.track{right:22px;top:22px;width:270px;padding:14px 14px 10px}.trh{font-size:14px}.trq b{font-size:14px}.trq small{font-size:12.5px}
  .abar{bottom:34px;gap:18px}.abl{width:76px}.abl i{width:70px;height:70px}.abl b{font-size:13px}.abl small{font-size:12px}.orb{width:98px}.orb>i{width:92px;height:92px}
- [data-m=home] .weekq{position:absolute;left:22px;bottom:34px;width:290px;padding:14px 16px 16px;border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,210,90,.4)}.wqg{grid-template-columns:1fr;gap:10px}
+ .skysh:has(.gdsh){align-items:flex-end!important;padding:0 0 34px 330px!important}[data-m=home] .weekq{position:absolute;left:22px;bottom:34px;width:290px;padding:14px 16px 16px;border-radius:16px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,210,90,.4)}.wqg{grid-template-columns:1fr;gap:10px}
  [data-m=home] .sfade{background:linear-gradient(180deg,rgba(10,14,28,.25),transparent 18%,transparent 66%,rgba(10,14,28,.75) 96%,#0a0e1c)}
  main.wrap{padding-block:20px 60px}.bnr{bottom:24px}.bnr h1{font-size:38px}
  #custBtn{position:absolute;right:max(24px,calc(50% - 604px));bottom:26px} section[data-tab=hero]:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:14px 28px;align-items:start}section[data-tab=hero]>*{grid-column:1}section[data-tab=hero]>.hpgrid{grid-column:2;grid-row:1/9;display:flex;flex-direction:column;align-items:stretch}
@@ -1269,7 +1271,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
     <div class="bnr" id="bnr"><div><small id="bnrSub"></small><h1 id="bnrT"></h1></div><button type="button" class="gbtn gold" id="bnrB" hidden></button></div>
     <div class="hbtns"><button type="button" class="gbtn" id="heroShare">Share</button><button type="button" class="gbtn" id="custBtn">Customise</button></div>
   </div>
-  <div class="weekq" id="weekQ"><div class="hd"><h2 id="wqT">Weekly quests</h2><span id="wqL"></span></div><div class="wqg" id="hRings"></div></div>
+  <div class="weekq" id="weekQ"><div class="hd"><h2 id="wqT">Weekly quests</h2><span id="wqL"></span></div><div class="wqg" id="hRings"></div><button type="button" class="gdc" id="goodBtn"></button></div>
   <div id="storyCard" hidden></div>
 </section>
 
@@ -1359,7 +1361,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
 <div class="asec" data-f="clothes"><div class="hd"><h2>Clothes</h2></div><div class="items" id="shopBody"></div></div>
 <div class="asec" data-f="back"><div class="hd"><h2>Capes and wings</h2></div><div class="items" id="shopBack"></div></div>
 <div class="asec" data-f="yours"><div class="hd"><h2>Yours</h2></div><div class="items" id="owned"></div></div>
-<div class="asec" data-f="drops"><div class="hd"><h2>Chest and boss drops</h2></div><p class="small muted">A perfect day gives a small chest. Finishing every weekly quest gives a big one.</p><div class="items" id="chestItems"></div></div>
+<div class="asec" data-f="drops"><div class="hd"><h2>Chest and boss drops</h2></div><p class="small muted">A perfect day gives a small chest. Finishing every weekly quest gives a big one. Every seventh good day (2 of 3 habits) always gives an item you don't have.</p><div class="items" id="chestItems"></div></div>
   </section>
 
   <!-- REWARDS -->
@@ -1470,6 +1472,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
         <li><b>Fuel:</b> answer "How did you eat today?": Great 60 XP, Okay 30, Off 10. A <b>Great</b> day counts as an <b>eat-well day</b>.</li>
         <li><b>Rest:</b> up to 50 for sleeping your target hours, plus up to 20 if you add how you feel (optional).</li>
         <li><b>Day streak:</b> a day keeps it going if you hit 2 of these 3: moved (gym, <span class="spl">sport</span> or your daily step share), ate well, slept well. Each streak day adds 5% XP (up to +50%). All 3 is a <b>perfect day</b>: +25 XP and a small chest.</li>
+        <li><b>Good day chest:</b> every day that hits 2 of the 3 is a good day. Every seventh one opens a chest with an item you don't have yet (150 gold once you own them all). They don't need to be in a row.</li>
         <li><b>Weekly quests</b> (Monday to Sunday): steps, gym, <span class="spl">sport</span> and eat-well days. Each gives 100 XP and 40 gold; hitting the bonus target gives 50 XP and 20 gold more. Finish all four for a big chest.</li>
         <li><b>Gold</b> is a fifth of each day's XP, plus quests and chests.</li>
       </ul>
@@ -1493,7 +1496,7 @@ body.fs :is(.srail,.track,.bossbtn,.cnote){display:none!important}body.fs[data-f
       <p class="small" id="g3dMsg"></p>
       <div class="row"><button type="button" id="g3dOn">Turn 3D on for this device</button><button type="button" id="g3dAuto">Back to automatic</button></div>
     </div></details>
-      <p class="small muted" style="margin-top:16px">App version 109</p>
+      <p class="small muted" style="margin-top:16px">App version 110</p>
   </section>
   <section data-tab="feel" hidden>
     <p class="muted">An estimate of how you're feeling, from your sleep, food, gym and <span class="spl">sport</span>. It's a guide, not a diagnosis, so trust how you actually feel.</p>
@@ -6449,7 +6452,7 @@ e_ember:'A warm fire glow that flickers around your gear.',e_frost:'An icy blue 
 const itemDesc=it=>it.tier?TIER_DESC[it.tier]:DESC[it.id]||'';
 const SLOT_NAME={head:'Helmet',body:'Chest',legs:'Leggings',hand:'Held item',back:'Back',pet:'Pet',ench:'Enchantment'};
 function itemHow(it,st){if(it.slot==='decor')return decOwn(it.id)?decOn()[it.plot]===it.id?'In your camp':'In your collection':`Costs ${it.cost.toLocaleString()} gold, and it is yours for good`;const own=st.owned.has(it.id);if(own)return S.profile.equipped?.[it.slot]===it.id?'Equipped':'In your collection';
-  if(it.boss)return'Drops from boss chests: win a boss fight with all four habits, or beat a challenge week';if(it.chest)return'Found in chests: a perfect day gives a small chest, a full quest week a big one';
+  if(it.boss)return'Drops from boss chests: win a boss fight with all four habits, or beat a challenge week';if(it.chest)return'Found in chests: a perfect day gives a small chest, a full quest week a big one, and every seventh good day always gives an item';
   const p=['Costs '+it.cost+' gold'];if(it.lvl>1)p.push('needs level '+it.lvl);if(it.req)p.push('upgrade from '+IT[it.req].name);return p.join(', ')}
 function openItem(id,from){const it=IT[id];if(!it)return;const st=compute(),own=st.owned.has(id)||decOwn(id),ta=window.Hero3D?.ok&&thumbArgs(it);
   const src=from&&from.closest('.item'),btns=src?[...src.querySelectorAll('button')]:[];const r=src?src.getBoundingClientRect():null;
@@ -6514,6 +6517,8 @@ const rarTag=it=>`<span class="rtag" style="--rc:${it.rarCol}">${it.rarName}</sp
 const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 for(const it of DECOR){IT[it.id]=it;DESC[it.id]=it.d}SLOT_NAME.decor='Camp decoration';
 const CHEST_POOL=ITEMS.filter(i=>i.chest).map(i=>i.id),BOSS_POOL=ITEMS.filter(i=>i.boss).map(i=>i.id);
+// The good day chest: every 7th day with 2 of 3 habits hit, in a row or not. Days before GOOD_FROM never count, so older chests keep what they gave
+const GOOD_FROM='2026-12-27',GOOD_N=7,GOOD_GOLD=150;
 const BOSS_EPOCH=new Date(2024,0,1);
 const joinN=ws=>{const j=S.profile.joined;return j&&weekStart(j)===ws?7-Math.round((parseYmd(j)-parseYmd(ws))/864e5):0};
 const firstGoals=(g,n)=>n===7?g:{...g,wSteps:Math.max(1000,Math.round(g.wSteps*n/7000)*1000),wGym:Math.max(1,Math.round(g.wGym*n/7)),wGym2:0,wTen:Math.max(1,Math.round(g.wTen*n/7)),wTen2:0,wEat:Math.max(1,Math.min(n,Math.round(g.wEat*n/7)))};
@@ -6595,7 +6600,7 @@ function checkEvolve(st){if(!S.ready||awHold())return;const pv=petView(st);if(!p
 const MOOD_TXT={happy:'Happy and bouncing',okay:'Doing fine',sleepy:'Sleepy. Log a good day to wake them up'};
 function compute(){
   const xf=xpStart(),allKeys=Object.keys(S.days).filter(k=>/^\d{4}-\d\d-\d\d$/.test(k)).sort(),keys=allKeys.filter(k=>k>=xf);
-  const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,prs:[],lifts:{},liftE:{},liftUps:[],pets:{},petUps:[]};
+  const st={xp:0,px:{str:0,ten:0,fuel:0,rest:0},gold:0,streak:0,best:0,perfect:0,logged:keys.length,workouts:0,tennis:0,steps:0,eatDays:0,restHits:0,drops:[],byDay:{},weeks:{},fullWeeks:0,shields:0,shieldsEarned:0,shielded:[],bossWins:0,good:0,goodChests:[],prs:[],lifts:{},liftE:{},liftUps:[],pets:{},petUps:[]};
   const owned=new Set((S.profile.owned||[]).filter(i=>IT[i]));
   const drop=(seed,chance,k)=>{const r=rng(hash(seed));let gold=0,item=null;if(r()<chance){const left=CHEST_POOL.filter(i=>!owned.has(i));if(left.length){item=left[Math.floor(r()*left.length)];owned.add(item);st.drops.push({date:k,item})}else gold+=60}return{gold,item}};
   let run=0,prev=null,wk=null,acc=null,wg=null;const T=today();st.xpFrom=xf;
@@ -6603,6 +6608,7 @@ function compute(){
   for(const k of allKeys){if(k>=xf)break;for(const l of S.days[k]?.gym?.done?(S.days[k].gym.lifts||[]):[]){const n=liftKey(l.n),kg=+l.kg,r=+l.reps||1;if(!n||!(kg>0))continue;const e=e1rm(kg,r);if(!st.lifts[n]||e>st.lifts[n].e)st.lifts[n]={n:l.n.trim(),kg,reps:r,e,date:k}}}
   const miss=m=>{if(run>0&&st.shields>0){st.shields--;st.shielded.push(m)}else run=0};
   const bossDrop=(ws,k)=>{const left=BOSS_POOL.filter(i=>!owned.has(i));if(!left.length)return{gold:150,item:null};const item=left[hash('boss'+ws)%left.length];owned.add(item);st.drops.push({date:k,item});return{gold:0,item}};
+  const goodDrop=(n,k)=>{const left=CHEST_POOL.filter(i=>!owned.has(i)),item=left.length?left[hash('good'+n)%left.length]:null,gold=item?0:GOOD_GOLD;if(item){owned.add(item);st.drops.push({date:k,item})}st.goodChests.push({date:k,item,gold});return{gold,item}};
   // weekly boss fights: a chest item only counts for the days after its fight, so older chests keep what they gave
   const raids=Object.values(S.profile.boss?.res||{}).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);let rI=0;st.raid=0;st.raidXp=0;
   const raidTo=k=>{for(;rI<raids.length&&(k==null||raids[rI].d<k);rI++){const q=raids[rI];st.raidXp+=q.x||0;st.xp+=q.x||0;st.gold+=q.g||0;if(q.w)st.raid++;if(q.i&&IT[q.i]){if(owned.has(q.i))st.gold+=60;else{owned.add(q.i);st.drops.push({date:q.d,item:q.i})}}}};
@@ -6630,6 +6636,7 @@ function compute(){
       if(st.shields<3){st.shields++;st.shieldsEarned++;wq.push('streak shield')}}
     {const pid=petOn(k);if(pid&&IT[pid]){const P=st.pets[pid]??={xp:0,good:null},b0=petLvOf(P.xp);P.xp+=4+4*sc.hits+(sc.hits===3?6:0);if(sc.hits>=2)P.good=k;
       const a0=petLvOf(P.xp);if(a0>b0){gold+=20*(a0-b0);st.petUps.push({date:k,id:pid,lv:a0});wq.push(IT[pid].name+' grew to Lv '+a0)}}}
+    if(sc.hits>=2&&k>=GOOD_FROM&&++st.good%GOOD_N===0){const r=goodDrop(st.good/GOOD_N,k);gold+=r.gold;if(r.item)items.push(r.item);wq.push('good day chest')}
     for(const p of PILLARS)st.px[p.k]+=Math.round(sc.x[p.k]*mult);
     st.xp+=xp;st.gold+=gold;
     if(sc.hits>=2)run++;else if(k!==T)miss(k);st.best=Math.max(st.best,run);prev=k;
@@ -7173,7 +7180,22 @@ function renderHome(st){const el=$('hRings');if(!el)return;if(!document.body.dat
   $('wqT').textContent=joinN(ws)?'Your first week':isBoss(ws)?'Challenge week':'Weekly quests';$('wqL').textContent=left?left+(left===1?' day left':' days left'):'Last day';
   const key=JSON.stringify([ws,WQ.map(q=>[q.val(a),q.goal(g),dn[q.id]])]);if(el._k!==key){el._k=key;
     el.innerHTML=WQ.map(q=>{const v=q.val(a)||0,G=q.goal(g)||1,done=v>=G||!!dn[q.id],f=q.id==='steps'?fmtK:String;return`<div class="wqo${done?' done':''}" style="--c:${C[q.id]}" title="${esc(q.name)}: ${q.fmt?q.fmt(v):v} of ${q.fmt?q.fmt(G):G}"><span class="wqt">${uic(IC[q.id]||'gym')}<b>${(NM[q.id]||(()=>q.name))(G)}</b><em>${done?'Done':q.id==='steps'?f(v):v+'/'+G}</em></span><div class="bar"><i style="width:${done?100:Math.min(100,v/G*100)}%"></i></div></div>`}).join('')}
+  {const b=$('goodBtn'),n=st.good%GOOD_N,h=`${bicon('chest')}<b>Good day chest</b>${goodPips(n)}<em>${n}/${GOOD_N}</em>`;b.setAttribute('aria-label',`Good day chest, ${n} of ${GOOD_N} good days`);if(b._h!==h){b._h=h;b.innerHTML=h;hydrate3D(b)}}
   renderTrack(st);renderBoss(st);paintAbar(st)}
+/* the good day chest: the counter on Home, what it is, and the note after a good day */
+const goodPips=n=>`<span class="gdp" aria-hidden="true">${Array.from({length:GOOD_N},(_,i)=>`<i${i<n?' class="on"':''}></i>`).join('')}</span>`,goodLeft=n=>`${GOOD_N-n} more good day${GOOD_N-n===1?'':'s'}`;
+function openGood(){const st=compute(),n=st.good%GOOD_N,sc=st.byDay[today()],hit=sc?.hit||{},all=CHEST_POOL.every(i=>st.owned.has(i)),last=st.goodChests.at(-1),back=document.activeElement,o=document.createElement('div');o.className='overlay skysh';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Good day chest');
+  const row=(ok,t)=>`<li class="${ok?'on':''}">${ok?uic('check'):'<i></i>'}<span>${t}</span></li>`,mv=hit.gym||hit.ten||hit.move;
+  o.innerHTML=`<div class="skyc gdsh"><div class="skyh">${bicon('chest')}<div><b>Good day chest</b><small>${goodLeft(n)} to open it</small></div></div>${goodPips(n)}
+    <p>A good day is 2 of these 3. The days don't need to be in a row, and a missed day never takes any away.</p>
+    <ul>${row(mv,'Move')}${row(hit.fuel,'Eat well')}${row(hit.rest,'Sleep well')}</ul>
+    <p>${sc?.hits>=2?'Today counts already. ':''}${all?`You own every chest item, so each chest holds ${GOOD_GOLD} gold.`:'There is always an item inside that you don\'t have yet.'}${last?` Last one: ${last.item?esc(IT[last.item].name):last.gold+' gold'}, ${wrDay(last.date)}.`:''}</p>
+    <button type="button" class="primary">Got it</button></div>`;
+  const close=()=>{o.remove();removeEventListener('keydown',key,true);back?.focus?.({preventScroll:true})},key=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};addEventListener('keydown',key,true);o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.primary'))close()});document.body.append(o);hydrate3D(o);o.querySelector('.primary').focus({preventScroll:true})}
+$('goodBtn').addEventListener('click',e=>{e.stopPropagation();openGood()});
+function goodNote(before,after){if(after.good<=before.good||after.goodChests.length>before.goodChests.length)return false;const n=after.good%GOOD_N;document.querySelector('.cnote')?.remove();const c=document.createElement('button');c.type='button';c.className='cnote gdn';
+  c.innerHTML=`${bicon('chest')}<span class="cin"><span class="chd"><b>That's a good day</b><em>${n}/${GOOD_N}</em></span>${goodPips(n)}<small>${goodLeft(n)} to the next chest</small></span>`;
+  $('stageSec').querySelector('.stagebox').append(c);hydrate3D(c);c.addEventListener('click',()=>{c.remove();openGood()});setTimeout(()=>{c.classList.add('out');setTimeout(()=>c.remove(),300)},6500);return true}
 let trOpen=false;
 function trToggle(v){trOpen=v;const el=$('track');el.classList.toggle('open',v);el.querySelector('.trh')?.setAttribute('aria-expanded',v);if($('trL'))$('trL').inert=!v;el._h=null}
 function renderTrack(st){const el=$('track'),s=storyState(),q=storyCur(),rows=[];
@@ -7606,10 +7628,12 @@ $('logForm').addEventListener('submit',async e=>{e.preventDefault();
   try{await p}catch(err){toast('Could not save, check your connection')}
 });
 function afterSave(before,after,curDate,bs0){AW.log=Date.now();
-  setTimeout(()=>petReact(before,after,curDate),900);setTimeout(()=>bossNote(bs0)||campNote(before,after),700);
+  setTimeout(()=>petReact(before,after,curDate),900);setTimeout(()=>{if(bossNote(bs0))setTimeout(()=>goodNote(before,after),7000);else goodNote(before,after)||campNote(before,after)},700);
   const nd=after.drops.filter(x=>!before.drops.some(y=>y.item===x.item));
   const w=weekStart(curDate),newQ=WQ.filter(q=>after.weeks[w]?.done[q.id]&&!before.weeks[w]?.done[q.id]);
-  if(nd.length)celebrate('Chest opened!',`You found the ${IT[nd[0].item].name}. Equip it in the Armoury.`,IT[nd[0].item],'chest');
+  const gc=after.goodChests.length>before.goodChests.length?after.goodChests.at(-1):null,gi=gc&&IT[gc.item],ot=nd.find(x=>x.item!==gc?.item);
+  if(gc)celebrate('Good day chest!',(gi?`Seven good days earned you the ${gi.name}.`:`Seven good days, and you own every chest item. +${gc.gold} gold.`)+(ot?` You also found the ${IT[ot.item].name}.`:''),gi,'chest');
+  else if(nd.length)celebrate('Chest opened!',`You found the ${IT[nd[0].item].name}. Equip it in the Armoury.`,IT[nd[0].item],'chest');
   else if(after.level>before.level){const nb=WORLD_BUILDS.filter(b=>b[0]>before.level&&b[0]<=after.level).map(b=>b[1]);celebrate(`Level ${after.level}!`,`New rank: ${titleOf(after.level)}.`+(nb.length?` New in your world: ${nb.join(', ')}.`:''),null,'level')}
   else if(newQ.length)celebrate('Quest complete',`${newQ.map(q=>q.name).join(' and ')} done for the week.`,null,'quest');
 }
